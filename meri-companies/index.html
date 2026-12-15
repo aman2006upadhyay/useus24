@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en" data-root="..">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Companies — Useus24 Raw Material Exchange (DEMO)</title>
+  <meta name="description" content="Manage your scanned suppliers, buyers, transporters, consultants, and follow-up reminders privately in My Companies (DEMO)." />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../assets/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/styles.css" />
+</head>
+<body data-nav="companies" class="min-h-screen bg-light-background text-light-on-surface font-body antialiased overflow-x-clip">
+  <div id="u24-header"></div>
+
+  <main class="max-w-7xl mx-auto px-4 lg:px-6 pt-5 pb-28 lg:pb-12 flex flex-col gap-6">
+
+    <!-- Top Header & Search -->
+    <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+      <div>
+        <nav class="flex items-center gap-2 text-body-sm text-light-on-surface-variant mb-1">
+          <a id="bcHome" href="/" class="text-brand-green hover:underline font-label">Home</a>
+          <span>/</span>
+          <span>My Companies</span>
+        </nav>
+        <div class="flex flex-wrap items-center gap-2">
+          <h1 class="font-headline text-display-lg-mobile sm:text-headline-lg text-light-on-surface">My Companies</h1>
+          <span class="px-2.5 py-0.5 rounded-sm bg-light-surface border border-light-outline-variant text-light-on-surface-variant text-label-sm font-label">DEMO</span>
+        </div>
+        <p class="text-body-md text-light-on-surface-variant">Saved suppliers, buyers, transporters, consultants &amp; follow-up reminders</p>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+        <label class="relative flex items-center w-full sm:w-72">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="text-light-on-surface-variant absolute left-3.5" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="compSearchInput" type="search" placeholder="Search company, person, city or material" class="w-full min-h-[48px] pl-10 pr-4 rounded-sm bg-light-surface border border-light-outline-variant text-[16px] text-light-on-surface focus:border-brand-green focus:ring-0" />
+        </label>
+        <a id="compScanTopBtn" href="/card-scanner" class="min-h-[48px] px-4 rounded-sm bg-brand-green text-white font-label text-label-md inline-flex items-center justify-center gap-1.5 hover:opacity-90 shrink-0 u24-btn-press">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg>
+          <span>Scan Visiting Card</span>
+        </a>
+      </div>
+    </div>
+
+    <!-- Privacy Note Banner -->
+    <div class="u24-surface p-3.5 bg-brand-mint flex flex-wrap items-center justify-between gap-2 text-body-sm text-light-on-surface">
+      <div class="flex items-center gap-2.5 min-w-0">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="shrink-0" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+        <span><strong>Private Directory (DEMO):</strong> My companies stay private in my own account — other users cannot view them. You can edit or delete anytime.</span>
+      </div>
+    </div>
+
+    <!-- Direct Directory Workspace -->
+    <div class="flex flex-col gap-5">
+      <!-- Summary KPI Strip (ONE Surface + Divided Cells) -->
+      <section aria-label="Directory summary" class="u24-surface grid grid-cols-2 lg:grid-cols-4 divide-x divide-y lg:divide-y-0 divide-light-outline-variant overflow-hidden">
+        <div class="p-4 bg-light-surface">
+          <p class="text-label-sm text-light-on-surface-variant">Total Saved Parties</p>
+          <p id="kpiTotal" class="font-headline text-headline-md text-light-on-surface tabular-nums mt-1">7 Companies</p>
+        </div>
+        <div class="p-4 bg-light-surface">
+          <p class="text-label-sm text-light-on-surface-variant">Suppliers I Buy From</p>
+          <p id="kpiSuppliers" class="font-headline text-headline-md text-brand-green tabular-nums mt-1">2 Suppliers</p>
+        </div>
+        <div class="p-4 bg-light-surface">
+          <p class="text-label-sm text-light-on-surface-variant">Buyers Who Buy From Me</p>
+          <p id="kpiBuyers" class="font-headline text-headline-md text-light-on-surface tabular-nums mt-1">2 Buyers</p>
+        </div>
+        <div class="p-4 bg-[#FEF3C7]/45">
+          <p class="text-label-sm text-[#92400E]">Follow-up Due</p>
+          <p id="kpiFollowups" class="font-headline text-headline-md text-brand-red tabular-nums mt-1">3 Due Today</p>
+        </div>
+      </section>
+
+      <!-- Filter Chips -->
+      <div id="compChipsBar" class="flex items-center gap-2 flex-wrap" role="group" aria-label="Filter companies">
+        <button type="button" data-comp-filter="All" onclick="compSetFilter('All')" class="comp-chip px-4 min-h-[42px] rounded-sm bg-light-primary-container text-light-on-primary-container border border-brand-green text-label-md font-label">All</button>
+        <button type="button" data-comp-filter="Supplier" onclick="compSetFilter('Supplier')" class="comp-chip px-4 min-h-[42px] rounded-sm bg-light-surface text-light-on-surface-variant border border-light-outline-variant text-label-md hover:border-brand-green">I Buy From This Company</button>
+        <button type="button" data-comp-filter="Buyer" onclick="compSetFilter('Buyer')" class="comp-chip px-4 min-h-[42px] rounded-sm bg-light-surface text-light-on-surface-variant border border-light-outline-variant text-label-md hover:border-brand-green">This Company Buys From Me</button>
+        <button type="button" data-comp-filter="Transporter" onclick="compSetFilter('Transporter')" class="comp-chip px-4 min-h-[42px] rounded-sm bg-light-surface text-light-on-surface-variant border border-light-outline-variant text-label-md hover:border-brand-green">Transporter</button>
+        <button type="button" data-comp-filter="Consultant" onclick="compSetFilter('Consultant')" class="comp-chip px-4 min-h-[42px] rounded-sm bg-light-surface text-light-on-surface-variant border border-light-outline-variant text-label-md hover:border-brand-green">Consultant</button>
+        <button type="button" data-comp-filter="Hub/Godown" onclick="compSetFilter('Hub/Godown')" class="comp-chip px-4 min-h-[42px] rounded-sm bg-light-surface text-light-on-surface-variant border border-light-outline-variant text-label-md hover:border-brand-green">Hub/Godown</button>
+        <button type="button" data-comp-filter="Follow-up Due" onclick="compSetFilter('Follow-up Due')" class="comp-chip px-4 min-h-[42px] rounded-sm bg-light-surface text-[#92400E] border border-brand-amber text-label-md hover:bg-[#FEF3C7]">Follow-up Due</button>
+      </div>
+
+      <!-- Unified Companies Surface (Divided Grid, Zero Card-Inside-Card) -->
+      <div class="u24-surface overflow-hidden">
+        <div id="compCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 -mr-px -mb-px"></div>
+      </div>
+
+      <!-- Friendly Empty State -->
+      <div id="compEmptyState" hidden class="u24-surface p-8 bg-brand-mint flex flex-col items-center text-center gap-3">
+        <span class="w-14 h-14 rounded-full bg-light-surface flex items-center justify-center text-brand-green">
+          <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/></svg>
+        </span>
+        <div>
+          <h2 class="font-headline text-title-lg text-light-on-surface">No companies found</h2>
+          <p class="text-body-sm text-light-on-surface-variant mt-0.5">Reset filters or scan a new visiting card.</p>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <button type="button" onclick="compResetFilters()" class="min-h-[48px] px-5 rounded-sm bg-light-surface border border-light-outline-variant font-label text-label-md text-light-on-surface">Show All Companies</button>
+          <a id="compEmptyScanLink" href="/card-scanner" class="min-h-[48px] px-5 rounded-sm bg-brand-green text-white font-label text-label-md inline-flex items-center">Scan Visiting Card</a>
+        </div>
+      </div>
+
+      <p class="u24-surface p-3.5 text-center text-label-sm text-light-on-surface-variant">
+        All company profiles, masked phone numbers, and transaction totals are DEMO / SAMPLE data only.
+      </p>
+    </div>
+  </main>
+
+  <div id="u24-footer"></div>
+  <div id="u24-bottom-nav"></div>
+
+  <script src="../assets/data.js"></script>
+  <script src="../assets/components.js"></script>
+  <script>
+    (function () {
+      var activeFilter = "All";
+      var searchText = "";
+
+      function relDotClass(rel) {
+        if (rel === "Supplier") return "bg-brand-green";
+        if (rel === "Buyer") return "bg-blue-600";
+        if (rel === "Transporter") return "bg-light-on-surface-variant";
+        if (rel === "Consultant") return "bg-indigo-600";
+        if (rel === "Hub/Godown") return "bg-brand-amber";
+        return "bg-light-outline";
+      }
+
+      function relDisplayLabel(rel) {
+        if (rel === "Supplier") return "Supplier (I Buy)";
+        if (rel === "Buyer") return "Buyer (They Buy)";
+        if (rel === "Dusra contact") return "Other Contact";
+        return rel;
+      }
+
+      function updateKpis(all) {
+        document.getElementById("kpiTotal").textContent = all.length + " Companies";
+        document.getElementById("kpiSuppliers").textContent = all.filter(function (c) { return (c.relations || []).indexOf("Supplier") !== -1; }).length + " Suppliers";
+        document.getElementById("kpiBuyers").textContent = all.filter(function (c) { return (c.relations || []).indexOf("Buyer") !== -1; }).length + " Buyers";
+        document.getElementById("kpiFollowups").textContent = all.filter(function (c) { return !!c.followUpDue; }).length + " Due Today";
+      }
+
+      function renderCompanies() {
+        var all = window.u24Companies.getAll();
+        updateKpis(all);
+
+        var q = searchText.trim().toLowerCase();
+        var list = all.filter(function (c) {
+          var relOk =
+            activeFilter === "All" ||
+            (activeFilter === "Follow-up Due" && c.followUpDue) ||
+            (c.relations || []).indexOf(activeFilter) !== -1;
+          var hay = [c.companyName, c.personName, c.city, (c.materials || []).join(" "), (c.relations || []).join(" ")].join(" ").toLowerCase();
+          var qOk = !q || hay.indexOf(q) !== -1;
+          return relOk && qOk;
+        });
+
+        var grid = document.getElementById("compCardsGrid");
+        var empty = document.getElementById("compEmptyState");
+        if (!list.length) {
+          grid.innerHTML = "";
+          empty.hidden = false;
+          return;
+        }
+        empty.hidden = true;
+
+        grid.innerHTML = list.map(function (c) {
+          var primaryRel = (c.relations && c.relations[0]) || "Supplier";
+          var detailHref = window.u24Url("/company-detail?id=" + encodeURIComponent(c.id));
+          var waHref = window.u24WhatsappUrl("Hi " + c.personName + " (" + c.companyName + "), reaching out via Useus24 (DEMO).");
+          var dealLabel = primaryRel === "Transporter" ? "Last Trip" : "Last Deal";
+
+          return (
+            '<article class="comp-card p-5 bg-light-surface border-b border-r border-light-outline-variant flex flex-col justify-between gap-4 min-w-0">' +
+              '<div class="flex flex-col gap-3 min-w-0">' +
+                '<div class="flex items-start justify-between gap-2">' +
+                  '<div class="min-w-0">' +
+                    '<h2 class="font-headline text-title-lg text-light-on-surface truncate"><a href="' + detailHref + '" class="hover:text-brand-green">' + c.companyName + "</a></h2>" +
+                    '<p class="text-body-sm text-light-on-surface-variant truncate">' + c.personName + " • " + c.city + "</p>" +
+                    '<p class="text-label-sm text-light-on-surface-variant tabular-nums">' + c.mobile + "</p>" +
+                  "</div>" +
+                  '<div class="flex flex-col items-end gap-1 shrink-0">' +
+                    (c.relations || []).map(function (r) {
+                      return '<span class="inline-flex items-center gap-1.5 text-label-sm font-label text-light-on-surface whitespace-nowrap"><span class="w-1.5 h-1.5 rounded-full ' + relDotClass(r) + '"></span>' + relDisplayLabel(r) + "</span>";
+                    }).join("") +
+                    (c.followUpDue ? '<span class="px-2 py-0.5 rounded-sm bg-[#FEF3C7] text-[#92400E] text-[10px] font-label">Follow-up Due</span>' : "") +
+                  "</div>" +
+                "</div>" +
+
+                '<div class="flex flex-wrap gap-1.5">' +
+                  (c.materials || []).slice(0, 3).map(function (m) {
+                    return '<span class="px-2 py-0.5 rounded-sm bg-light-surface-container text-[11px] text-light-on-surface-variant">' + m + "</span>";
+                  }).join("") +
+                "</div>" +
+
+                '<div class="grid grid-cols-2 gap-2 p-3 rounded-sm bg-light-surface-container">' +
+                  '<div><p class="text-label-sm text-light-on-surface-variant">' + dealLabel + '</p><p class="font-title text-body-md tabular-nums">' + (c.lastDealDate || "15 Dec 2026") + "</p></div>" +
+                  '<div class="text-right"><p class="text-label-sm text-light-on-surface-variant">Total (SAMPLE)</p><p class="font-headline text-title-md text-brand-green tabular-nums">' + (c.totalAmountSample ? window.u24FormatWholeINR(c.totalAmountSample) : "On Request") + "</p></div>" +
+                "</div>" +
+              "</div>" +
+
+              '<div class="grid grid-cols-3 gap-2">' +
+                '<button type="button" onclick="window.u24Toast(\'Simulated DEMO call to ' + c.companyName.replace(/\'/g, "") + ' (' + c.mobile + ')\')" class="min-h-[46px] rounded-sm border border-light-outline-variant text-label-sm font-label flex items-center justify-center gap-1 hover:border-brand-green">' +
+                  window.u24Icon("phone", 16, "text-brand-green") + "<span>Call</span>" +
+                "</button>" +
+                '<a href="' + waHref + '" target="_blank" rel="noopener noreferrer" class="min-h-[46px] rounded-sm bg-brand-mint text-light-on-primary-container text-label-sm font-label flex items-center justify-center gap-1 hover:opacity-90">' +
+                  window.u24Icon("message-circle", 16) + "<span>WhatsApp</span>" +
+                "</a>" +
+                '<a href="' + detailHref + '" class="min-h-[46px] rounded-sm border border-light-outline-variant text-label-sm font-label flex items-center justify-center hover:border-brand-green text-light-on-surface">Details</a>' +
+              "</div>" +
+            "</article>"
+          );
+        }).join("");
+      }
+
+      window.compSetFilter = function (tag) {
+        activeFilter = tag;
+        document.querySelectorAll(".comp-chip").forEach(function (btn) {
+          var isAct = btn.getAttribute("data-comp-filter") === tag;
+          btn.className = isAct
+            ? "comp-chip px-4 min-h-[42px] rounded-sm bg-light-primary-container text-light-on-primary-container border border-brand-green text-label-md font-label"
+            : "comp-chip px-4 min-h-[42px] rounded-sm bg-light-surface text-light-on-surface-variant border border-light-outline-variant text-label-md hover:border-brand-green";
+        });
+        renderCompanies();
+      };
+
+      window.compResetFilters = function () {
+        document.getElementById("compSearchInput").value = "";
+        searchText = "";
+        window.compSetFilter("All");
+      };
+
+      function init() {
+        document.getElementById("bcHome").href = window.u24Url("/");
+        document.getElementById("compScanTopBtn").href = window.u24Url("/card-scanner");
+        document.getElementById("compEmptyScanLink").href = window.u24Url("/card-scanner");
+
+        document.getElementById("compSearchInput").addEventListener("input", function (e) {
+          searchText = e.target.value || "";
+          renderCompanies();
+        });
+
+        renderCompanies();
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>

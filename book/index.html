@@ -7,37 +7,36 @@
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script src="../assets/tailwind-config.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/styles.css" />
 </head>
-<body data-nav="bookings" class="min-h-screen bg-light-surface text-light-on-surface font-body antialiased">
+<body data-nav="bookings" class="min-h-screen bg-light-background text-light-on-surface font-body antialiased">
   <div id="u24-header"></div>
 
-  <main class="max-w-7xl mx-auto px-4 lg:px-6 py-6 lg:py-8 flex flex-col gap-6">
+  <main class="max-w-7xl mx-auto px-4 lg:px-6 pt-5 pb-8 flex flex-col gap-6">
     <nav class="flex items-center gap-2 text-body-sm text-light-on-surface-variant">
-      <a id="bcHome" href="/" class="text-light-primary hover:underline font-label">Home</a>
+      <a id="bcHome" href="/" class="text-brand-green hover:underline font-label">Home</a>
       <span>/</span>
       <span>Book Material</span>
     </nav>
 
     <div class="flex flex-wrap items-center justify-between gap-2">
       <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface">Book Material — 10% Advance</h1>
-      <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant text-label-sm">DEMO BOOKING</span>
+      <span class="px-2.5 py-0.5 rounded-sm bg-light-surface border border-light-outline-variant text-light-on-surface-variant text-label-sm font-label">DEMO BOOKING</span>
     </div>
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-      <div class="lg:col-span-7 p-5 lg:p-6 rounded-lg bg-light-surface border border-light-outline-variant flex flex-col gap-5">
-        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5" role="tablist" aria-label="Booking Steps">
-          <button type="button" class="step-tab p-3 rounded-md border border-brand-green bg-light-primary-container text-left flex items-center gap-2.5" data-step="1">
-            <span class="w-7 h-7 rounded-full bg-light-primary text-light-on-primary flex items-center justify-center text-label-md shrink-0">1</span>
+      <div class="lg:col-span-7 u24-surface p-5 lg:p-6 flex flex-col gap-5">
+        <div class="rounded-sm border border-light-outline-variant grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-light-outline-variant overflow-hidden" role="tablist" aria-label="Booking Steps">
+          <button type="button" class="step-tab p-3 bg-light-primary-container text-left flex items-center gap-2.5" data-step="1">
+            <span class="w-7 h-7 rounded-full bg-brand-green text-white flex items-center justify-center text-label-md font-label shrink-0">1</span>
             <div><p class="font-label text-label-md text-light-on-surface">Material</p><p class="text-label-sm text-light-on-surface-variant">Choose grade</p></div>
           </button>
-          <button type="button" class="step-tab p-3 rounded-md border border-light-outline-variant bg-light-surface-container-low text-left flex items-center gap-2.5" data-step="2">
-            <span class="w-7 h-7 rounded-full bg-light-surface-container-high text-light-on-surface flex items-center justify-center text-label-md shrink-0">2</span>
+          <button type="button" class="step-tab p-3 bg-light-surface text-left flex items-center gap-2.5" data-step="2">
+            <span class="w-7 h-7 rounded-full bg-light-surface-container text-light-on-surface flex items-center justify-center text-label-md font-label shrink-0">2</span>
             <div><p class="font-label text-label-md text-light-on-surface">Quantity</p><p class="text-label-sm text-light-on-surface-variant">Weight &amp; MOQ</p></div>
           </button>
-          <button type="button" class="step-tab p-3 rounded-md border border-light-outline-variant bg-light-surface-container-low text-left flex items-center gap-2.5" data-step="3">
-            <span class="w-7 h-7 rounded-full bg-light-surface-container-high text-light-on-surface flex items-center justify-center text-label-md shrink-0">3</span>
+          <button type="button" class="step-tab p-3 bg-light-surface text-left flex items-center gap-2.5" data-step="3">
+            <span class="w-7 h-7 rounded-full bg-light-surface-container text-light-on-surface flex items-center justify-center text-label-md font-label shrink-0">3</span>
             <div><p class="font-label text-label-md text-light-on-surface">Delivery</p><p class="text-label-sm text-light-on-surface-variant">City, pin &amp; date</p></div>
           </button>
         </div>
@@ -47,27 +46,27 @@
             <h2 class="font-headline text-title-lg text-light-on-surface">Step 1: Select Raw Material</h2>
             <div>
               <label for="bkProduct" class="block text-label-md text-light-on-surface mb-1">Material &amp; Grade</label>
-              <select id="bkProduct" required class="w-full rounded-md border-light-outline-variant text-body-md truncate"></select>
+              <select id="bkProduct" required class="w-full rounded-sm border-light-outline-variant text-body-md truncate"></select>
             </div>
-            <div id="bkMaterialPreview" class="p-3.5 rounded-md bg-light-surface-container-low border border-light-outline-variant"></div>
-            <button type="button" id="nextToStep2" class="w-full py-3 rounded-md bg-light-primary text-light-on-primary text-label-lg hover:opacity-90">Continue to Step 2 →</button>
+            <div id="bkMaterialPreview" class="p-3.5 rounded-sm bg-light-surface-container"></div>
+            <button type="button" id="nextToStep2" class="w-full py-3 min-h-[46px] rounded-sm bg-brand-green text-white font-label text-label-lg hover:opacity-90">Continue to Step 2 →</button>
           </div>
 
           <div id="stepPanel2" hidden class="flex flex-col gap-4">
             <h2 class="font-headline text-title-lg text-light-on-surface">Step 2: Enter Quantity</h2>
             <div>
               <label for="bkQty" class="block text-label-md text-light-on-surface mb-1">Quantity in kg (<span id="bkMoqHint"></span>)</label>
-              <input id="bkQty" type="number" required class="w-full rounded-md border-light-outline-variant text-body-md" />
+              <input id="bkQty" type="number" required class="w-full rounded-sm border-light-outline-variant text-body-md" />
             </div>
             <div class="flex flex-wrap gap-2">
-              <button type="button" class="bk-preset px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-sm" data-mult="1">MOQ (1x)</button>
-              <button type="button" class="bk-preset px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-sm" data-mult="2">2x Lot</button>
-              <button type="button" class="bk-preset px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-sm" data-mult="5">5x Bulk</button>
-              <button type="button" class="bk-preset px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-sm" data-mult="10">10x Truckload</button>
+              <button type="button" class="bk-preset px-3 py-1.5 rounded-sm bg-light-surface border border-light-outline-variant text-label-sm font-label hover:border-brand-green" data-mult="1">MOQ (1x)</button>
+              <button type="button" class="bk-preset px-3 py-1.5 rounded-sm bg-light-surface border border-light-outline-variant text-label-sm font-label hover:border-brand-green" data-mult="2">2x Lot</button>
+              <button type="button" class="bk-preset px-3 py-1.5 rounded-sm bg-light-surface border border-light-outline-variant text-label-sm font-label hover:border-brand-green" data-mult="5">5x Bulk</button>
+              <button type="button" class="bk-preset px-3 py-1.5 rounded-sm bg-light-surface border border-light-outline-variant text-label-sm font-label hover:border-brand-green" data-mult="10">10x Truckload</button>
             </div>
             <div class="flex gap-2">
-              <button type="button" id="backToStep1" class="px-4 py-3 rounded-md border border-light-outline-variant text-label-md">← Back</button>
-              <button type="button" id="nextToStep3" class="flex-1 py-3 rounded-md bg-light-primary text-light-on-primary text-label-lg">Continue to Step 3 →</button>
+              <button type="button" id="backToStep1" class="px-4 py-3 min-h-[46px] rounded-sm border border-light-outline-variant font-label text-label-md">← Back</button>
+              <button type="button" id="nextToStep3" class="flex-1 py-3 min-h-[46px] rounded-sm bg-brand-green text-white font-label text-label-lg">Continue to Step 3 →</button>
             </div>
           </div>
 
@@ -76,49 +75,49 @@
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
                 <label for="bkCity" class="block text-label-md mb-1">Delivery City</label>
-                <select id="bkCity" required class="w-full rounded-md border-light-outline-variant text-body-md"></select>
+                <select id="bkCity" required class="w-full rounded-sm border-light-outline-variant text-body-md"></select>
               </div>
               <div>
                 <label for="bkPincode" class="block text-label-md mb-1">Factory Pincode</label>
-                <input id="bkPincode" type="text" maxlength="6" placeholder="e.g. 110059" required class="w-full rounded-md border-light-outline-variant text-body-md" />
+                <input id="bkPincode" type="text" maxlength="6" placeholder="e.g. 110059" required class="w-full rounded-sm border-light-outline-variant text-body-md" />
               </div>
               <div>
                 <label for="bkDate" class="block text-label-md mb-1">Target Delivery Date</label>
-                <input id="bkDate" type="date" required class="w-full rounded-md border-light-outline-variant text-body-md" />
+                <input id="bkDate" type="date" required class="w-full rounded-sm border-light-outline-variant text-body-md" />
               </div>
               <div>
                 <label for="bkPhone" class="block text-label-md mb-1">Factory Phone</label>
-                <input id="bkPhone" type="tel" placeholder="+91 98XXXXXXXX" required class="w-full rounded-md border-light-outline-variant text-body-md" />
+                <input id="bkPhone" type="tel" placeholder="+91 98XXXXXXXX" required class="w-full rounded-sm border-light-outline-variant text-body-md" />
               </div>
             </div>
             <div>
               <label for="bkNotes" class="block text-label-md mb-1">Delivery Notes (Optional)</label>
-              <input id="bkNotes" type="text" placeholder="Unloading hours or packing note" class="w-full rounded-md border-light-outline-variant text-body-md" />
+              <input id="bkNotes" type="text" placeholder="Unloading hours or packing note" class="w-full rounded-sm border-light-outline-variant text-body-md" />
             </div>
-            <div id="bkErrorBox" hidden class="p-3 rounded-md bg-light-error-container text-light-on-error-container text-body-sm font-label"></div>
+            <div id="bkErrorBox" hidden class="p-3 rounded-sm bg-light-error-container text-light-on-error-container text-body-sm font-label"></div>
             <div class="flex gap-2">
-              <button type="button" id="backToStep2" class="px-4 py-3 rounded-md border border-light-outline-variant text-label-md">← Back</button>
-              <button type="submit" class="flex-1 py-3 rounded-md bg-light-primary text-light-on-primary text-label-lg">Confirm 10% Advance (Demo)</button>
+              <button type="button" id="backToStep2" class="px-4 py-3 min-h-[46px] rounded-sm border border-light-outline-variant font-label text-label-md">← Back</button>
+              <button type="submit" class="flex-1 py-3 min-h-[46px] rounded-sm bg-brand-green text-white font-label text-label-lg">Confirm 10% Advance (Demo)</button>
             </div>
           </div>
         </form>
 
-        <div id="bkSuccessBox" hidden class="p-5 rounded-md bg-light-primary-container text-light-on-primary-container flex flex-col gap-3">
+        <div id="bkSuccessBox" hidden class="p-5 rounded-sm bg-light-primary-container text-light-on-primary-container flex flex-col gap-3">
           <h3 class="font-headline text-title-lg">Demo Booking Created</h3>
           <p id="bkSuccessText" class="text-body-md"></p>
           <div class="flex flex-wrap gap-2">
-            <a id="goToBookingsBtn" href="/bookings" class="px-4 py-2 rounded-md bg-light-primary text-light-on-primary text-label-md">Track in Orders</a>
-            <button type="button" id="newBookingBtn" class="px-4 py-2 rounded-md bg-light-surface border border-light-outline-variant text-label-md">Book Another</button>
+            <a id="goToBookingsBtn" href="/bookings" class="px-4 py-2 rounded-sm bg-brand-green text-white font-label text-label-md">Track in Orders</a>
+            <button type="button" id="newBookingBtn" class="px-4 py-2 rounded-sm bg-light-surface border border-light-outline-variant font-label text-label-md">Book Another</button>
           </div>
         </div>
       </div>
 
-      <aside class="lg:col-span-5 p-5 lg:p-6 rounded-lg bg-light-surface border border-light-outline-variant flex flex-col gap-3 lg:sticky lg:top-20">
+      <aside class="lg:col-span-5 u24-surface p-5 lg:p-6 flex flex-col gap-3 lg:sticky lg:top-20">
         <div class="flex items-center justify-between">
           <h2 class="font-headline text-title-lg text-light-on-surface">Price Summary</h2>
-          <span class="px-2 py-0.5 rounded-full bg-light-surface-container text-label-sm">SAMPLE RATE</span>
+          <span class="px-2 py-0.5 rounded-sm bg-light-surface-container text-label-sm font-label">SAMPLE RATE</span>
         </div>
-        <div class="rounded-md bg-white border border-light-outline-variant overflow-hidden h-36">
+        <div class="rounded-sm bg-light-surface-container overflow-hidden h-36">
           <img src="../assets/images/bookings-schedule.jpg" alt="Schedule delivery date, truck dispatch, and material checklist" class="w-full h-full object-cover object-center" />
         </div>
         <div class="divide-y divide-light-outline-variant text-body-md">
@@ -128,15 +127,15 @@
           <div class="py-2.5 flex justify-between gap-2"><span class="text-light-on-surface-variant">Quantity</span><strong id="sumQty" class="tabular-nums"></strong></div>
           <div class="py-2.5 flex justify-between gap-2"><span class="text-light-on-surface-variant">Total Material Value</span><strong id="sumTotal" class="font-headline text-title-md tabular-nums"></strong></div>
         </div>
-        <div class="p-3.5 rounded-md bg-brand-mint border border-brand-green flex justify-between items-center">
+        <div class="p-3.5 rounded-sm bg-brand-mint flex justify-between items-center">
           <span class="font-label text-label-lg text-light-on-primary-container">Advance Due Now (10%)</span>
-          <strong id="sumAdvance" class="font-headline text-title-lg text-light-primary tabular-nums"></strong>
+          <strong id="sumAdvance" class="font-headline text-title-lg text-brand-green tabular-nums"></strong>
         </div>
         <div class="flex justify-between text-body-md pt-1">
           <span class="text-light-on-surface-variant">Balance on Delivery (90%)</span>
           <strong id="sumBalance" class="tabular-nums"></strong>
         </div>
-        <p class="text-body-sm text-light-on-surface-variant p-3 rounded-md bg-light-surface-container-low border border-light-outline-variant">
+        <p class="text-body-sm text-light-on-surface-variant p-3 rounded-sm bg-light-surface-container">
           Demo preview — live payment &amp; GST invoice connect to the existing Useus24 checkout flow.
         </p>
       </aside>
@@ -174,8 +173,8 @@
         [1, 2, 3].forEach((n) => {
           document.getElementById("stepPanel" + n).hidden = n !== step;
           const tab = document.querySelector(`.step-tab[data-step="${n}"]`);
-          tab.className = "step-tab p-3 rounded-md border text-left flex items-center gap-2.5 " +
-            (n === step ? "border-brand-green bg-light-primary-container" : "border-light-outline-variant bg-light-surface-container-low");
+          tab.className = "step-tab p-3 text-left flex items-center gap-2.5 " +
+            (n === step ? "bg-light-primary-container" : "bg-light-surface");
         });
       }
 

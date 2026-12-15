@@ -7,15 +7,14 @@
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script src="../assets/tailwind-config.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/styles.css" />
 </head>
-<body data-nav="services" class="min-h-screen bg-light-surface text-light-on-surface font-body antialiased">
+<body data-nav="services" class="min-h-screen bg-light-background text-light-on-surface font-body antialiased">
   <div id="u24-header"></div>
 
-  <main class="max-w-7xl mx-auto px-4 lg:px-6 py-6 lg:py-8 flex flex-col gap-6">
+  <main class="max-w-7xl mx-auto px-4 lg:px-6 pt-5 pb-8 flex flex-col gap-6">
     <nav class="flex items-center gap-2 text-body-sm text-light-on-surface-variant">
-      <a id="bcHome" href="/" class="text-light-primary hover:underline font-label">Home</a>
+      <a id="bcHome" href="/" class="text-brand-green hover:underline font-label">Home</a>
       <span>/</span>
       <span>Services</span>
     </nav>
@@ -25,44 +24,96 @@
         <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface">Useus24 Factory &amp; Trade Services</h1>
         <p class="text-body-sm text-light-on-surface-variant">Supporting logistics, quality checks, and factory raw material workflows (DEMO preview).</p>
       </div>
-      <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container text-label-sm">DEMO SERVICES</span>
+      <span class="px-2.5 py-0.5 rounded-sm bg-light-surface border border-light-outline-variant text-label-sm font-label">DEMO SERVICES</span>
     </div>
 
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch">
-      <!-- Featured Active Service: Logistics — Shared Truck -->
-      <article class="u24-card-hover p-5 rounded-lg bg-light-surface border border-brand-green flex flex-col justify-between gap-4">
+    <div class="u24-surface grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-light-outline-variant overflow-hidden">
+      <!-- Active Service: Logistics — Shared Truck -->
+      <article class="p-5 bg-light-surface flex flex-col justify-between gap-4">
         <div class="flex items-start justify-between gap-3">
           <div class="flex flex-col gap-1.5">
-            <span class="self-start px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container text-label-sm font-label">AVAILABLE NOW</span>
+            <span class="self-start px-2 py-0.5 rounded-sm bg-light-primary-container text-light-on-primary-container text-label-sm font-label">AVAILABLE NOW</span>
             <h2 class="font-headline text-title-lg text-light-on-surface">Logistics — Shared Truck</h2>
-            <p class="text-body-sm text-light-on-surface-variant">Khali truck space book karo, per-kg bhada. Check partial-load routes, freight calculator, or post truck space.</p>
+            <p class="text-body-sm text-light-on-surface-variant">Book empty truck space, per-kg freight. Check partial-load routes, freight calculator, or post truck space.</p>
           </div>
-          <div class="w-16 h-16 rounded-md bg-white border border-light-outline-variant overflow-hidden shrink-0">
+          <div class="w-16 h-16 rounded-sm bg-light-surface-container overflow-hidden shrink-0">
             <img src="../assets/images/track-delivery.jpg" alt="Shared truck logistics illustration" class="w-full h-full object-contain scale-110" />
           </div>
         </div>
-        <a id="srvTruckBtn" href="/shared-truck" class="u24-pressable w-full py-2.5 rounded-md bg-light-primary text-light-on-primary text-center text-label-lg hover:opacity-90">Find Truck Space →</a>
+        <a id="srvTruckBtn" href="/shared-truck" class="u24-pressable w-full py-2.5 min-h-[44px] flex items-center justify-center rounded-sm bg-brand-green text-white font-label text-label-lg hover:opacity-90">Find Truck Space →</a>
       </article>
 
       <!-- Planned upcoming modules preview cards cleanly labeled -->
-      <article class="p-5 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col justify-between gap-3">
+      <article id="testing" class="scroll-mt-24 p-5 bg-light-surface flex flex-col justify-between gap-3">
         <div class="flex flex-col gap-1.5">
-          <span class="self-start px-2 py-0.5 rounded-full bg-light-surface border border-light-outline-variant text-label-sm text-light-on-surface-variant">UPCOMING DEMO MODULE</span>
+          <span class="self-start px-2 py-0.5 rounded-sm bg-light-surface-container text-label-sm font-label text-light-on-surface-variant">DEMO MODULE</span>
           <h2 class="font-headline text-title-lg text-light-on-surface">Product Testing</h2>
           <p class="text-body-sm text-light-on-surface-variant">Grade, purity, strength, and moisture lab checks with sample pickup tracking.</p>
         </div>
-        <a id="srvTruckQuick2" href="/shared-truck" class="text-label-md text-light-primary hover:underline">Need transport today? Use Shared Truck →</a>
+        <a id="srvTruckQuick2" href="/shared-truck" class="text-label-md font-label text-brand-green hover:underline">Need transport today? Use Shared Truck →</a>
       </article>
 
-      <article class="p-5 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col justify-between gap-3">
+      <article id="hub" class="scroll-mt-24 p-5 bg-light-surface flex flex-col justify-between gap-3">
         <div class="flex flex-col gap-1.5">
-          <span class="self-start px-2 py-0.5 rounded-full bg-light-surface border border-light-outline-variant text-label-sm text-light-on-surface-variant">UPCOMING DEMO MODULE</span>
+          <span class="self-start px-2 py-0.5 rounded-sm bg-light-surface-container text-label-sm font-label text-light-on-surface-variant">DEMO HUB • ₹10,000/MO PLAN</span>
           <h2 class="font-headline text-title-lg text-light-on-surface">Shared Space Hub</h2>
-          <p class="text-body-sm text-light-on-surface-variant">Hub storage slots and factory material staging near major industrial corridors.</p>
+          <p class="text-body-sm text-light-on-surface-variant">25 ton hub storage slots and factory material staging near major industrial corridors.</p>
         </div>
-        <span class="text-label-sm text-light-on-surface-variant">Planned in next UI step</span>
+        <a id="srvHubReserveLink" href="/customer-dashboard#card-book-space" class="text-label-md font-label text-brand-green hover:underline">Reserve Space in Customer Portal →</a>
+      </article>
+
+      <article id="consultants" class="scroll-mt-24 p-5 bg-light-surface flex flex-col justify-between gap-3">
+        <div class="flex flex-col gap-1.5">
+          <span class="self-start px-2 py-0.5 rounded-sm bg-light-surface-container text-label-sm font-label text-light-on-surface-variant">DEMO DESK</span>
+          <h2 class="font-headline text-title-lg text-light-on-surface">Consultant Support</h2>
+          <p class="text-body-sm text-light-on-surface-variant">Technical formulation guidance, grade selection, and supplier verification support.</p>
+        </div>
+        <a id="srvConsultSupportLink" href="/customer-dashboard#cust-services" class="text-label-md font-label text-brand-green hover:underline">Open Support Shortcuts →</a>
       </article>
     </div>
+
+    <!-- Compact Exchange FAQ Accordion (200ms Height + Chevron Rotation) -->
+    <section aria-label="Services FAQs" class="u24-surface p-5 flex flex-col gap-3">
+      <div class="flex items-center justify-between gap-2 pb-2 border-b border-light-outline-variant">
+        <h2 class="font-headline text-title-lg text-light-on-surface">Service &amp; Booking FAQs</h2>
+        <span class="px-2 py-0.5 rounded-sm bg-light-surface-container text-label-sm font-label text-light-on-surface-variant">DEMO GUIDE</span>
+      </div>
+      <div class="divide-y divide-light-outline-variant">
+        <details class="u24-accordion group py-1" open>
+          <summary class="flex items-center justify-between gap-3 py-2.5 cursor-pointer font-title text-title-md text-light-on-surface hover:text-brand-green">
+            <span>How do I book space on Shared Truck?</span>
+            <svg class="u24-acc-chevron shrink-0 text-light-on-surface-variant" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="u24-acc-panel">
+            <div class="u24-acc-inner">
+              <p class="pb-3 text-body-sm text-light-on-surface-variant">Select your pickup/drop route and material quantity, check the per-kg SAMPLE freight, and submit a Book Space request. GST invoice and e-way bill details are confirmed with the transporter.</p>
+            </div>
+          </div>
+        </details>
+        <details class="u24-accordion group py-1">
+          <summary class="flex items-center justify-between gap-3 py-2.5 cursor-pointer font-title text-title-md text-light-on-surface hover:text-brand-green">
+            <span>How does the 10% advance booking rate lock work?</span>
+            <svg class="u24-acc-chevron shrink-0 text-light-on-surface-variant" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="u24-acc-panel">
+            <div class="u24-acc-inner">
+              <p class="pb-3 text-body-sm text-light-on-surface-variant">All rates shown on the site are SAMPLE rates for demonstration. The final verified price locks upon supplier confirmation and physical dispatch terms.</p>
+            </div>
+          </div>
+        </details>
+        <details class="u24-accordion group py-1">
+          <summary class="flex items-center justify-between gap-3 py-2.5 cursor-pointer font-title text-title-md text-light-on-surface hover:text-brand-green">
+            <span>Does my My Companies visiting card data stay private?</span>
+            <svg class="u24-acc-chevron shrink-0 text-light-on-surface-variant" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </summary>
+          <div class="u24-acc-panel">
+            <div class="u24-acc-inner">
+              <p class="pb-3 text-body-sm text-light-on-surface-variant">Yes — all scanned visiting cards and follow-up reminders remain private inside your own My Companies directory.</p>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
   </main>
 
   <div id="u24-footer"></div>
@@ -75,6 +126,8 @@
       document.getElementById("bcHome").href = window.u24Url("/");
       document.getElementById("srvTruckBtn").href = window.u24Url("/shared-truck");
       document.getElementById("srvTruckQuick2").href = window.u24Url("/shared-truck");
+      document.getElementById("srvHubReserveLink").href = window.u24Url("/customer-dashboard#card-book-space");
+      document.getElementById("srvConsultSupportLink").href = window.u24Url("/customer-dashboard#cust-services");
     });
   </script>
 </body>

@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en" data-root="..">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Seller Dashboard — Profit, Pipeline CRM &amp; Credit | Useus24 (DEMO)</title>
+  <meta name="description" content="Useus24 Seller Dashboard (DEMO): Track monthly net profit, manage B2B deals on drag-and-drop Kanban pipeline, scan visiting cards, schedule follow-ups, and track seller lead credits." />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../assets/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/styles.css" />
+</head>
+<body data-nav="sell" class="min-h-screen bg-light-background text-light-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container overflow-x-clip">
+
+  <!-- Sticky Seller Partner Header + Demo Role Switcher -->
+  <header id="slr-top" class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant">
+    <!-- Top Demo Role Switcher Strip -->
+    <div class="bg-light-surface-container border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-3 sm:px-4 lg:px-6 py-1.5 flex flex-wrap items-center justify-between gap-2 text-label-sm">
+        <div class="flex items-center gap-2 min-w-0">
+          <a id="slrBrandHomeLink" href="../index.html" class="inline-flex items-center gap-1.5 font-headline font-semibold text-light-on-surface hover:text-brand-green shrink-0">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <rect x="4" y="15" width="5" height="15" rx="1.5" fill="#16A34A" opacity="0.5"></rect>
+              <rect x="12" y="10" width="5" height="20" rx="1.5" fill="#16A34A" opacity="0.75"></rect>
+              <rect x="20" y="6" width="5" height="24" rx="1.5" fill="#16A34A"></rect>
+              <path d="M26 11L31 5M31 5H26.5M31 5V9.5" stroke="#16A34A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            <span>Useus24 Exchange</span>
+          </a>
+          <span class="text-light-outline hidden sm:inline">•</span>
+          <span class="text-light-on-surface-variant truncate">Role Switcher (DEMO): <strong class="text-light-on-surface">Seller CRM</strong> • Real login decides role</span>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0 flex-wrap">
+          <a id="slrSwitchToCustomer" href="../customer-dashboard/index.html" class="px-2.5 py-0.5 rounded-sm bg-light-surface border border-light-outline-variant text-light-on-surface font-label hover:border-brand-green">Customer</a>
+          <span class="px-2.5 py-0.5 rounded-sm bg-brand-green text-white font-label">Seller (Active)</span>
+          <a id="slrSwitchToDriver" href="../driver-dashboard/index.html" class="px-2.5 py-0.5 rounded-sm bg-light-surface border border-light-outline-variant text-light-on-surface font-label hover:border-brand-green">Driver</a>
+          <a id="slrListMaterialLink" href="../sell/index.html" class="hidden sm:inline-flex px-2.5 py-0.5 rounded-sm bg-light-primary-container text-light-on-primary-container font-label hover:opacity-90">+ Post Stock</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Seller Top Bar -->
+    <div class="max-w-7xl mx-auto px-3 sm:px-4 lg:px-6 h-16 flex items-center justify-between gap-2 sm:gap-3">
+      <!-- Seller Avatar, Company Name, City, Verified Badge -->
+      <div class="flex items-center gap-2 sm:gap-2.5 min-w-0 shrink">
+        <span class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center font-headline font-semibold text-label-lg sm:text-title-md shrink-0">GP</span>
+        <div class="flex flex-col min-w-0 gap-0.5">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <span class="font-headline text-[14px] sm:text-title-md text-light-on-surface truncate">Gujarat Polychem LLP (DEMO)</span>
+            <span class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-light-primary-container text-light-on-primary-container text-label-sm font-label shrink-0">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+              <span>Verified GST</span>
+            </span>
+          </div>
+          <span class="text-label-sm text-light-on-surface-variant truncate">Ahmedabad, Gujarat • Seller CRM (SAMPLE)</span>
+        </div>
+      </div>
+
+      <!-- Search, Bell, Credit Pill, Scan Visiting Card Button -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 relative">
+        <div class="hidden xl:flex items-center gap-1.5 px-3 py-1.5 rounded-sm bg-light-surface-container border border-light-outline-variant focus-within:border-brand-green transition-colors">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="text-light-on-surface-variant shrink-0" aria-hidden="true"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <input id="slrTopSearch" type="search" placeholder="Search deals or buyer..." aria-label="Search deals or customers" class="w-40 bg-transparent border-0 p-0 text-body-sm text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0" />
+        </div>
+
+        <button id="slrCreditPill" type="button" onclick="window.slrSwitchTab('credit')" aria-label="Open Credit Wallet" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 min-h-[36px] rounded-sm bg-[#FEF3C7] text-[#92400E] text-label-sm sm:text-label-md font-label hover:opacity-90 shrink-0 whitespace-nowrap">
+          <span id="slrCreditWarnDot" class="w-2 h-2 rounded-full bg-brand-amber shrink-0"></span>
+          <span>Credit: <strong id="slrHeaderCreditVal" class="tabular-nums">24</strong></span>
+        </button>
+
+        <button id="slrBellBtn" type="button" aria-label="Seller Alerts" class="relative inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface hover:border-brand-green shrink-0">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          <span class="absolute top-1.5 right-1.5 w-2 h-2 rounded-full bg-brand-green"></span>
+        </button>
+
+        <button id="slrTopScanBtn" type="button" onclick="window.slrSwitchTab('scanner')" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 min-h-[38px] rounded-sm bg-brand-green text-white font-label text-label-md hover:opacity-90 shrink-0">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg>
+          <span>Scan Visiting Card</span>
+        </button>
+
+        <!-- Notification Popover (Flat Surface + 1px Dividers) -->
+        <div id="slrNotifPopover" hidden class="fixed sm:absolute left-3 right-3 sm:left-auto sm:right-0 top-[104px] sm:top-12 sm:w-80 u24-overlay-card p-3 z-50 flex flex-col gap-2">
+          <div class="flex items-center justify-between border-b border-light-outline-variant pb-2">
+            <span class="font-headline text-title-md text-light-on-surface">Seller Reminders (DEMO)</span>
+            <button type="button" id="slrNotifClose" aria-label="Close reminders" class="w-7 h-7 rounded-sm hover:bg-light-surface-container flex items-center justify-center text-light-on-surface-variant">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+            </button>
+          </div>
+          <div class="divide-y divide-light-outline-variant text-body-sm">
+            <button type="button" onclick="window.slrSwitchTab('schedule'); document.getElementById('slrNotifPopover').hidden = true;" class="w-full py-2 px-2 rounded-sm hover:bg-light-surface-container text-left">
+              <p class="font-label text-light-on-surface">3 Follow-ups &amp; Delivery Today</p>
+              <p class="text-label-sm text-light-on-surface-variant">Shree Balaji 8T PVC closing • Open Schedule</p>
+            </button>
+            <button type="button" onclick="window.slrSwitchTab('profit'); document.getElementById('slrNotifPopover').hidden = true;" class="w-full py-2 px-2 rounded-sm hover:bg-light-surface-container text-left">
+              <p class="font-label text-brand-red">2 Invoices Overdue (DEMO)</p>
+              <p class="text-label-sm text-light-on-surface-variant">Capital Pipes ₹65,000 • Apex ₹88,000</p>
+            </button>
+            <button type="button" onclick="window.slrSwitchTab('credit'); document.getElementById('slrNotifPopover').hidden = true;" class="w-full py-2 px-2 rounded-sm hover:bg-light-surface-container text-left">
+              <p class="font-label text-[#92400E]">6 Credits Expiring Soon (EXAMPLE)</p>
+              <p class="text-label-sm text-light-on-surface-variant">22 Dec 2026 expiry • Open Credit Wallet</p>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Dashboard 7-Tab Bar with 220ms Sliding Pill -->
+    <div class="border-t border-light-outline-variant bg-light-surface">
+      <div class="max-w-7xl mx-auto px-3 sm:px-4 lg:px-6 py-2 flex items-center justify-between gap-2 overflow-x-auto no-scrollbar">
+        <nav id="slrTabsNav" aria-label="Seller Dashboard Sections" class="relative inline-flex items-center p-1 rounded-full bg-light-surface-container border border-light-outline-variant shrink-0">
+          <div id="slrTabPill" class="absolute top-1 bottom-1 left-1 rounded-full bg-light-primary-container transition-[transform,width] duration-pill-slide ease-pill-slide pointer-events-none" style="width: 84px; transform: translateX(0px);"></div>
+          <button type="button" data-slr-tab="overview" onclick="window.slrSwitchTab('overview')" class="slr-tab-btn relative z-10 px-3 sm:px-3.5 py-1.5 rounded-full text-label-md font-label text-light-on-primary-container whitespace-nowrap">Overview</button>
+          <button type="button" data-slr-tab="pipeline" onclick="window.slrSwitchTab('pipeline')" class="slr-tab-btn relative z-10 px-3 sm:px-3.5 py-1.5 rounded-full text-label-md text-light-on-surface-variant hover:text-light-on-surface whitespace-nowrap">Pipeline</button>
+          <button type="button" data-slr-tab="customers" onclick="window.slrSwitchTab('customers')" class="slr-tab-btn relative z-10 px-3 sm:px-3.5 py-1.5 rounded-full text-label-md text-light-on-surface-variant hover:text-light-on-surface whitespace-nowrap">Customers</button>
+          <button type="button" data-slr-tab="schedule" onclick="window.slrSwitchTab('schedule')" class="slr-tab-btn relative z-10 px-3 sm:px-3.5 py-1.5 rounded-full text-label-md text-light-on-surface-variant hover:text-light-on-surface whitespace-nowrap">Schedule</button>
+          <button type="button" data-slr-tab="profit" onclick="window.slrSwitchTab('profit')" class="slr-tab-btn relative z-10 px-3 sm:px-3.5 py-1.5 rounded-full text-label-md text-light-on-surface-variant hover:text-light-on-surface whitespace-nowrap">Finance/Profit</button>
+          <button type="button" data-slr-tab="credit" onclick="window.slrSwitchTab('credit')" class="slr-tab-btn relative z-10 px-3 sm:px-3.5 py-1.5 rounded-full text-label-md text-light-on-surface-variant hover:text-light-on-surface whitespace-nowrap">Credit</button>
+          <button type="button" data-slr-tab="scanner" onclick="window.slrSwitchTab('scanner')" class="slr-tab-btn relative z-10 px-3 sm:px-3.5 py-1.5 rounded-full text-label-md text-light-on-surface-variant hover:text-light-on-surface whitespace-nowrap">Scanner</button>
+        </nav>
+
+        <div class="hidden md:flex items-center gap-2 shrink-0">
+          <span class="px-2.5 py-0.5 rounded-sm bg-light-surface-container text-light-on-surface-variant text-label-sm font-label">ALL NUMBERS SAMPLE / DEMO</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-3 sm:px-4 lg:px-6 pt-5 pb-28 lg:pb-12 flex flex-col gap-5 lg:gap-6">
+    <!-- Toast Feedback Banner -->
+    <div id="slrToastBanner" hidden role="status" class="fixed bottom-20 lg:bottom-6 right-4 left-4 sm:left-auto sm:max-w-md z-50 p-3.5 rounded-sm bg-light-on-surface text-white flex items-center justify-between gap-3 text-body-sm font-label">
+      <span id="slrToastMsg">Updated (DEMO)</span>
+      <button type="button" onclick="document.getElementById('slrToastBanner').hidden = true;" aria-label="Dismiss toast" class="text-white/80 hover:text-white px-1 inline-flex items-center justify-center">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+
+    <!-- Quick Actions Bar (Top of Seller Dashboard — Includes My Credits) -->
+    <section id="slrQuickActionsSection" aria-label="Quick Actions"></section>
+
+    <!-- Tab Panels Wrapper (Direct Load, Zero Skeleton Flash) -->
+    <div class="min-h-[520px]">
+      <!-- TAB 1: OVERVIEW -->
+      <section id="tab-overview" class="slr-tab-panel u24-tab-panel flex flex-col gap-5"></section>
+
+      <!-- TAB 2: PIPELINE KANBAN -->
+      <section id="tab-pipeline" hidden class="slr-tab-panel u24-tab-panel flex flex-col gap-5"></section>
+
+      <!-- TAB 3: CUSTOMERS & DETAIL -->
+      <section id="tab-customers" hidden class="slr-tab-panel u24-tab-panel flex flex-col gap-5"></section>
+
+      <!-- TAB 4: SCHEDULE CALENDAR -->
+      <section id="tab-schedule" hidden class="slr-tab-panel u24-tab-panel flex flex-col gap-5"></section>
+
+      <!-- TAB 5: FINANCE / PROFIT -->
+      <section id="tab-profit" hidden class="slr-tab-panel u24-tab-panel flex flex-col gap-5"></section>
+
+      <!-- TAB 6: CREDIT WALLET -->
+      <section id="tab-credit" hidden class="slr-tab-panel u24-tab-panel flex flex-col gap-5"></section>
+
+      <!-- TAB 7: VISITING CARD SCANNER -->
+      <section id="tab-scanner" hidden class="slr-tab-panel u24-tab-panel flex flex-col gap-5"></section>
+    </div>
+
+    <!-- Bottom Disclaimer Card -->
+    <footer class="u24-surface p-4 flex flex-wrap items-center justify-between gap-3 text-body-sm text-light-on-surface-variant">
+      <span>Operated by <strong class="text-light-on-surface">USEUS24 SERVICE PVT LTD</strong> • Support: <a href="tel:+918851424070" class="text-brand-green font-label hover:underline">+91 8851-4240-70</a> • All profit, deals, credits &amp; companies are DEMO/SAMPLE preview only.</span>
+      <div class="flex flex-wrap items-center gap-2">
+        <a id="slrFooterHomeLink" href="../index.html" class="px-3 py-1.5 rounded-sm bg-light-surface border border-light-outline-variant text-label-sm font-label text-light-on-surface hover:border-brand-green">Exchange Home</a>
+        <a id="slrFooterSellLink" href="../sell/index.html" class="px-3 py-1.5 rounded-sm bg-light-surface border border-light-outline-variant text-label-sm font-label text-brand-green hover:border-brand-green">List Stock Form</a>
+        <a id="slrFooterCustLink" href="../customer-dashboard/index.html" class="px-3 py-1.5 rounded-sm bg-light-surface border border-light-outline-variant text-label-sm font-label text-light-on-surface hover:border-brand-green">Customer Dashboard</a>
+        <a id="slrFooterDrvLink" href="../driver-dashboard/index.html" class="px-3 py-1.5 rounded-sm bg-light-surface border border-light-outline-variant text-label-sm font-label text-light-on-surface hover:border-brand-green">Driver Dashboard</a>
+      </div>
+    </footer>
+  </main>
+
+  <!-- Modals: Add Deal, Lost Reason, Company Detail, Add Follow-up, Credit Confirm, Fake Lead Refund, GST Invoice, Account Sheet -->
+  <div id="slrModalRoot"></div>
+
+  <!-- Mobile Bottom Navigation: Home, Pipeline, Scan (Center Highlighted), Profit, Account -->
+  <nav id="slr-bottom-nav" aria-label="Seller Mobile Navigation" class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-light-surface border-t border-light-outline-variant">
+    <div class="grid grid-cols-5 items-end">
+      <button type="button" data-slr-bnav="overview" onclick="window.slrSwitchTab('overview')" class="slr-bnav-btn flex flex-col items-center justify-center min-h-[56px] gap-0.5 text-label-sm text-brand-green font-label">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+        <span>Home</span>
+      </button>
+      <button type="button" data-slr-bnav="pipeline" onclick="window.slrSwitchTab('pipeline')" class="slr-bnav-btn flex flex-col items-center justify-center min-h-[56px] gap-0.5 text-label-sm text-light-on-surface-variant">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2"/><path d="M9 3v18"/><path d="M15 3v18"/></svg>
+        <span>Pipeline</span>
+      </button>
+      <button type="button" data-slr-bnav="scanner" onclick="window.slrSwitchTab('scanner')" aria-label="Scan Visiting Card" class="slr-bnav-btn flex flex-col items-center justify-end min-h-[56px] pb-1.5 text-label-sm text-brand-green font-label">
+        <span class="u24-scan-center-btn -mt-4 w-12 h-12 rounded-full bg-brand-green text-white ring-4 ring-light-surface flex items-center justify-center">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg>
+        </span>
+        <span class="mt-0.5 text-[11px] font-label">Scan</span>
+      </button>
+      <button type="button" data-slr-bnav="profit" onclick="window.slrSwitchTab('profit')" class="slr-bnav-btn flex flex-col items-center justify-center min-h-[56px] gap-0.5 text-label-sm text-light-on-surface-variant">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
+        <span>Profit</span>
+      </button>
+      <button type="button" data-slr-bnav="account" onclick="window.slrOpenAccountSheet()" class="slr-bnav-btn flex flex-col items-center justify-center min-h-[56px] gap-0.5 text-label-sm text-light-on-surface-variant">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>Account</span>
+      </button>
+    </div>
+  </nav>
+
+  <script src="../assets/data.js"></script>
+  <script src="../assets/components.js"></script>
+  <script src="../assets/seller-dashboard.js"></script>
+</body>
+</html>

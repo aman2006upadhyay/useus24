@@ -7,10 +7,9 @@
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script src="../assets/tailwind-config.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/styles.css" />
 </head>
-<body data-nav="shared-truck" class="min-h-screen bg-light-surface text-light-on-surface font-body antialiased">
+<body data-nav="shared-truck" class="min-h-screen bg-light-background text-light-on-surface font-body antialiased">
   <div id="u24-header"></div>
 
   <main class="max-w-7xl mx-auto px-4 lg:px-6 py-6 lg:py-8 pb-32 lg:pb-12 flex flex-col gap-7">
@@ -30,10 +29,10 @@
           <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container text-label-sm text-light-on-surface-variant">DEMO • SAMPLE FREIGHT</span>
         </div>
         <h1 class="font-headline text-headline-lg-mobile lg:text-display-lg text-light-on-surface">
-          Shared Truck — khali jagah, kam bhada
+          Shared Truck — empty space, lower freight
         </h1>
         <p class="text-body-lg text-light-on-surface-variant max-w-2xl">
-          Truck mein khali space book karo. Poora truck lene ki zaroorat nahi, sirf apne material ka per-kg bhada do.
+          Book empty space in a truck. No need to hire a full truck — pay only per-kg freight for your material.
         </p>
         <div class="flex flex-wrap items-center gap-3 pt-1">
           <a href="#truckSearchSection" class="u24-pressable px-5 py-3 rounded-md bg-light-primary text-light-on-primary text-label-lg hover:opacity-90">Find Truck Space</a>
@@ -90,51 +89,51 @@
     </section>
 
     <!-- 2. Search Bar + Popular Route Chips -->
-    <section id="truckSearchSection" class="p-5 rounded-lg bg-light-surface border border-light-outline-variant flex flex-col gap-4">
+    <section id="truckSearchSection" class="u24-surface p-5 flex flex-col gap-4">
       <form id="truckSearchForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end">
         <div class="lg:col-span-2">
           <label for="stFrom" class="block text-label-md mb-1">From City</label>
-          <select id="stFrom" class="w-full rounded-md border-light-outline-variant text-body-md">
+          <select id="stFrom" class="w-full rounded-sm border-light-outline-variant text-body-md">
             <option value="All">All Origin Cities</option>
           </select>
         </div>
         <div class="lg:col-span-2">
           <label for="stTo" class="block text-label-md mb-1">To City</label>
-          <select id="stTo" class="w-full rounded-md border-light-outline-variant text-body-md">
+          <select id="stTo" class="w-full rounded-sm border-light-outline-variant text-body-md">
             <option value="All">All Drop Cities</option>
           </select>
         </div>
         <div class="lg:col-span-2">
           <label for="stDate" class="block text-label-md mb-1">Date</label>
-          <input id="stDate" type="date" class="w-full rounded-md border-light-outline-variant text-body-md" />
+          <input id="stDate" type="date" class="w-full rounded-sm border-light-outline-variant text-body-md" />
         </div>
         <div class="lg:col-span-2">
           <label for="stMaterial" class="block text-label-md mb-1">Material</label>
-          <input id="stMaterial" type="text" placeholder="Steel, PVC, HDPE..." class="w-full rounded-md border-light-outline-variant text-body-md" />
+          <input id="stMaterial" type="text" placeholder="Steel, PVC, HDPE..." class="w-full rounded-sm border-light-outline-variant text-body-md" />
         </div>
         <div class="lg:col-span-2">
           <label for="stQty" class="block text-label-md mb-1">Quantity</label>
           <div class="flex gap-1.5">
-            <input id="stQty" type="number" min="1" value="2000" class="w-full min-w-0 rounded-md border-light-outline-variant text-body-md tabular-nums" />
-            <select id="stQtyUnit" aria-label="Weight unit" class="rounded-md border-light-outline-variant text-body-sm shrink-0">
+            <input id="stQty" type="number" min="1" value="2000" class="w-full min-w-0 rounded-sm border-light-outline-variant text-body-md tabular-nums" />
+            <select id="stQtyUnit" aria-label="Weight unit" class="rounded-sm border-light-outline-variant text-body-sm shrink-0">
               <option value="kg">kg</option>
               <option value="tonne">ton</option>
             </select>
           </div>
         </div>
         <div class="lg:col-span-2 flex gap-2">
-          <button type="submit" id="truckSearchBtn" class="u24-pressable flex-1 py-2.5 px-4 rounded-md bg-light-primary text-light-on-primary text-label-lg hover:opacity-90">Search</button>
-          <button type="button" id="truckResetBtn" class="px-3 py-2.5 rounded-md border border-light-outline-variant text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low">Reset</button>
+          <button type="submit" id="truckSearchBtn" class="u24-pressable flex-1 py-2.5 px-4 rounded-sm bg-brand-green text-white font-label text-label-lg hover:opacity-90">Search</button>
+          <button type="button" id="truckResetBtn" class="px-3 py-2.5 rounded-sm border border-light-outline-variant text-label-md text-light-on-surface-variant hover:border-brand-green">Reset</button>
         </div>
       </form>
 
       <div class="flex flex-wrap items-center gap-2 pt-1">
         <span class="text-label-sm text-light-on-surface-variant">Popular routes:</span>
-        <button type="button" class="route-chip px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-md text-light-on-surface hover:border-brand-green hover:bg-light-primary-container" data-from="Jalandhar" data-to="Delhi">Jalandhar → Delhi</button>
-        <button type="button" class="route-chip px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-md text-light-on-surface hover:border-brand-green hover:bg-light-primary-container" data-from="Delhi" data-to="Jaipur">Delhi → Jaipur</button>
-        <button type="button" class="route-chip px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-md text-light-on-surface hover:border-brand-green hover:bg-light-primary-container" data-from="Ahmedabad" data-to="Mumbai">Ahmedabad → Mumbai</button>
-        <button type="button" class="route-chip px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-md text-light-on-surface hover:border-brand-green hover:bg-light-primary-container" data-from="Ludhiana" data-to="Delhi">Ludhiana → Delhi</button>
-        <button type="button" id="testEmptyRouteChip" class="px-3 py-1.5 rounded-full bg-light-surface border border-light-outline-variant text-label-sm text-light-on-surface-variant hover:border-brand-green">Test No-Truck Route</button>
+        <button type="button" class="route-chip px-3 py-1.5 rounded-sm bg-light-surface border border-light-outline-variant text-label-md font-label text-light-on-surface hover:border-brand-green hover:bg-light-primary-container" data-from="Jalandhar" data-to="Delhi">Jalandhar → Delhi</button>
+        <button type="button" class="route-chip px-3 py-1.5 rounded-sm bg-light-surface border border-light-outline-variant text-label-md font-label text-light-on-surface hover:border-brand-green hover:bg-light-primary-container" data-from="Delhi" data-to="Jaipur">Delhi → Jaipur</button>
+        <button type="button" class="route-chip px-3 py-1.5 rounded-sm bg-light-surface border border-light-outline-variant text-label-md font-label text-light-on-surface hover:border-brand-green hover:bg-light-primary-container" data-from="Ahmedabad" data-to="Mumbai">Ahmedabad → Mumbai</button>
+        <button type="button" class="route-chip px-3 py-1.5 rounded-sm bg-light-surface border border-light-outline-variant text-label-md font-label text-light-on-surface hover:border-brand-green hover:bg-light-primary-container" data-from="Ludhiana" data-to="Delhi">Ludhiana → Delhi</button>
+        <button type="button" id="testEmptyRouteChip" class="px-3 py-1.5 rounded-sm bg-light-surface border border-light-outline-variant text-label-sm text-light-on-surface-variant hover:border-brand-green">Test No-Truck Route</button>
       </div>
     </section>
 
@@ -145,103 +144,97 @@
           <h2 class="font-headline text-headline-md text-light-on-surface">Available Truck Space</h2>
           <p class="text-body-sm text-light-on-surface-variant">All freight rates &amp; transporters shown below are SAMPLE / DEMO entries.</p>
         </div>
-        <button type="button" id="openPostTruckBtn2" class="px-4 py-2 rounded-md border border-light-outline-variant text-label-md text-light-primary hover:bg-light-primary-container">+ Post Truck Space</button>
+        <button type="button" id="openPostTruckBtn2" class="px-4 py-2 rounded-sm bg-light-surface border border-light-outline-variant text-label-md font-label text-brand-green hover:bg-light-primary-container">+ Post Truck Space</button>
       </div>
 
-      <div class="relative min-h-[240px]">
-        <div id="truckCardsList" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
-
-        <!-- Skeleton Loading Grid -->
-        <div id="truckSkeletonGrid" class="u24-skel-layer absolute inset-0 z-10 bg-light-surface grid grid-cols-1 lg:grid-cols-2 gap-4 pointer-events-none" aria-hidden="true">
-          <div class="p-5 rounded-lg border border-light-outline-variant flex flex-col gap-4"><div class="w-48 h-6 rounded u24-skel-bar"></div><div class="w-full h-16 rounded-md u24-skel-bar"></div><div class="w-full h-28 rounded-md u24-skel-bar"></div></div>
-          <div class="p-5 rounded-lg border border-light-outline-variant flex flex-col gap-4"><div class="w-48 h-6 rounded u24-skel-bar"></div><div class="w-full h-16 rounded-md u24-skel-bar"></div><div class="w-full h-28 rounded-md u24-skel-bar"></div></div>
-        </div>
-      </div>
+      <div id="truckCardsList" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
 
       <!-- Empty Search State ("Request This Route") -->
-      <div id="truckEmptyState" hidden class="p-6 lg:p-8 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col items-center text-center gap-4">
-        <div class="w-28 h-24 rounded-md bg-white border border-light-outline-variant overflow-hidden flex items-center justify-center">
+      <div id="truckEmptyState" hidden class="u24-surface p-6 lg:p-8 flex flex-col items-center text-center gap-4">
+        <div class="w-28 h-24 rounded-sm bg-light-surface-container overflow-hidden flex items-center justify-center">
           <img src="../assets/images/track-delivery.jpg" alt="No truck available on selected route" class="w-full h-full object-contain scale-110" />
         </div>
         <div>
-          <h3 class="font-headline text-title-lg text-light-on-surface">Is route par abhi koi truck nahi hai</h3>
+          <h3 class="font-headline text-title-lg text-light-on-surface">No trucks available on this route right now</h3>
           <p class="text-body-sm text-light-on-surface-variant mt-1">Submit route requirements below to notify transporters on WhatsApp (DEMO preview).</p>
         </div>
-        <button type="button" id="toggleRouteReqFormBtn" class="px-5 py-2.5 rounded-md bg-light-primary text-light-on-primary text-label-lg hover:opacity-90">Request This Route</button>
+        <button type="button" id="toggleRouteReqFormBtn" class="px-5 py-2.5 rounded-sm bg-brand-green text-white font-label text-label-lg hover:opacity-90">Request This Route</button>
 
-        <form id="routeReqForm" hidden class="w-full max-w-xl p-5 rounded-lg bg-light-surface border border-light-outline-variant text-left grid grid-cols-1 sm:grid-cols-2 gap-3 mt-1">
+        <form id="routeReqForm" hidden class="w-full max-w-xl p-5 rounded-sm bg-light-surface-container text-left grid grid-cols-1 sm:grid-cols-2 gap-3 mt-1">
           <div>
             <label for="rrFrom" class="block text-label-md mb-1">From City</label>
-            <input id="rrFrom" type="text" required placeholder="e.g. Chennai" class="w-full rounded-md border-light-outline-variant text-body-md" />
+            <input id="rrFrom" type="text" required placeholder="e.g. Chennai" class="w-full rounded-sm border-light-outline-variant text-body-md" />
           </div>
           <div>
             <label for="rrTo" class="block text-label-md mb-1">To City</label>
-            <input id="rrTo" type="text" required placeholder="e.g. Delhi" class="w-full rounded-md border-light-outline-variant text-body-md" />
+            <input id="rrTo" type="text" required placeholder="e.g. Delhi" class="w-full rounded-sm border-light-outline-variant text-body-md" />
           </div>
           <div>
             <label for="rrDate" class="block text-label-md mb-1">Target Date</label>
-            <input id="rrDate" type="date" required class="w-full rounded-md border-light-outline-variant text-body-md" />
+            <input id="rrDate" type="date" required class="w-full rounded-sm border-light-outline-variant text-body-md" />
           </div>
           <div>
             <label for="rrQty" class="block text-label-md mb-1">Quantity (kg)</label>
-            <input id="rrQty" type="number" min="100" value="2000" required class="w-full rounded-md border-light-outline-variant text-body-md tabular-nums" />
+            <input id="rrQty" type="number" min="100" value="2000" required class="w-full rounded-sm border-light-outline-variant text-body-md tabular-nums" />
           </div>
           <div class="sm:col-span-2">
             <label for="rrWhatsapp" class="block text-label-md mb-1">Your WhatsApp Number</label>
-            <input id="rrWhatsapp" type="tel" required placeholder="+91 98XXXXXXXX" class="w-full rounded-md border-light-outline-variant text-body-md" />
+            <input id="rrWhatsapp" type="tel" required placeholder="+91 98XXXXXXXX" class="w-full rounded-sm border-light-outline-variant text-body-md" />
           </div>
           <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-2 pt-1">
-            <span class="text-label-sm text-light-on-surface-variant">Truck milte hi WhatsApp par bata denge (DEMO)</span>
-            <button type="submit" class="px-5 py-2.5 rounded-md bg-light-primary text-light-on-primary text-label-md hover:opacity-90">Submit Route Request (Demo)</button>
+            <span class="text-label-sm text-light-on-surface-variant">We will notify you on WhatsApp once a truck is available (DEMO)</span>
+            <button type="submit" class="px-5 py-2.5 rounded-sm bg-brand-green text-white font-label text-label-md hover:opacity-90">Submit Route Request (Demo)</button>
           </div>
         </form>
-        <div id="rrSuccessMsg" hidden class="p-3.5 rounded-md bg-light-primary-container text-light-on-primary-container text-body-md font-label"></div>
+        <div id="rrSuccessMsg" hidden class="p-3.5 rounded-sm bg-light-primary-container text-light-on-primary-container text-body-md font-label"></div>
       </div>
     </section>
 
-    <!-- 4. Clear Logistics Rules Section (Hindi + English) -->
-    <section class="p-5 lg:p-6 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-3">
-      <div class="flex items-center justify-between gap-2">
+    <!-- 4. Clear Logistics Rules Section (ONE Surface + 1px Divided Items) -->
+    <section class="u24-surface overflow-hidden">
+      <div class="px-5 py-4 border-b border-light-outline-variant flex items-center justify-between gap-2">
         <h2 class="font-headline text-title-lg text-light-on-surface">Shared Truck Rules &amp; Compliance</h2>
-        <span class="px-2 py-0.5 rounded-full bg-light-surface border border-light-outline-variant text-label-sm">IMPORTANT</span>
+        <span class="px-2 py-0.5 rounded-sm bg-light-surface-container text-label-sm font-label">IMPORTANT</span>
       </div>
-      <ul class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-body-md text-light-on-surface-variant">
-        <li class="p-3 rounded-md bg-light-surface border border-light-outline-variant flex items-start gap-2">
-          <span class="material-symbols-outlined text-title-md text-light-primary shrink-0 mt-0.5" aria-hidden="true">verified_user</span>
-          <span>Material legal hona chahiye, GST invoice aur e-way bill zaroori hai</span>
+      <ul class="grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-light-outline-variant text-body-md text-light-on-surface-variant">
+        <li class="p-4 flex items-start gap-2.5 border-b border-light-outline-variant">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 mt-0.5" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>
+          <span>Material must be lawful; a GST invoice and e-way bill are mandatory</span>
         </li>
-        <li class="p-3 rounded-md bg-light-surface border border-light-outline-variant flex items-start gap-2">
-          <span class="material-symbols-outlined text-title-md text-light-primary shrink-0 mt-0.5" aria-hidden="true">inventory</span>
-          <span>Loading/unloading kiski zimmedari hai, booking se pehle confirm hoga</span>
+        <li class="p-4 flex items-start gap-2.5 border-b border-light-outline-variant">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 mt-0.5" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/><path d="m3.3 7 8.7 5 8.7-5"/><path d="M12 22V12"/></svg>
+          <span>Loading/unloading responsibility is confirmed prior to booking confirmation</span>
         </li>
-        <li class="p-3 rounded-md bg-light-surface border border-light-outline-variant flex items-start gap-2">
-          <span class="material-symbols-outlined text-title-md text-light-primary shrink-0 mt-0.5" aria-hidden="true">payments</span>
-          <span>Freight rate final booking par confirm hoga, website rate SAMPLE hai</span>
+        <li class="p-4 flex items-start gap-2.5">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 mt-0.5" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
+          <span>Final freight rate is confirmed at booking; displayed website rates are SAMPLE</span>
         </li>
-        <li class="p-3 rounded-md bg-light-surface border border-light-outline-variant flex items-start gap-2">
-          <span class="material-symbols-outlined text-title-md text-light-primary shrink-0 mt-0.5" aria-hidden="true">handshake</span>
-          <span>Payment terms transporter ke saath confirm honge</span>
+        <li class="p-4 flex items-start gap-2.5">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 mt-0.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+          <span>Payment terms are confirmed directly with the transporter</span>
         </li>
       </ul>
     </section>
   </main>
 
-  <!-- Mobile 390px Sticky Quick Bar cleanly ABOVE Bottom Navigation (never covering content/nav) -->
+  <!-- Mobile 390px Sticky Quick Bar cleanly ABOVE Bottom Navigation -->
   <div class="lg:hidden fixed bottom-[57px] left-0 right-0 z-30 bg-light-surface border-t border-light-outline-variant px-3 py-2 grid grid-cols-2 gap-2">
-    <a href="#truckSearchSection" class="py-2 rounded-md border border-light-outline-variant text-center text-label-md text-light-on-surface bg-light-surface-container-low">Search Route</a>
-    <button type="button" id="mobQuickBookBtn" class="py-2 rounded-md bg-light-primary text-light-on-primary text-center text-label-md">Book Space (Demo)</button>
+    <a href="#truckSearchSection" class="py-2 rounded-sm border border-light-outline-variant text-center text-label-md font-label text-light-on-surface bg-light-surface">Search Route</a>
+    <button type="button" id="mobQuickBookBtn" class="py-2 rounded-sm bg-brand-green text-white text-center font-label text-label-md">Book Space (Demo)</button>
   </div>
 
-  <!-- Book Space Modal (UI Flow + 5-Step Status Tracker) -->
-  <div id="bookSpaceModal" hidden class="fixed inset-0 z-50 bg-black/50 backdrop-blur-[2px] flex items-center justify-center p-4 overflow-y-auto">
-    <div role="dialog" aria-modal="true" aria-labelledby="bsModalTitle" class="bg-light-surface rounded-xl border border-light-outline-variant w-full max-w-lg p-5 lg:p-6 flex flex-col gap-4 max-h-[90vh] overflow-y-auto">
+  <!-- Book Space Modal -->
+  <div id="bookSpaceModal" hidden class="fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-4 overflow-y-auto">
+    <div role="dialog" aria-modal="true" aria-labelledby="bsModalTitle" class="u24-overlay-card w-full max-w-lg p-5 lg:p-6 flex flex-col gap-4 max-h-[90vh] overflow-y-auto">
       <div class="flex items-start justify-between gap-2 pb-2 border-b border-light-outline-variant">
         <div>
-          <span class="px-2 py-0.5 rounded-full bg-light-surface-container text-label-sm">DEMO BOOKING • SAMPLE RATE</span>
+          <span class="px-2 py-0.5 rounded-sm bg-light-surface-container text-label-sm font-label">DEMO BOOKING • SAMPLE RATE</span>
           <h3 id="bsModalTitle" class="font-headline text-title-lg text-light-on-surface mt-1">Book Shared Truck Space</h3>
           <p id="bsModalSub" class="text-body-sm text-light-on-surface-variant"></p>
         </div>
-        <button type="button" id="bsModalClose" aria-label="Close modal" class="w-10 h-10 rounded-full hover:bg-light-surface-container flex items-center justify-center">✕</button>
+        <button type="button" id="bsModalClose" aria-label="Close modal" class="w-10 h-10 rounded-sm hover:bg-light-surface-container flex items-center justify-center text-light-on-surface-variant">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
       </div>
 
       <form id="bookSpaceForm" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -298,30 +291,32 @@
           <h4 class="font-headline text-title-lg">Booking request sent (DEMO)</h4>
           <p id="bsSuccessSummary" class="text-body-sm mt-1"></p>
         </div>
-        <div class="p-4 rounded-md bg-light-surface-container-low border border-light-outline-variant">
+        <div class="p-4 rounded-sm bg-light-surface-container border border-light-outline-variant">
           <p class="text-label-sm uppercase text-light-on-surface-variant mb-3">Status Tracker (DEMO)</p>
           <div class="grid grid-cols-5 gap-1 text-center text-[11px] leading-tight">
-            <div class="flex flex-col items-center gap-1 text-light-primary font-label"><span class="w-6 h-6 rounded-full bg-light-primary text-white flex items-center justify-center">✓</span><span>Request Sent</span></div>
+            <div class="flex flex-col items-center gap-1 text-brand-green font-label"><span class="w-6 h-6 rounded-full bg-brand-green text-white flex items-center justify-center"><svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span><span>Request Sent</span></div>
             <div class="flex flex-col items-center gap-1 text-light-on-surface-variant"><span class="w-6 h-6 rounded-full bg-light-surface border border-light-outline-variant flex items-center justify-center">2</span><span>Transporter Confirmed</span></div>
             <div class="flex flex-col items-center gap-1 text-light-on-surface-variant"><span class="w-6 h-6 rounded-full bg-light-surface border border-light-outline-variant flex items-center justify-center">3</span><span>Truck Arrived</span></div>
             <div class="flex flex-col items-center gap-1 text-light-on-surface-variant"><span class="w-6 h-6 rounded-full bg-light-surface border border-light-outline-variant flex items-center justify-center">4</span><span>Loaded</span></div>
             <div class="flex flex-col items-center gap-1 text-light-on-surface-variant"><span class="w-6 h-6 rounded-full bg-light-surface border border-light-outline-variant flex items-center justify-center">5</span><span>Delivered</span></div>
           </div>
         </div>
-        <button type="button" id="bsDoneCloseBtn" class="w-full py-2.5 rounded-md border border-light-outline-variant text-label-lg">Done</button>
+        <button type="button" id="bsDoneCloseBtn" class="w-full py-2.5 rounded-sm border border-light-outline-variant font-label text-label-lg">Done</button>
       </div>
     </div>
   </div>
 
   <!-- Post Your Truck Space Modal -->
-  <div id="postTruckModal" hidden class="fixed inset-0 z-50 bg-black/50 backdrop-blur-[2px] flex items-center justify-center p-4 overflow-y-auto">
-    <div role="dialog" aria-modal="true" aria-labelledby="ptModalTitle" class="bg-light-surface rounded-xl border border-light-outline-variant w-full max-w-lg p-5 lg:p-6 flex flex-col gap-4 max-h-[90vh] overflow-y-auto">
+  <div id="postTruckModal" hidden class="fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-4 overflow-y-auto">
+    <div role="dialog" aria-modal="true" aria-labelledby="ptModalTitle" class="u24-overlay-card w-full max-w-lg p-5 lg:p-6 flex flex-col gap-4 max-h-[90vh] overflow-y-auto">
       <div class="flex items-start justify-between gap-2 pb-2 border-b border-light-outline-variant">
         <div>
-          <span class="px-2 py-0.5 rounded-full bg-light-surface-container text-label-sm">TRANSPORTER / SELLER DEMO</span>
+          <span class="px-2 py-0.5 rounded-sm bg-light-surface-container text-label-sm font-label">TRANSPORTER / SELLER DEMO</span>
           <h3 id="ptModalTitle" class="font-headline text-title-lg text-light-on-surface mt-1">Post Your Truck Space</h3>
         </div>
-        <button type="button" id="ptModalClose" aria-label="Close post truck modal" class="w-10 h-10 rounded-full hover:bg-light-surface-container flex items-center justify-center">✕</button>
+        <button type="button" id="ptModalClose" aria-label="Close post truck modal" class="w-10 h-10 rounded-sm hover:bg-light-surface-container flex items-center justify-center text-light-on-surface-variant">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
       </div>
 
       <form id="postTruckForm" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
@@ -473,12 +468,12 @@
           const initQty = minNeedKg > 0 && minNeedKg <= availKg ? minNeedKg : Math.min(2000, availKg);
           const c = calcFreight(t, initQty);
           return `
-            <article data-truck-id="${t.id}" class="u24-card-hover p-5 rounded-lg bg-light-surface border border-light-outline-variant flex flex-col gap-4">
+            <article data-truck-id="${t.id}" class="u24-surface p-5 flex flex-col gap-4">
               <div class="flex flex-wrap items-start justify-between gap-2">
                 <div>
                   <div class="flex items-center gap-2 flex-wrap">
                     <h3 class="font-headline text-title-lg text-light-on-surface">${t.fromCity} → ${t.toCity}</h3>
-                    <span class="px-2 py-0.5 rounded-full bg-light-surface-container text-label-sm">DEMO</span>
+                    <span class="px-2 py-0.5 rounded-sm bg-light-surface-container text-label-sm font-label">DEMO</span>
                   </div>
                   <p class="text-body-sm text-light-on-surface-variant mt-0.5">${t.departureLabel} • ${t.vehicleType}</p>
                 </div>
@@ -488,19 +483,19 @@
                 </div>
               </div>
 
-              <!-- Highlighted Available Space + Capacity / Loaded Grid -->
-              <div class="grid grid-cols-3 gap-2.5 items-stretch">
-                <div class="p-3 rounded-md bg-light-surface-container-low border border-light-outline-variant text-center">
+              <!-- Highlighted Available Space + Capacity / Loaded Strip -->
+              <div class="rounded-sm border border-light-outline-variant grid grid-cols-3 divide-x divide-light-outline-variant overflow-hidden text-center">
+                <div class="p-3 bg-light-surface">
                   <span class="text-label-sm text-light-on-surface-variant block">Capacity</span>
                   <strong class="font-headline text-title-md text-light-on-surface tabular-nums">${t.capacityTon} ton</strong>
                 </div>
-                <div class="p-3 rounded-md bg-light-surface-container-low border border-light-outline-variant text-center">
+                <div class="p-3 bg-light-surface">
                   <span class="text-label-sm text-light-on-surface-variant block">Loaded</span>
                   <strong class="font-headline text-title-md text-light-on-surface tabular-nums">${t.loadedTon} ton</strong>
                 </div>
-                <div class="p-3 rounded-md bg-brand-mint border border-brand-green text-center">
+                <div class="p-3 bg-brand-mint">
                   <span class="text-label-sm text-light-on-primary-container block font-label">Available Space</span>
-                  <strong class="font-headline text-headline-md text-light-primary tabular-nums">${t.availableTon} ton</strong>
+                  <strong class="font-headline text-headline-md text-brand-green tabular-nums">${t.availableTon} ton</strong>
                   <span class="block text-[11px] text-light-on-primary-container tabular-nums">(${availKg.toLocaleString("en-IN")} kg)</span>
                 </div>
               </div>
@@ -508,25 +503,25 @@
               <!-- Transporter Identity -->
               <div class="flex flex-wrap items-center justify-between gap-2 text-body-sm py-2 border-y border-light-outline-variant">
                 <span class="font-label text-light-on-surface">${t.transporterName}</span>
-                <span class="px-2 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container text-label-sm">Verified GST</span>
+                <span class="px-2 py-0.5 rounded-sm bg-light-primary-container text-light-on-primary-container text-label-sm font-label">Verified GST</span>
               </div>
 
               <!-- Inline Freight Calculator -->
-              <div class="p-3.5 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2">
+              <div class="p-3.5 rounded-sm bg-light-surface-container flex flex-col gap-2">
                 <div class="flex items-center justify-between gap-2">
                   <label for="calc-qty-${t.id}" class="text-label-md text-light-on-surface">Freight Calculator (kg)</label>
-                  <input id="calc-qty-${t.id}" type="number" min="100" max="${availKg}" step="100" value="${initQty}" data-trk-calc="${t.id}" class="w-28 rounded-md border-light-outline-variant text-body-md text-right tabular-nums" />
+                  <input id="calc-qty-${t.id}" type="number" min="100" max="${availKg}" step="100" value="${initQty}" data-trk-calc="${t.id}" class="w-28 rounded-sm border-light-outline-variant text-body-md text-right tabular-nums" />
                 </div>
                 <div class="text-body-sm flex flex-col gap-1" id="calc-out-${t.id}">
                   <div class="flex justify-between gap-2"><span class="text-light-on-surface-variant">Base Freight (${c.q.toLocaleString("en-IN")} × ${window.u24FormatINR(t.freightPerKg)} SAMPLE)</span><strong class="tabular-nums">${window.u24FormatWholeINR(c.base)}</strong></div>
                   <div class="flex justify-between gap-2"><span class="text-light-on-surface-variant">Loading Charge (SAMPLE)</span><span class="tabular-nums">${window.u24FormatWholeINR(c.loading)}</span></div>
                   <div class="flex justify-between gap-2"><span class="text-light-on-surface-variant">GST 5% GTA (SAMPLE)</span><span class="tabular-nums">${window.u24FormatWholeINR(c.gst)}</span></div>
-                  <div class="flex justify-between gap-2 pt-1 border-t border-light-outline-variant text-body-md font-label"><span>Final Estimated Total</span><strong class="text-light-primary tabular-nums">${window.u24FormatWholeINR(c.total)}</strong></div>
+                  <div class="flex justify-between gap-2 pt-1 border-t border-light-outline-variant text-body-md font-label"><span>Final Estimated Total</span><strong class="text-brand-green tabular-nums">${window.u24FormatWholeINR(c.total)}</strong></div>
                   <div class="flex justify-between gap-2 text-label-sm text-light-on-surface-variant"><span>Advance (10% SAMPLE): <strong class="text-light-on-surface">${window.u24FormatWholeINR(c.advance)}</strong></span><span>Balance: <strong class="text-light-on-surface">${window.u24FormatWholeINR(c.balance)}</strong></span></div>
                 </div>
               </div>
 
-              <button type="button" data-book-truck="${t.id}" class="u24-pressable w-full py-2.5 rounded-md bg-light-primary text-light-on-primary text-label-lg hover:opacity-90">Book Space</button>
+              <button type="button" data-book-truck="${t.id}" class="u24-pressable w-full py-2.5 min-h-[46px] rounded-sm bg-brand-green text-white font-label text-label-lg hover:opacity-90">Book Space</button>
             </article>
           `;
         }).join("");
@@ -559,16 +554,7 @@
           });
         });
 
-        if (skel && !skel.hidden) {
-          if (window.u24IsReducedMotion && window.u24IsReducedMotion()) {
-            skel.hidden = true;
-          } else {
-            setTimeout(() => {
-              skel.classList.add("is-fading-out");
-              setTimeout(() => { skel.hidden = true; }, 200);
-            }, 220);
-          }
-        }
+        // Direct render without artificial shimmer lock
       }
 
       document.getElementById("truckSearchForm").addEventListener("submit", (e) => {
@@ -608,14 +594,15 @@
         e.preventDefault();
         const box = document.getElementById("rrSuccessMsg");
         box.hidden = false;
-        box.textContent = `Truck milte hi WhatsApp par bata denge (DEMO) — Request logged for ${document.getElementById("rrFrom").value} → ${document.getElementById("rrTo").value} (${document.getElementById("rrQty").value} kg).`;
+        box.textContent = `We will notify you on WhatsApp once a truck is available (DEMO) — Request logged for ${document.getElementById("rrFrom").value} → ${document.getElementById("rrTo").value} (${document.getElementById("rrQty").value} kg).`;
       });
 
       // Book Modal Close & Submit
       const bsModal = document.getElementById("bookSpaceModal");
-      document.getElementById("bsModalClose").addEventListener("click", () => { bsModal.hidden = true; });
-      document.getElementById("bsDoneCloseBtn").addEventListener("click", () => { bsModal.hidden = true; });
-      bsModal.addEventListener("click", (e) => { if (e.target === bsModal) bsModal.hidden = true; });
+      const closeBs = () => (window.u24CloseModal ? window.u24CloseModal(bsModal) : (bsModal.hidden = true));
+      document.getElementById("bsModalClose").addEventListener("click", closeBs);
+      document.getElementById("bsDoneCloseBtn").addEventListener("click", closeBs);
+      bsModal.addEventListener("click", (e) => { if (e.target === bsModal) closeBs(); });
       document.getElementById("bookSpaceForm").addEventListener("submit", (e) => {
         e.preventDefault();
         if (!selectedTruck) return;
@@ -635,8 +622,9 @@
       };
       document.getElementById("openPostTruckBtn").addEventListener("click", openPostModal);
       document.getElementById("openPostTruckBtn2").addEventListener("click", openPostModal);
-      document.getElementById("ptModalClose").addEventListener("click", () => { ptModal.hidden = true; });
-      ptModal.addEventListener("click", (e) => { if (e.target === ptModal) ptModal.hidden = true; });
+      const closePt = () => (window.u24CloseModal ? window.u24CloseModal(ptModal) : (ptModal.hidden = true));
+      document.getElementById("ptModalClose").addEventListener("click", closePt);
+      ptModal.addEventListener("click", (e) => { if (e.target === ptModal) closePt(); });
 
       function updatePtAvail() {
         const cap = Number(document.getElementById("ptCapTon").value) || 0;

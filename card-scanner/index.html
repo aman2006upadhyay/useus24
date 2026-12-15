@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="en" data-root="..">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Scan Visiting Card — Useus24 (DEMO OCR)</title>
+  <meta name="description" content="Scan a business visiting card (DEMO OCR), auto-fill details, tag Suppliers/Buyers/Transporters, and save privately to My Companies." />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../assets/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/styles.css" />
+</head>
+<body data-nav="scanner" class="min-h-screen bg-light-background text-light-on-surface font-body antialiased overflow-x-clip">
+  <div id="u24-header"></div>
+
+  <main class="max-w-7xl mx-auto px-4 lg:px-6 pt-5 pb-28 lg:pb-12 flex flex-col gap-6">
+    <!-- Top Header & Role Quick Bar -->
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <nav class="flex items-center gap-2 text-body-sm text-light-on-surface-variant mb-1">
+          <a id="bcHome" href="/" class="text-brand-green hover:underline font-label">Home</a>
+          <span>/</span>
+          <a id="bcComp" href="/meri-companies" class="text-brand-green hover:underline font-label">My Companies</a>
+          <span>/</span>
+          <span>Scan Visiting Card</span>
+        </nav>
+        <div class="flex flex-wrap items-center gap-2">
+          <h1 class="font-headline text-headline-lg-mobile sm:text-headline-lg text-light-on-surface">Scan Visiting Card</h1>
+          <span class="px-2.5 py-0.5 rounded-sm bg-light-surface border border-light-outline-variant text-light-on-surface-variant text-label-sm font-label">DEMO OCR • FOR ALL USERS</span>
+        </div>
+        <p class="text-body-sm text-light-on-surface-variant mt-0.5">Keep the card inside the frame — scan, upload a photo, or enter details manually.</p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <a id="goMeriCompaniesBtn" href="/meri-companies" class="inline-flex items-center gap-1.5 px-4 min-h-[44px] rounded-sm bg-light-primary-container text-light-on-primary-container font-label text-label-md hover:opacity-90">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/></svg>
+          <span>My Companies (<span id="scanTotalSavedNum">7</span>)</span>
+        </a>
+        <a id="backCustLink" href="/customer-dashboard" class="px-3.5 min-h-[44px] inline-flex items-center rounded-sm bg-light-surface border border-light-outline-variant text-label-md font-label text-light-on-surface hover:border-brand-green">Customer</a>
+        <a id="backSellLink" href="/sell" class="px-3.5 min-h-[44px] inline-flex items-center rounded-sm bg-light-surface border border-light-outline-variant text-label-md font-label text-light-on-surface hover:border-brand-green">Seller</a>
+        <a id="backDrvLink" href="/driver-dashboard" class="px-3.5 min-h-[44px] inline-flex items-center rounded-sm bg-light-surface border border-light-outline-variant text-label-md font-label text-light-on-surface hover:border-brand-green">Driver</a>
+      </div>
+    </div>
+
+    <!-- Two Column Scanner Workspace (Direct Render, Zero Skeleton Lock) -->
+    <div>
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+        <!-- Left 5 Columns: Camera Frame + Scan Line + Action Buttons + Demo Presets -->
+        <section class="lg:col-span-5 u24-surface p-5 flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="font-headline text-title-lg text-light-on-surface">1. Keep the card inside the frame</h2>
+            <span id="scanStatusPill" class="px-2.5 py-0.5 rounded-sm bg-light-surface-container text-label-sm font-label text-light-on-surface-variant">Ready</span>
+          </div>
+
+          <!-- Viewfinder Placeholder with Action-Only Single Scan Line -->
+          <div id="scanFrameBox" class="relative rounded-sm border border-dashed border-brand-green bg-[#F2F7F4] aspect-[16/10] overflow-hidden flex items-center justify-center p-4">
+            <div id="scanLineAnim" hidden class="u24-scan-line-once z-20"></div>
+
+            <!-- Corner Reticle Accents -->
+            <span class="pointer-events-none absolute top-2.5 left-2.5 w-5 h-5 border-t-2 border-l-2 border-brand-green rounded-tl"></span>
+            <span class="pointer-events-none absolute top-2.5 right-2.5 w-5 h-5 border-t-2 border-r-2 border-brand-green rounded-tr"></span>
+            <span class="pointer-events-none absolute bottom-2.5 left-2.5 w-5 h-5 border-b-2 border-l-2 border-brand-green rounded-bl"></span>
+            <span class="pointer-events-none absolute bottom-2.5 right-2.5 w-5 h-5 border-b-2 border-r-2 border-brand-green rounded-br"></span>
+
+            <!-- Card Mockup Preview -->
+            <div id="scanCardVisual" class="w-full h-full rounded-sm bg-light-surface p-4 flex flex-col justify-between">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <p id="previewCardCompany" class="font-headline text-title-md text-light-on-surface truncate">Visiting Card Preview (DEMO)</p>
+                  <p id="previewCardCity" class="text-label-sm text-light-on-surface-variant truncate">Align card inside frame or pick a sample below</p>
+                </div>
+                <span class="px-2 py-0.5 rounded-sm bg-light-primary-container text-light-on-primary-container text-[10px] font-label shrink-0">DEMO CARD</span>
+              </div>
+              <div class="flex items-end justify-between gap-2 pt-3 border-t border-light-outline-variant">
+                <div class="min-w-0">
+                  <p id="previewCardPerson" class="font-title text-body-md font-label text-light-on-surface truncate">Person Name</p>
+                  <p id="previewCardPhone" class="text-label-sm text-brand-green tabular-nums truncate">+91 98XXX XX000</p>
+                </div>
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="shrink-0" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4"/><path d="M10 9H8"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+              </div>
+            </div>
+
+            <div id="scanUploadedSlot" hidden class="w-full h-full"></div>
+          </div>
+
+          <input id="scanGalleryInput" type="file" accept="image/*" class="hidden" />
+
+          <!-- 3 Mode Buttons -->
+          <div class="grid grid-cols-1 sm:grid-cols-3 gap-2">
+            <button type="button" id="btnPhotoLo" onclick="scanTakePhotoDemo()" class="min-h-[48px] px-3 rounded-sm bg-brand-green text-white font-label text-label-md hover:opacity-90 inline-flex items-center justify-center gap-1.5 u24-btn-press">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"/><circle cx="12" cy="13" r="3"/></svg>
+              <span>Take Photo</span>
+            </button>
+            <button type="button" id="btnGalleryUpload" onclick="document.getElementById('scanGalleryInput').click()" class="min-h-[48px] px-3 rounded-sm bg-light-surface border border-light-outline-variant font-label text-label-md text-light-on-surface hover:border-brand-green inline-flex items-center justify-center gap-1.5">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="18" x="3" y="3" rx="2" ry="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.086-3.086a2 2 0 0 0-2.828 0L6 21"/></svg>
+              <span>Upload from Gallery</span>
+            </button>
+            <button type="button" id="btnManualFill" onclick="scanManualMode()" class="min-h-[48px] px-3 rounded-sm bg-light-surface border border-light-outline-variant font-label text-label-md text-light-on-surface hover:border-brand-green inline-flex items-center justify-center gap-1.5">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></svg>
+              <span>Enter Manually</span>
+            </button>
+          </div>
+
+          <!-- Quick Presets (No Nested Card Border) -->
+          <div class="pt-3 border-t border-light-outline-variant flex flex-col gap-2">
+            <span class="text-label-sm font-label text-light-on-surface-variant">Quick DEMO Card Presets (Click to simulate scan):</span>
+            <div id="scanPresetsWrap" class="flex flex-col gap-1.5"></div>
+          </div>
+
+          <!-- Privacy Note -->
+          <div class="p-3.5 rounded-sm bg-brand-mint flex items-start gap-2.5 text-body-sm text-light-on-surface">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 mt-0.5" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+            <span><strong>Privacy:</strong> Your companies stay private in your account — other users cannot view them. Edit / delete anytime (DEMO).</span>
+          </div>
+        </section>
+
+        <!-- Right 7 Columns: Review & Edit Form + Relation Tagging + Save Success -->
+        <section class="lg:col-span-7 u24-surface p-5 sm:p-6 flex flex-col gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-light-outline-variant">
+            <div>
+              <h2 class="font-headline text-title-lg text-light-on-surface">2. Review Details</h2>
+              <p class="text-body-sm text-light-on-surface-variant">Check the mobile number (masked DEMO) and relation tag before saving.</p>
+            </div>
+            <span class="px-2.5 py-0.5 rounded-sm bg-light-surface-container text-label-sm font-label text-light-on-surface-variant">DEMO OCR</span>
+          </div>
+
+          <!-- Duplicate Warning Banner -->
+          <div id="scanDupWarn" hidden role="alert" class="p-3.5 rounded-sm bg-[#FEF3C7] flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-start gap-2 min-w-0">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#92400E" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="shrink-0 mt-0.5" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3Z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>
+              <div class="min-w-0">
+                <p class="font-label text-body-sm text-[#92400E]">This company is already saved</p>
+                <p id="scanDupMeta" class="text-label-sm text-[#92400E]"></p>
+              </div>
+            </div>
+            <div class="flex flex-wrap items-center gap-2 shrink-0">
+              <a id="scanDupViewLink" href="/meri-companies" class="px-3 py-1.5 rounded-sm bg-light-surface border border-[#92400E]/30 text-label-sm font-label text-[#92400E]">View Existing</a>
+              <button type="button" id="scanDupSaveAnywayBtn" onclick="scanSaveAnyway()" class="px-3 py-1.5 rounded-sm bg-[#92400E] text-white text-label-sm font-label hover:opacity-90">Save Anyway</button>
+            </div>
+          </div>
+
+          <!-- Review Form -->
+          <form id="scanReviewForm" class="flex flex-col gap-4">
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <label class="flex flex-col gap-1">
+                <span class="text-label-sm font-label text-light-on-surface-variant">Person Name *</span>
+                <input id="fPerson" type="text" required placeholder="e.g. Rajesh Agarwal (DEMO)" class="min-h-[48px] rounded-sm border-light-outline-variant text-[16px]" />
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="text-label-sm font-label text-light-on-surface-variant">Company Name *</span>
+                <input id="fCompany" type="text" required placeholder="e.g. StarFlex Pipe Industries (DEMO)" class="min-h-[48px] rounded-sm border-light-outline-variant text-[16px]" />
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="text-label-sm font-label text-light-on-surface-variant">Designation</span>
+                <input id="fDesig" type="text" placeholder="e.g. Director / Procurement Head" class="min-h-[48px] rounded-sm border-light-outline-variant text-[16px]" />
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="text-label-sm font-label text-light-on-surface-variant">City *</span>
+                <input id="fCity" type="text" required placeholder="e.g. Delhi NCR / Ahmedabad" class="min-h-[48px] rounded-sm border-light-outline-variant text-[16px]" />
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="text-label-sm font-label text-light-on-surface-variant">Mobile (Masked in DEMO) *</span>
+                <input id="fMobile" type="text" required placeholder="+91 98XXX XX412" class="min-h-[48px] rounded-sm border-light-outline-variant text-[16px] tabular-nums" />
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="text-label-sm font-label text-light-on-surface-variant">WhatsApp Number (DEMO)</span>
+                <input id="fWhatsapp" type="text" placeholder="+91 98XXX XX412" class="min-h-[48px] rounded-sm border-light-outline-variant text-[16px] tabular-nums" />
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="text-label-sm font-label text-light-on-surface-variant">Email</span>
+                <input id="fEmail" type="email" placeholder="contact@company.demo" class="min-h-[48px] rounded-sm border-light-outline-variant text-[16px]" />
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="text-label-sm font-label text-light-on-surface-variant">Website</span>
+                <input id="fWebsite" type="text" placeholder="www.company.demo" class="min-h-[48px] rounded-sm border-light-outline-variant text-[16px]" />
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="text-label-sm font-label text-light-on-surface-variant">Address</span>
+                <input id="fAddress" type="text" placeholder="Industrial Area / Plot No." class="min-h-[48px] rounded-sm border-light-outline-variant text-[16px]" />
+              </label>
+              <label class="flex flex-col gap-1">
+                <span class="text-label-sm font-label text-light-on-surface-variant">GST Number (Optional • DEMO)</span>
+                <input id="fGst" type="text" placeholder="Optional DEMO GST" class="min-h-[48px] rounded-sm border-light-outline-variant text-[16px]" />
+              </label>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <span class="text-label-sm font-label text-light-on-surface-variant">Material Interest Chips (Multiple select allowed):</span>
+              <div id="fMaterialChips" class="flex flex-wrap gap-1.5"></div>
+            </div>
+
+            <div class="p-4 rounded-sm bg-light-surface-container flex flex-col gap-2.5">
+              <div>
+                <span class="text-label-md font-label text-light-on-surface">Select Relation Tag (Multiple tags allowed) *</span>
+                <p class="text-label-sm text-light-on-surface-variant">This makes it easy to filter order history and follow-ups.</p>
+              </div>
+              <div id="fRelationChips" class="grid grid-cols-1 sm:grid-cols-2 gap-2"></div>
+            </div>
+
+            <label class="flex flex-col gap-1">
+              <span class="text-label-sm font-label text-light-on-surface-variant">Notes / Follow-up Context</span>
+              <textarea id="fNotes" rows="2" placeholder="Write meeting notes or price requirements..." class="rounded-sm border-light-outline-variant text-[16px]"></textarea>
+            </label>
+
+            <button type="submit" id="saveCardBtn" class="w-full min-h-[48px] rounded-sm bg-brand-green text-white font-label text-label-lg hover:opacity-90 inline-flex items-center justify-center gap-2 u24-btn-press">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11l5 5v11a2 2 0 0 1-2 2z"/><polyline points="17 21 17 13 7 13 7 21"/><polyline points="7 3 7 8 15 8"/></svg>
+              <span>Save Details</span>
+            </button>
+          </form>
+
+          <!-- Save Success Screen DEMO -->
+          <div id="scanSuccessBox" hidden class="p-5 rounded-sm bg-brand-mint flex flex-col gap-3">
+            <div class="flex items-center gap-2 text-brand-green font-headline text-title-lg">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="m9 12 2 2 4-4"/></svg>
+              <span>Company details saved (DEMO)</span>
+            </div>
+            <p id="scanSuccessSummary" class="text-body-md text-light-on-surface"></p>
+            <div class="flex flex-wrap gap-2 pt-1">
+              <a id="succViewCompaniesLink" href="/meri-companies" class="min-h-[46px] px-4 rounded-sm bg-light-surface border border-light-outline-variant font-label text-label-md text-light-on-surface inline-flex items-center justify-center gap-1.5">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/></svg>
+                <span>My Companies</span>
+              </a>
+              <a id="succViewDetailLink" href="/company-detail" class="min-h-[46px] px-4 rounded-sm bg-brand-green text-white font-label text-label-md inline-flex items-center justify-center gap-1.5">
+                <span>View Company</span>
+              </a>
+              <button type="button" onclick="scanManualMode()" class="min-h-[46px] px-4 rounded-sm bg-light-surface border border-light-outline-variant font-label text-label-md text-brand-green">
+                Scan Another Card
+              </button>
+            </div>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </main>
+
+  <div id="u24-footer"></div>
+  <div id="u24-bottom-nav"></div>
+
+  <script src="../assets/data.js"></script>
+  <script src="../assets/components.js"></script>
+  <script>
+    (function () {
+      var DATA = window.USEUS24_DATA;
+      var MATERIALS = ["PVC Resin", "Steel TMT", "HDPE", "PP Granules", "Calcium Carbonate", "PE Wax"];
+      var RELATIONS = [
+        { key: "Supplier", label: "I buy from this company (Supplier)" },
+        { key: "Buyer", label: "This company buys from me (Buyer)" },
+        { key: "Transporter", label: "Transporter" },
+        { key: "Consultant", label: "Consultant" },
+        { key: "Hub/Godown", label: "Hub or Warehouse" },
+        { key: "Other Contact", label: "Other Contact" }
+      ];
+
+      var selectedMaterials = ["PVC Resin"];
+      var selectedRelations = ["Buyer"];
+      var uploadedDataUrl = "";
+      var scanTimer = null;
+
+      function syncLinks() {
+        document.getElementById("bcHome").href = window.u24Url("/");
+        document.getElementById("bcComp").href = window.u24Url("/meri-companies");
+        document.getElementById("goMeriCompaniesBtn").href = window.u24Url("/meri-companies");
+        document.getElementById("backCustLink").href = window.u24Url("/customer-dashboard");
+        document.getElementById("backSellLink").href = window.u24Url("/sell");
+        document.getElementById("backDrvLink").href = window.u24Url("/driver-dashboard");
+        document.getElementById("succViewCompaniesLink").href = window.u24Url("/meri-companies");
+        document.getElementById("scanTotalSavedNum").textContent = String(window.u24Companies.getAll().length);
+      }
+
+      function renderMaterialChips() {
+        var wrap = document.getElementById("fMaterialChips");
+        wrap.innerHTML = MATERIALS.map(function (m) {
+          var active = selectedMaterials.indexOf(m) !== -1;
+          return '<button type="button" onclick="toggleScanMaterial(\'' + m + '\')" class="px-3 py-1.5 min-h-[38px] rounded-sm border text-label-sm font-label ' + (active ? "bg-light-primary-container text-light-on-primary-container border-brand-green" : "bg-light-surface text-light-on-surface-variant border-light-outline-variant") + '">' + m + "</button>";
+        }).join("");
+      }
+
+      window.toggleScanMaterial = function (mat) {
+        var idx = selectedMaterials.indexOf(mat);
+        if (idx >= 0) selectedMaterials.splice(idx, 1);
+        else selectedMaterials.push(mat);
+        renderMaterialChips();
+      };
+
+      function renderRelationChips() {
+        var wrap = document.getElementById("fRelationChips");
+        wrap.innerHTML = RELATIONS.map(function (rel) {
+          var active = selectedRelations.indexOf(rel.key) !== -1;
+          return (
+            '<button type="button" data-rel-key="' + rel.key + '" onclick="toggleScanRelation(\'' + rel.key + '\')" class="px-3.5 min-h-[44px] py-2 rounded-sm border text-left text-label-sm font-label flex items-center justify-between gap-2 ' + (active ? "bg-light-primary-container text-light-on-primary-container border-brand-green" : "bg-light-surface text-light-on-surface border-light-outline-variant hover:border-brand-green") + '">' +
+              "<span>" + rel.label + "</span>" +
+              window.u24Icon(active ? "check-circle-2" : "plus-circle", 17, "shrink-0") +
+            "</button>"
+          );
+        }).join("");
+      }
+
+      window.toggleScanRelation = function (key) {
+        var idx = selectedRelations.indexOf(key);
+        if (idx >= 0) {
+          if (selectedRelations.length > 1) selectedRelations.splice(idx, 1);
+        } else {
+          selectedRelations.push(key);
+        }
+        renderRelationChips();
+      };
+
+      function updateCardPreviewVisual() {
+        document.getElementById("previewCardCompany").textContent = document.getElementById("fCompany").value || "Visiting Card Preview (DEMO)";
+        document.getElementById("previewCardCity").textContent = (document.getElementById("fCity").value || "City") + (document.getElementById("fDesig").value ? " • " + document.getElementById("fDesig").value : "");
+        document.getElementById("previewCardPerson").textContent = document.getElementById("fPerson").value || "Person Name";
+        document.getElementById("previewCardPhone").textContent = document.getElementById("fMobile").value || "+91 98XXX XX000";
+      }
+
+      function checkDuplicateLive() {
+        var mob = document.getElementById("fMobile").value;
+        var cmp = document.getElementById("fCompany").value;
+        var match = window.u24Companies.findDuplicate(mob, cmp);
+        var box = document.getElementById("scanDupWarn");
+        if (match) {
+          document.getElementById("scanDupMeta").textContent = match.companyName + " (" + match.personName + " • " + match.mobile + ")";
+          document.getElementById("scanDupViewLink").href = window.u24Url("/company-detail?id=" + encodeURIComponent(match.id));
+          box.hidden = false;
+        } else {
+          box.hidden = true;
+        }
+      }
+
+      function applyPresetData(preset) {
+        document.getElementById("fPerson").value = preset.personName || "";
+        document.getElementById("fCompany").value = preset.companyName || "";
+        document.getElementById("fDesig").value = preset.designation || "";
+        document.getElementById("fCity").value = preset.city || "";
+        document.getElementById("fMobile").value = preset.mobile || "";
+        document.getElementById("fWhatsapp").value = preset.whatsapp || "";
+        document.getElementById("fEmail").value = preset.email || "";
+        document.getElementById("fWebsite").value = preset.website || "";
+        document.getElementById("fAddress").value = preset.address || "";
+        document.getElementById("fGst").value = preset.gst || "";
+        document.getElementById("fNotes").value = preset.notes || "";
+        selectedMaterials = (preset.materials || []).slice();
+        selectedRelations = (preset.relations && preset.relations.length) ? preset.relations.slice() : ["Buyer"];
+        renderMaterialChips();
+        renderRelationChips();
+        updateCardPreviewVisual();
+        checkDuplicateLive();
+      }
+
+      function triggerScanEffect(presetIndex) {
+        var preset = (DATA.scannerPresetsDemo || [])[presetIndex] || DATA.scannerPresetsDemo[1];
+        var pill = document.getElementById("scanStatusPill");
+        var line = document.getElementById("scanLineAnim");
+        document.getElementById("scanSuccessBox").hidden = true;
+        document.getElementById("scanReviewForm").hidden = false;
+
+        if (window.u24IsReducedMotion && window.u24IsReducedMotion()) {
+          applyPresetData(preset);
+          pill.textContent = "Scanned (DEMO)";
+          return;
+        }
+
+        pill.textContent = "Scanning (DEMO OCR)...";
+        pill.className = "px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container text-label-sm font-label";
+        line.hidden = false;
+        clearTimeout(scanTimer);
+        scanTimer = setTimeout(function () {
+          line.hidden = true;
+          pill.textContent = "Scan Complete (DEMO)";
+          applyPresetData(preset);
+          window.u24Toast("DEMO OCR filled form — check duplicate warning & relation tags.");
+        }, 900);
+      }
+
+      window.scanTakePhotoDemo = function () {
+        uploadedDataUrl = "";
+        var slot = document.getElementById("scanUploadedSlot");
+        slot.hidden = true;
+        slot.innerHTML = "";
+        document.getElementById("scanCardVisual").hidden = false;
+        triggerScanEffect(1);
+      };
+
+      window.scanApplyPreset = function (idx) {
+        uploadedDataUrl = "";
+        var slot = document.getElementById("scanUploadedSlot");
+        slot.hidden = true;
+        slot.innerHTML = "";
+        document.getElementById("scanCardVisual").hidden = false;
+        triggerScanEffect(idx);
+      };
+
+      window.scanManualMode = function () {
+        clearTimeout(scanTimer);
+        document.getElementById("scanLineAnim").hidden = true;
+        document.getElementById("scanStatusPill").textContent = "Manual Entry";
+        document.getElementById("scanSuccessBox").hidden = true;
+        document.getElementById("scanReviewForm").hidden = false;
+        uploadedDataUrl = "";
+        var slot = document.getElementById("scanUploadedSlot");
+        slot.hidden = true;
+        slot.innerHTML = "";
+        document.getElementById("scanCardVisual").hidden = false;
+        ["fPerson", "fCompany", "fDesig", "fCity", "fMobile", "fWhatsapp", "fEmail", "fWebsite", "fAddress", "fGst", "fNotes"].forEach(function (id) {
+          document.getElementById(id).value = "";
+        });
+        document.getElementById("scanDupWarn").hidden = true;
+        updateCardPreviewVisual();
+        document.getElementById("fPerson").focus();
+      };
+
+      document.getElementById("scanGalleryInput").addEventListener("change", function (e) {
+        var file = e.target.files && e.target.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function (ev) {
+          uploadedDataUrl = String(ev.target.result || "");
+          var slot = document.getElementById("scanUploadedSlot");
+          slot.innerHTML = '<img src="' + uploadedDataUrl + '" alt="Uploaded visiting card preview" class="w-full h-full object-contain bg-white rounded-lg" />';
+          slot.hidden = false;
+          document.getElementById("scanCardVisual").hidden = true;
+          triggerScanEffect(1);
+        };
+        reader.readAsDataURL(file);
+      });
+
+      ["fPerson", "fCompany", "fDesig", "fCity", "fMobile"].forEach(function (id) {
+        document.getElementById(id).addEventListener("input", function () {
+          updateCardPreviewVisual();
+          checkDuplicateLive();
+        });
+      });
+
+      window.scanSaveAnyway = function () {
+        document.getElementById("scanDupWarn").hidden = true;
+        var form = document.getElementById("scanReviewForm");
+        if (form.checkValidity()) {
+          form.dispatchEvent(new Event("submit", { cancelable: true, bubbles: true }));
+        } else {
+          form.reportValidity();
+        }
+      };
+
+      document.getElementById("scanReviewForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var saved = window.u24Companies.add({
+          personName: document.getElementById("fPerson").value.trim(),
+          companyName: document.getElementById("fCompany").value.trim(),
+          designation: document.getElementById("fDesig").value.trim(),
+          city: document.getElementById("fCity").value.trim(),
+          mobile: document.getElementById("fMobile").value.trim(),
+          whatsapp: document.getElementById("fWhatsapp").value.trim() || document.getElementById("fMobile").value.trim(),
+          email: document.getElementById("fEmail").value.trim(),
+          website: document.getElementById("fWebsite").value.trim(),
+          address: document.getElementById("fAddress").value.trim(),
+          gst: document.getElementById("fGst").value.trim(),
+          materials: selectedMaterials.slice(),
+          relations: selectedRelations.slice(),
+          notes: document.getElementById("fNotes").value.trim(),
+          cardPhotoDataUrl: uploadedDataUrl
+        });
+
+        document.getElementById("scanReviewForm").hidden = true;
+        document.getElementById("scanSuccessBox").hidden = false;
+        document.getElementById("scanSuccessSummary").textContent =
+          saved.companyName + " (" + saved.personName + " • " + saved.city + ") saved under tags: " + saved.relations.join(", ") + " (DEMO).";
+        document.getElementById("succViewDetailLink").href = window.u24Url("/company-detail?id=" + encodeURIComponent(saved.id));
+        document.getElementById("scanTotalSavedNum").textContent = String(window.u24Companies.getAll().length);
+        window.u24Toast("Saved to My Companies (DEMO)");
+      });
+
+      function init() {
+        syncLinks();
+        var pWrap = document.getElementById("scanPresetsWrap");
+        pWrap.innerHTML = (DATA.scannerPresetsDemo || []).map(function (p, i) {
+          return '<button type="button" onclick="scanApplyPreset(' + i + ')" class="w-full text-left px-3 py-2 min-h-[42px] rounded-sm bg-light-surface border border-light-outline-variant hover:border-brand-green text-label-sm font-label text-light-on-surface flex items-center justify-between gap-2"><span class="truncate">' + p.label + '</span>' + window.u24Icon("scan-line", 16, "text-brand-green shrink-0") + '</button>';
+        }).join("");
+
+        renderMaterialChips();
+        renderRelationChips();
+
+        var pre = (DATA.scannerPresetsDemo || [])[1];
+        if (pre) applyPresetData(pre);
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>

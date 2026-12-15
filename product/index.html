@@ -7,13 +7,12 @@
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script src="../assets/tailwind-config.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/styles.css" />
 </head>
-<body data-nav="market" class="min-h-screen bg-light-surface text-light-on-surface font-body antialiased">
+<body data-nav="market" class="min-h-screen bg-light-background text-light-on-surface font-body antialiased">
   <div id="u24-header"></div>
 
-  <main class="max-w-7xl mx-auto px-4 lg:px-6 py-6 lg:py-8 flex flex-col gap-8">
+  <main class="max-w-7xl mx-auto px-4 lg:px-6 pt-5 pb-8 flex flex-col gap-6">
     <nav class="flex flex-wrap items-center gap-2 text-body-sm text-light-on-surface-variant" id="prodBreadcrumb"></nav>
 
     <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start" id="productDetailRoot"></div>
@@ -59,11 +58,11 @@
       `).join("");
 
       document.getElementById("productDetailRoot").innerHTML = `
-        <div class="lg:col-span-6 flex flex-col gap-4">
-          <div class="p-3 rounded-lg bg-brand-mint border border-light-outline-variant">
-            <img src="${window.u24Asset(product.image)}" alt="${product.name}" class="w-full aspect-[4/3] object-cover rounded-md" />
+        <div class="lg:col-span-6 flex flex-col gap-5">
+          <div class="u24-surface p-3">
+            <img src="${window.u24Asset(product.image)}" alt="${product.name}" class="w-full aspect-[4/3] object-cover rounded-sm" />
           </div>
-          <div class="p-5 rounded-lg bg-light-surface border border-light-outline-variant">
+          <div class="u24-surface p-5">
             <h2 class="font-headline text-title-lg text-light-on-surface">Technical Specifications</h2>
             <table class="w-full mt-2">
               <tbody>
@@ -75,15 +74,15 @@
           </div>
         </div>
 
-        <div class="lg:col-span-6 p-5 lg:p-6 rounded-lg bg-light-surface border border-light-outline-variant flex flex-col gap-4">
+        <div class="lg:col-span-6 u24-surface p-5 lg:p-6 flex flex-col gap-4">
           <div class="flex flex-wrap items-center justify-between gap-2">
             <div class="flex flex-wrap items-center gap-2">
-              <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface text-label-sm">${product.category}</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container text-label-sm">Verified Supplier</span>
-              <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant text-label-sm">SAMPLE PRICE</span>
+              <span class="px-2.5 py-0.5 rounded-sm bg-light-surface-container text-light-on-surface text-label-sm font-label">${product.category}</span>
+              <span class="px-2.5 py-0.5 rounded-sm bg-light-primary-container text-light-on-primary-container text-label-sm font-label">Verified Supplier</span>
+              <span class="px-2.5 py-0.5 rounded-sm bg-light-surface-container text-light-on-surface-variant text-label-sm font-label">SAMPLE PRICE</span>
             </div>
-            <button type="button" data-fav-btn="${product.id}" onclick="window.u24Favs.toggle('${product.id}')" aria-label="Save to favourites" class="inline-flex items-center gap-1 px-3 py-1 rounded-full border text-label-sm">
-              <span class="material-symbols-outlined text-title-md" aria-hidden="true">favorite</span>
+            <button type="button" data-fav-btn="${product.id}" onclick="window.u24Favs.toggle('${product.id}')" aria-label="Save to favourites" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-sm border border-light-outline-variant text-label-sm font-label hover:border-brand-green">
+              ${window.u24Icon ? window.u24Icon("heart", 15) : ""}
               <span>Favourite</span>
             </button>
           </div>
@@ -93,48 +92,48 @@
             <p class="text-body-md text-light-on-surface-variant mt-1">${product.grade}</p>
           </div>
 
-          <div class="p-4 rounded-md bg-light-surface-container-low border border-light-outline-variant">
+          <div class="p-4 rounded-sm bg-light-surface-container">
             <div class="flex items-baseline justify-between gap-2 flex-wrap">
               <div>
                 <span class="font-headline text-headline-lg text-light-on-surface tabular-nums">${window.u24FormatINR(product.pricePerKg)}</span>
                 <span class="text-body-md text-light-on-surface-variant">/kg</span>
-                <span class="ml-2 px-2 py-0.5 rounded-full bg-light-surface border border-light-outline-variant text-label-sm">SAMPLE</span>
+                <span class="ml-2 px-2 py-0.5 rounded-sm bg-light-surface border border-light-outline-variant text-label-sm font-label">SAMPLE</span>
               </div>
-              <span class="px-2.5 py-1 rounded-full text-label-md tabular-nums ${isUp ? "bg-light-primary-container text-light-on-primary-container" : "bg-light-error-container text-light-on-error-container"}">${sign}${product.changePct.toFixed(2)}%</span>
+              <span class="px-2.5 py-1 rounded-sm text-label-md font-label tabular-nums ${isUp ? "bg-light-primary-container text-light-on-primary-container" : "bg-light-error-container text-light-on-error-container"}">${sign}${product.changePct.toFixed(2)}%</span>
             </div>
             <p class="text-body-sm text-light-on-surface-variant mt-1.5">Prices shown are samples — verified factory-delivered rate confirmed on quote.</p>
           </div>
 
-          <div class="p-4 rounded-md border border-light-outline-variant flex flex-col gap-2">
+          <div class="py-3 border-y border-light-outline-variant flex flex-col gap-2">
             <div class="flex items-center justify-between gap-2">
-              <a href="${window.u24Url("/supplier?id=" + encodeURIComponent(supplier.id))}" class="font-title text-title-md text-light-on-surface hover:text-light-primary">${supplier.name}</a>
-              <span class="px-2 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container text-label-sm">Verified GST</span>
+              <a href="${window.u24Url("/supplier?id=" + encodeURIComponent(supplier.id))}" class="font-title text-title-md text-light-on-surface hover:text-brand-green">${supplier.name}</a>
+              <span class="px-2 py-0.5 rounded-sm bg-light-primary-container text-light-on-primary-container text-label-sm font-label">Verified GST</span>
             </div>
             <div class="flex flex-wrap gap-x-4 gap-y-1 text-body-sm text-light-on-surface-variant">
               <span><strong>City:</strong> ${product.city}</span>
-              <span><strong>Rating:</strong> ★ ${supplier.rating}</span>
+              <span><strong>Rating:</strong> ${supplier.rating} / 5</span>
               <span><strong>Stock:</strong> ${product.stockText}</span>
               <span><strong>MOQ:</strong> ${product.moqKg.toLocaleString("en-IN")} kg</span>
             </div>
-            <a href="${window.u24Url("/supplier?id=" + encodeURIComponent(supplier.id))}" class="text-label-md text-light-primary hover:underline">View Supplier Profile →</a>
+            <a href="${window.u24Url("/supplier?id=" + encodeURIComponent(supplier.id))}" class="text-label-md font-label text-brand-green hover:underline">View Supplier Profile →</a>
           </div>
 
           <div>
             <label for="qtyInput" class="block text-label-lg text-light-on-surface mb-2">Quantity (Min ${product.moqKg.toLocaleString("en-IN")} kg)</label>
             <div class="flex flex-wrap items-center gap-3">
-              <div class="inline-flex items-center border border-light-outline-variant rounded-md overflow-hidden">
+              <div class="inline-flex items-center border border-light-outline-variant rounded-sm overflow-hidden">
                 <button type="button" id="qtyMinus" class="w-10 h-10 bg-light-surface-container text-light-on-surface font-label">−</button>
                 <input type="number" id="qtyInput" value="${product.moqKg}" min="${product.moqKg}" step="${product.unitStep}" class="w-24 h-10 border-0 text-center font-label tabular-nums focus:ring-0" />
                 <button type="button" id="qtyPlus" class="w-10 h-10 bg-light-surface-container text-light-on-surface font-label">+</button>
               </div>
               <div class="flex flex-wrap gap-1.5">
-                <button type="button" class="qty-preset px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-sm" data-qty="${product.moqKg}">${product.moqKg} kg</button>
-                <button type="button" class="qty-preset px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-sm" data-qty="${product.moqKg * 2}">${(product.moqKg * 2).toLocaleString("en-IN")} kg</button>
-                <button type="button" class="qty-preset px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-sm" data-qty="${product.moqKg * 5}">${(product.moqKg * 5).toLocaleString("en-IN")} kg</button>
+                <button type="button" class="qty-preset px-3 py-1.5 rounded-sm bg-light-surface border border-light-outline-variant text-label-sm font-label hover:border-brand-green" data-qty="${product.moqKg}">${product.moqKg} kg</button>
+                <button type="button" class="qty-preset px-3 py-1.5 rounded-sm bg-light-surface border border-light-outline-variant text-label-sm font-label hover:border-brand-green" data-qty="${product.moqKg * 2}">${(product.moqKg * 2).toLocaleString("en-IN")} kg</button>
+                <button type="button" class="qty-preset px-3 py-1.5 rounded-sm bg-light-surface border border-light-outline-variant text-label-sm font-label hover:border-brand-green" data-qty="${product.moqKg * 5}">${(product.moqKg * 5).toLocaleString("en-IN")} kg</button>
               </div>
             </div>
 
-            <div class="mt-3 p-4 rounded-md bg-brand-mint border border-light-outline-variant flex flex-col gap-1.5">
+            <div class="mt-3 p-4 rounded-sm bg-brand-mint flex flex-col gap-1.5">
               <div class="flex justify-between text-body-md">
                 <span>Estimated Total <span class="text-label-sm">(SAMPLE)</span></span>
                 <strong id="totalEstimate" class="font-headline text-title-lg text-light-on-surface tabular-nums"></strong>
@@ -146,23 +145,23 @@
             </div>
           </div>
 
-          <div class="p-4 rounded-md border border-light-outline-variant flex flex-col gap-2">
+          <div class="py-3 border-t border-light-outline-variant flex flex-col gap-2">
             <p class="text-label-lg text-light-on-surface">Delivery Estimate (${product.deliveryDays} typical from ${product.city})</p>
             <div class="flex gap-2">
-              <input type="text" id="pinInput" maxlength="6" placeholder="6-digit pincode (e.g. 110059)" class="flex-1 rounded-md border-light-outline-variant text-body-md" />
-              <button type="button" id="pinCheckBtn" class="px-4 py-2 rounded-md border border-light-outline-variant text-label-md hover:bg-light-surface-container-low">Check</button>
+              <input type="text" id="pinInput" maxlength="6" placeholder="6-digit pincode (e.g. 110059)" class="flex-1 rounded-sm border-light-outline-variant text-body-md" />
+              <button type="button" id="pinCheckBtn" class="px-4 py-2 rounded-sm border border-light-outline-variant text-label-md font-label hover:border-brand-green">Check</button>
             </div>
             <p id="pinResult" class="text-body-sm text-light-on-surface-variant">Enter factory pincode to preview delivery window.</p>
           </div>
 
           <div class="grid grid-cols-2 gap-3 pt-1">
-            <a id="prodBuyNowBtn" href="#" class="px-4 py-3 rounded-md bg-light-primary text-light-on-primary text-center text-label-lg hover:opacity-90">Buy Now</a>
-            <a id="prodBookNowBtn" href="#" class="px-4 py-3 rounded-md bg-light-primary-container text-light-on-primary-container text-center text-label-lg border border-brand-green">Book (10% Adv)</a>
+            <a id="prodBuyNowBtn" href="#" class="px-4 py-3 min-h-[48px] flex items-center justify-center rounded-sm bg-brand-green text-white font-label text-label-lg hover:opacity-90">Buy Now</a>
+            <a id="prodBookNowBtn" href="#" class="px-4 py-3 min-h-[48px] flex items-center justify-center rounded-sm bg-light-primary-container text-light-on-primary-container font-label text-label-lg border border-brand-green">Book (10% Adv)</a>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
-            <button type="button" id="prodAddBasketBtn" class="px-4 py-2.5 rounded-md bg-light-surface-container-low border border-light-outline-variant text-label-md text-light-primary hover:border-brand-green">+ Add to Basket</button>
-            <button type="button" onclick="window.u24OpenQuoteModal('${product.id}')" class="px-4 py-2.5 rounded-md border border-light-outline-variant text-label-md hover:bg-light-surface-container-low">Get Quote</button>
-            <a id="prodAlertBtn" href="#" class="px-4 py-2.5 rounded-md border border-light-outline-variant text-center text-label-md hover:bg-light-surface-container-low">Price Alert</a>
+            <button type="button" id="prodAddBasketBtn" class="px-4 py-2.5 min-h-[44px] rounded-sm bg-light-surface border border-light-outline-variant text-label-md font-label text-brand-green hover:border-brand-green">+ Add to Basket</button>
+            <button type="button" onclick="window.u24OpenQuoteModal('${product.id}')" class="px-4 py-2.5 min-h-[44px] rounded-sm border border-light-outline-variant font-label text-label-md hover:border-brand-green">Get Quote</button>
+            <a id="prodAlertBtn" href="#" class="px-4 py-2.5 min-h-[44px] rounded-sm border border-light-outline-variant flex items-center justify-center font-label text-label-md hover:border-brand-green">Price Alert</a>
           </div>
         </div>
       `;

@@ -67,51 +67,53 @@ window.u24InitMarketWatch = function (opts) {
     const rows = allRows.slice(start, start + state.pageSize);
 
     const controlsHtml = `
-      <div class="p-3.5 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-wrap items-center justify-between gap-2 mb-4">
-        <span class="text-body-sm text-light-on-surface"><strong>Prices are samples</strong> — verified price on request.</span>
-        <span class="px-2 py-0.5 rounded-full bg-light-surface border border-light-outline-variant text-label-sm text-light-on-surface-variant">SAMPLE DATA</span>
-      </div>
-      <div class="p-3 rounded-lg bg-light-surface border border-light-outline-variant flex flex-wrap items-center justify-between gap-3 mb-4">
-        <div class="flex flex-wrap items-center gap-2 flex-1">
-          <input type="search" id="${opts.containerId}-q" value="${state.query.replace(/"/g, "&quot;")}" placeholder="Filter material, grade, supplier..." class="flex-1 min-w-[200px] rounded-md border-light-outline-variant text-body-md" />
-          <select id="${opts.containerId}-cat" class="rounded-md border-light-outline-variant text-body-md">
-            <option value="All">All Categories</option>
-            ${DATA.categories.map((c) => `<option value="${c}" ${state.category === c ? "selected" : ""}>${c}</option>`).join("")}
-          </select>
-          <select id="${opts.containerId}-city" class="rounded-md border-light-outline-variant text-body-md">
-            <option value="All">All Cities</option>
-            ${DATA.cities.map((c) => `<option value="${c}" ${state.city === c ? "selected" : ""}>${c}</option>`).join("")}
-          </select>
-          <select id="${opts.containerId}-sort" class="rounded-md border-light-outline-variant text-body-md">
-            <option value="default" ${state.sort === "default" ? "selected" : ""}>Sort: Default</option>
-            <option value="price_asc" ${state.sort === "price_asc" ? "selected" : ""}>Price: Low to High</option>
-            <option value="price_desc" ${state.sort === "price_desc" ? "selected" : ""}>Price: High to Low</option>
-            <option value="change_desc" ${state.sort === "change_desc" ? "selected" : ""}>24h Change</option>
-          </select>
+      <div class="u24-surface p-3.5 sm:p-4 mb-4 flex flex-col gap-3">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b border-light-outline-variant">
+          <span class="text-body-sm text-light-on-surface"><strong>Prices are samples</strong> — verified price on request.</span>
+          <span class="px-2 py-0.5 rounded-sm bg-light-surface-container text-label-sm font-label text-light-on-surface-variant">SAMPLE DATA</span>
         </div>
-        <button type="button" id="${opts.containerId}-reset" class="px-3.5 py-2 rounded-md border border-light-outline-variant text-label-md text-light-on-surface hover:bg-light-surface-container-low">Reset</button>
+        <div class="flex flex-wrap items-center justify-between gap-2.5">
+          <div class="flex flex-wrap items-center gap-2 flex-1">
+            <input type="search" id="${opts.containerId}-q" value="${state.query.replace(/"/g, "&quot;")}" placeholder="Filter material, grade, supplier..." class="flex-1 min-w-[200px] min-h-[40px] rounded-sm border-light-outline-variant text-body-md" />
+            <select id="${opts.containerId}-cat" class="min-h-[40px] rounded-sm border-light-outline-variant text-body-md">
+              <option value="All">All Categories</option>
+              ${DATA.categories.map((c) => `<option value="${c}" ${state.category === c ? "selected" : ""}>${c}</option>`).join("")}
+            </select>
+            <select id="${opts.containerId}-city" class="min-h-[40px] rounded-sm border-light-outline-variant text-body-md">
+              <option value="All">All Cities</option>
+              ${DATA.cities.map((c) => `<option value="${c}" ${state.city === c ? "selected" : ""}>${c}</option>`).join("")}
+            </select>
+            <select id="${opts.containerId}-sort" class="min-h-[40px] rounded-sm border-light-outline-variant text-body-md">
+              <option value="default" ${state.sort === "default" ? "selected" : ""}>Sort: Default</option>
+              <option value="price_asc" ${state.sort === "price_asc" ? "selected" : ""}>Price: Low to High</option>
+              <option value="price_desc" ${state.sort === "price_desc" ? "selected" : ""}>Price: High to Low</option>
+              <option value="change_desc" ${state.sort === "change_desc" ? "selected" : ""}>24h Change</option>
+            </select>
+          </div>
+          <button type="button" id="${opts.containerId}-reset" class="min-h-[40px] px-3.5 rounded-sm border border-light-outline-variant text-label-md font-label text-light-on-surface hover:border-brand-green">Reset</button>
+        </div>
       </div>
     `;
 
     let bodyHtml = "";
     if (allRows.length === 0) {
       bodyHtml = `
-        <div class="p-6 rounded-lg bg-light-surface border border-light-outline-variant flex flex-col gap-4">
+        <div class="u24-surface p-6 flex flex-col gap-4">
           <div class="flex flex-wrap items-center justify-between gap-4">
             <div class="flex items-center gap-4 min-w-0">
-              <img src="${window.u24Asset("assets/images/search-empty.jpg")}" alt="Search raw material warehouse stock" class="w-20 h-20 object-contain bg-white rounded-md border border-light-outline-variant p-1 shrink-0" />
+              <img src="${window.u24Asset("assets/images/search-empty.jpg")}" alt="Search raw material warehouse stock" class="w-20 h-20 object-contain bg-white rounded-sm p-1 shrink-0" />
               <h3 class="font-headline text-title-lg text-light-on-surface">No matching rates — Verified Top Suppliers</h3>
             </div>
-            <button type="button" id="${opts.containerId}-empty-reset" class="px-4 py-2 rounded-md bg-light-primary text-light-on-primary text-label-md">Show All Rates</button>
+            <button type="button" id="${opts.containerId}-empty-reset" class="px-4 py-2 rounded-sm bg-brand-green text-white font-label text-label-md">Show All Rates</button>
           </div>
-          <div id="${opts.containerId}-inline-suppliers" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+          <div id="${opts.containerId}-inline-suppliers" class="border-t border-light-outline-variant pt-4"></div>
         </div>
       `;
     } else {
       bodyHtml = `
-        <div class="hidden md:block rounded-lg bg-light-surface border border-light-outline-variant overflow-hidden">
+        <div class="hidden md:block u24-surface overflow-hidden">
           <table class="w-full text-left border-collapse">
-            <thead class="bg-light-surface-container-low border-b border-light-outline-variant text-label-md text-light-on-surface-variant uppercase">
+            <thead class="bg-light-surface-container border-b border-light-outline-variant text-label-md text-light-on-surface-variant uppercase">
               <tr>
                 <th class="px-3 py-3">Product</th>
                 <th class="px-3 py-3">Category</th>
@@ -126,82 +128,82 @@ window.u24InitMarketWatch = function (opts) {
             </thead>
             <tbody class="divide-y divide-light-outline-variant text-body-md">
               ${rows.map((p) => {
-                const sup = window.u24GetSupplier(p.supplierId);
-                const isUp = p.changePct >= 0;
-                const sign = p.changePct > 0 ? "+" : "";
-                const prodUrl = window.u24Url("/product?id=" + encodeURIComponent(p.id));
-                const bookUrl = window.u24Url("/book?id=" + encodeURIComponent(p.id));
-                const supUrl = window.u24Url("/supplier?id=" + encodeURIComponent(sup.id));
-                return `
-                  <tr class="hover:bg-light-surface-container-low">
+        const sup = window.u24GetSupplier(p.supplierId);
+        const isUp = p.changePct >= 0;
+        const sign = p.changePct > 0 ? "+" : "";
+        const prodUrl = window.u24Url("/product?id=" + encodeURIComponent(p.id));
+        const bookUrl = window.u24Url("/book?id=" + encodeURIComponent(p.id));
+        const supUrl = window.u24Url("/supplier?id=" + encodeURIComponent(sup.id));
+        return `
+                  <tr class="hover:bg-light-surface-container">
                     <td class="px-3 py-3">
-                      <a href="${prodUrl}" class="font-title font-label text-light-on-surface hover:text-light-primary">${p.name}</a>
+                      <a href="${prodUrl}" class="font-title font-label text-light-on-surface hover:text-brand-green">${p.name}</a>
                       <div class="text-body-sm text-light-on-surface-variant">${p.grade}</div>
                     </td>
                     <td class="px-3 py-3">${p.category}</td>
                     <td class="px-3 py-3 tabular-nums whitespace-nowrap">
                       <strong class="text-light-on-surface">${window.u24FormatINR(p.pricePerKg)}</strong>
-                      <span class="ml-1 px-1.5 py-0.5 rounded-full bg-light-surface-container text-label-sm text-light-on-surface-variant">SAMPLE</span>
+                      <span class="ml-1 px-1.5 py-0.5 rounded-sm bg-light-surface-container text-label-sm text-light-on-surface-variant">SAMPLE</span>
                     </td>
                     <td class="px-3 py-3 tabular-nums whitespace-nowrap">
-                      <span class="px-2 py-0.5 rounded-full text-label-sm ${isUp ? "bg-light-primary-container text-light-on-primary-container" : "bg-light-error-container text-light-on-error-container"}">${sign}${p.changePct.toFixed(2)}%</span>
+                      <span class="px-2 py-0.5 rounded-sm text-label-sm font-label ${isUp ? "bg-light-primary-container text-light-on-primary-container" : "bg-light-error-container text-light-on-error-container"}">${sign}${p.changePct.toFixed(2)}%</span>
                     </td>
                     <td class="px-3 py-3 tabular-nums">${window.u24FormatINR(p.high)}</td>
                     <td class="px-3 py-3 tabular-nums">${window.u24FormatINR(p.low)}</td>
-                    <td class="px-3 py-3"><a href="${supUrl}" class="text-light-primary hover:underline font-label">${sup.name}</a></td>
+                    <td class="px-3 py-3"><a href="${supUrl}" class="text-brand-green hover:underline font-label">${sup.name}</a></td>
                     <td class="px-3 py-3">${p.city}</td>
                     <td class="px-3 py-3 whitespace-nowrap">
                       <div class="flex items-center gap-1.5">
-                        <button type="button" data-fav-btn="${p.id}" onclick="window.u24Favs.toggle('${p.id}')" aria-label="Save to favourites" class="w-7 h-7 rounded-md border flex items-center justify-center">
-                          <span class="material-symbols-outlined text-body-md" aria-hidden="true">favorite</span>
+                        <button type="button" data-fav-btn="${p.id}" onclick="window.u24Favs.toggle('${p.id}')" aria-label="Save to favourites" class="w-8 h-8 rounded-sm border border-light-outline-variant flex items-center justify-center">
+                          ${window.u24Icon ? window.u24Icon("heart", 15) : ""}
                         </button>
-                        <button type="button" onclick="window.u24Basket.add('${p.id}')" class="px-2.5 py-1 rounded-md border border-light-outline-variant text-label-sm text-light-on-surface hover:border-brand-green">+ Basket</button>
-                        <a href="${prodUrl}" class="px-3 py-1 rounded-md bg-light-primary text-light-on-primary text-label-sm">Buy</a>
-                        <a href="${bookUrl}" class="px-3 py-1 rounded-md border border-light-outline-variant text-label-sm text-light-on-surface hover:bg-light-surface-container">Book</a>
+                        <button type="button" onclick="window.u24Basket.add('${p.id}')" class="px-2.5 py-1 rounded-sm border border-light-outline-variant text-label-sm text-light-on-surface hover:border-brand-green">+ Basket</button>
+                        <a href="${prodUrl}" class="px-3 py-1 rounded-sm bg-brand-green text-white font-label text-label-sm">Buy</a>
+                        <a href="${bookUrl}" class="px-3 py-1 rounded-sm border border-light-outline-variant text-label-sm text-light-on-surface hover:border-brand-green">Book</a>
                       </div>
                     </td>
                   </tr>
                 `;
-              }).join("")}
+      }).join("")}
             </tbody>
           </table>
         </div>
 
-        <div class="md:hidden flex flex-col gap-3">
+        <div class="md:hidden u24-surface divide-y divide-light-outline-variant overflow-hidden">
           ${rows.map((p) => {
-            const sup = window.u24GetSupplier(p.supplierId);
-            const isUp = p.changePct >= 0;
-            const sign = p.changePct > 0 ? "+" : "";
-            const prodUrl = window.u24Url("/product?id=" + encodeURIComponent(p.id));
-            const bookUrl = window.u24Url("/book?id=" + encodeURIComponent(p.id));
-            const supUrl = window.u24Url("/supplier?id=" + encodeURIComponent(sup.id));
-            return `
-              <div class="p-4 rounded-lg bg-light-surface border border-light-outline-variant flex flex-col gap-3">
+        const sup = window.u24GetSupplier(p.supplierId);
+        const isUp = p.changePct >= 0;
+        const sign = p.changePct > 0 ? "+" : "";
+        const prodUrl = window.u24Url("/product?id=" + encodeURIComponent(p.id));
+        const bookUrl = window.u24Url("/book?id=" + encodeURIComponent(p.id));
+        const supUrl = window.u24Url("/supplier?id=" + encodeURIComponent(sup.id));
+        return `
+              <div class="p-4 flex flex-col gap-3">
                 <div class="flex items-start justify-between gap-2">
                   <div>
                     <a href="${prodUrl}" class="font-title text-title-md text-light-on-surface">${p.name}</a>
                     <p class="text-body-sm text-light-on-surface-variant">${p.category} • ${p.city}</p>
                   </div>
                   <div class="flex items-center gap-1.5 shrink-0">
-                    <span class="px-2 py-0.5 rounded-full text-label-sm ${isUp ? "bg-light-primary-container text-light-on-primary-container" : "bg-light-error-container text-light-on-error-container"}">${sign}${p.changePct.toFixed(2)}%</span>
-                    <button type="button" data-fav-btn="${p.id}" onclick="window.u24Favs.toggle('${p.id}')" aria-label="Save to favourites" class="w-8 h-8 rounded-md border flex items-center justify-center">
-                      <span class="material-symbols-outlined text-title-md" aria-hidden="true">favorite</span>
+                    <span class="px-2 py-0.5 rounded-sm text-label-sm font-label ${isUp ? "bg-light-primary-container text-light-on-primary-container" : "bg-light-error-container text-light-on-error-container"}">${sign}${p.changePct.toFixed(2)}%</span>
+                    <button type="button" data-fav-btn="${p.id}" onclick="window.u24Favs.toggle('${p.id}')" aria-label="Save to favourites" class="w-8 h-8 rounded-sm border border-light-outline-variant flex items-center justify-center">
+                      ${window.u24Icon ? window.u24Icon("heart", 15) : ""}
                     </button>
                   </div>
                 </div>
-                <div class="p-3 rounded-md bg-light-surface-container-low grid grid-cols-2 gap-2 text-body-sm">
+                <div class="p-3 rounded-sm bg-light-surface-container grid grid-cols-2 gap-2 text-body-sm">
                   <div><strong class="tabular-nums">${window.u24FormatINR(p.pricePerKg)}/kg</strong> <span class="text-label-sm">SAMPLE</span></div>
                   <div class="text-right tabular-nums">${window.u24FormatINR(p.low)} – ${window.u24FormatINR(p.high)}</div>
-                  <div class="col-span-2"><a href="${supUrl}" class="text-light-primary font-label">${sup.name}</a> • Verified GST</div>
+                  <div class="col-span-2"><a href="${supUrl}" class="text-brand-green font-label">${sup.name}</a> • Verified GST</div>
                 </div>
                 <div class="grid grid-cols-3 gap-2">
-                  <button type="button" onclick="window.u24Basket.add('${p.id}')" class="px-2 py-2 rounded-md border border-light-outline-variant text-center text-label-sm text-light-on-surface hover:border-brand-green">+ Basket</button>
-                  <a href="${prodUrl}" class="px-2 py-2 rounded-md bg-light-primary text-light-on-primary text-center text-label-sm">Buy Now</a>
-                  <a href="${bookUrl}" class="px-2 py-2 rounded-md border border-light-outline-variant text-center text-label-sm">Book 10%</a>
+                  <button type="button" onclick="window.u24Basket.add('${p.id}')" class="px-2 py-2 min-h-[42px] rounded-sm border border-light-outline-variant text-center text-label-sm font-label text-light-on-surface hover:border-brand-green">+ Basket</button>
+                  <a href="${prodUrl}" class="px-2 py-2 min-h-[42px] rounded-sm bg-brand-green text-white font-label flex items-center justify-center text-label-sm">Buy Now</a>
+                  <a href="${bookUrl}" class="px-2 py-2 min-h-[42px] rounded-sm border border-light-outline-variant flex items-center justify-center text-label-sm font-label">Book 10%</a>
                 </div>
               </div>
             `;
-          }).join("")}
+      }).join("")}
         </div>
       `;
     }

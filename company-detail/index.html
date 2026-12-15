@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en" data-root="..">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Company Detail — My Companies | Useus24 (DEMO)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../assets/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/styles.css" />
+</head>
+<body data-nav="companies" class="min-h-screen bg-light-background text-light-on-surface font-body antialiased overflow-x-clip">
+  <div id="u24-header"></div>
+
+  <main class="max-w-7xl mx-auto px-4 lg:px-6 pt-5 pb-28 lg:pb-12 flex flex-col gap-6">
+    <!-- Breadcrumbs + Actions -->
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <nav class="flex items-center gap-2 text-body-sm text-light-on-surface-variant mb-1">
+          <a id="bcHome" href="/" class="text-brand-green hover:underline font-label">Home</a>
+          <span>/</span>
+          <a id="bcCompanies" href="/meri-companies" class="text-brand-green hover:underline font-label">My Companies</a>
+          <span>/</span>
+          <span id="bcCompanyTitle">Company</span>
+        </nav>
+        <div class="flex flex-wrap items-center gap-2">
+          <h1 id="cdTitle" class="font-headline text-headline-lg-mobile sm:text-headline-lg text-light-on-surface">Company Detail</h1>
+          <span class="px-2.5 py-0.5 rounded-sm bg-light-surface border border-light-outline-variant text-label-sm text-light-on-surface-variant font-label">DEMO</span>
+        </div>
+        <p id="cdSubtitle" class="text-body-md text-light-on-surface-variant mt-0.5"></p>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <button type="button" onclick="cdOpenEditModal()" class="min-h-[44px] px-4 rounded-sm bg-light-surface border border-light-outline-variant font-label text-label-md text-light-on-surface hover:border-brand-green inline-flex items-center gap-1.5">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20h9"/><path d="M16.376 3.622a1 1 0 0 1 3.002 3.002L7.368 18.635a2 2 0 0 1-.855.506l-2.872.838a.5.5 0 0 1-.62-.62l.838-2.872a2 2 0 0 1 .506-.854z"/></svg>
+          <span>Edit</span>
+        </button>
+        <button type="button" onclick="cdOpenDeleteModal()" class="min-h-[44px] px-4 rounded-sm bg-light-surface border border-red-200 font-label text-label-md text-brand-red hover:bg-red-50 inline-flex items-center gap-1.5">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+          <span>Delete</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Privacy Note -->
+    <div class="u24-surface p-3.5 bg-brand-mint text-body-sm text-light-on-surface flex items-center gap-2">
+      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#16A34A" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="shrink-0" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>
+      <span>My companies stay private in my own account — other users cannot view them. Edit / delete anytime (DEMO).</span>
+    </div>
+
+    <!-- Two Column Detail Layout -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+      <!-- Left 5 Columns: Visiting Card Photo + Follow-up + Notes Timeline -->
+      <div class="lg:col-span-5 flex flex-col gap-5">
+        <section class="u24-surface p-5 flex flex-col gap-4">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="font-headline text-title-lg text-light-on-surface">Visiting Card Photo</h2>
+            <div id="cdTagsRow" class="flex flex-wrap gap-2"></div>
+          </div>
+
+          <div id="cdCardPhotoFrame" class="rounded-sm bg-[#F2F7F4] aspect-[16/10] p-3.5 flex flex-col justify-between overflow-hidden">
+            <div id="cdUploadedSlot" hidden class="w-full h-full"></div>
+            <div id="cdMockCard" class="w-full h-full rounded-sm bg-light-surface p-4 flex flex-col justify-between">
+              <div class="flex items-start justify-between gap-2">
+                <div class="min-w-0">
+                  <p id="cdCardCompName" class="font-headline text-title-md text-light-on-surface truncate"></p>
+                  <p id="cdCardAddress" class="text-label-sm text-light-on-surface-variant truncate"></p>
+                </div>
+                <span class="px-2 py-0.5 rounded-sm bg-light-surface-container text-[10px] font-label shrink-0">VISITING CARD (DEMO)</span>
+              </div>
+              <div class="flex items-end justify-between gap-2 pt-3 border-t border-light-outline-variant">
+                <div class="min-w-0">
+                  <p id="cdCardPerson" class="font-title text-body-md font-label text-light-on-surface truncate"></p>
+                  <p id="cdCardDesig" class="text-label-sm text-light-on-surface-variant truncate"></p>
+                  <p id="cdCardPhone" class="text-label-sm text-brand-green font-label tabular-nums mt-0.5"></p>
+                </div>
+                <span id="cdCardCityBadge" class="px-2.5 py-0.5 rounded-sm bg-light-primary-container text-light-on-primary-container text-[11px] font-label shrink-0"></span>
+              </div>
+            </div>
+          </div>
+
+          <div id="cdMetaInfo" class="grid grid-cols-1 gap-1.5 text-body-sm text-light-on-surface-variant p-3 rounded-sm bg-light-surface-container"></div>
+
+          <div class="grid grid-cols-2 gap-2.5">
+            <button type="button" id="cdCallBtn" class="min-h-[48px] rounded-sm bg-brand-green text-white font-label text-label-md inline-flex items-center justify-center gap-1.5 hover:opacity-90">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+              <span>Call (DEMO)</span>
+            </button>
+            <a id="cdWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="min-h-[48px] rounded-sm bg-brand-mint text-light-on-primary-container font-label text-label-md inline-flex items-center justify-center gap-1.5">
+              <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+              <span>WhatsApp</span>
+            </a>
+          </div>
+        </section>
+
+        <section class="u24-surface p-5 border-brand-amber flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="font-headline text-title-lg text-light-on-surface">Follow-up Reminder</h2>
+            <span id="cdFollowupBadge" class="px-2.5 py-0.5 rounded-sm bg-[#FEF3C7] text-[#92400E] text-label-sm font-label">Due Today</span>
+          </div>
+          <p id="cdFollowupText" class="text-body-md text-light-on-surface"></p>
+          <div class="flex flex-wrap gap-2">
+            <button type="button" id="cdToggleFollowupBtn" onclick="cdToggleFollowupStatus()" class="min-h-[44px] px-4 rounded-sm bg-light-surface border border-light-outline-variant text-label-md font-label text-light-on-surface hover:border-brand-green">
+              Mark Follow-up Complete
+            </button>
+          </div>
+        </section>
+
+        <section class="u24-surface p-5 flex flex-col gap-3">
+          <h2 class="font-headline text-title-lg text-light-on-surface">Notes Timeline</h2>
+          <form id="cdAddNoteForm" class="flex flex-col sm:flex-row gap-2">
+            <input id="cdNewNoteInput" type="text" required placeholder="Write a new note..." class="flex-1 min-h-[48px] rounded-sm border-light-outline-variant text-[16px]" />
+            <button type="submit" class="min-h-[48px] px-4 rounded-sm bg-brand-green text-white font-label text-label-md shrink-0">Add Note</button>
+          </form>
+          <div id="cdNotesList" class="divide-y divide-light-outline-variant"></div>
+        </section>
+      </div>
+
+      <!-- Right 7 Columns: Tag-Specific Business History -->
+      <div id="cdHistoryCol" class="lg:col-span-7 flex flex-col gap-5"></div>
+
+    </div>
+  </main>
+
+  <div id="u24-footer"></div>
+  <div id="u24-bottom-nav"></div>
+
+  <!-- Edit Company Modal -->
+  <div id="cdEditModal" hidden class="fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-4">
+    <div class="u24-overlay-card w-full max-w-md p-5 flex flex-col gap-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-headline text-title-lg">Edit Company Details (DEMO)</h3>
+        <button type="button" onclick="document.getElementById('cdEditModal').hidden = true" aria-label="Close modal" class="w-9 h-9 rounded-sm hover:bg-light-surface-container flex items-center justify-center text-light-on-surface-variant">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
+      </div>
+      <form id="cdEditForm" class="flex flex-col gap-3">
+        <label class="flex flex-col gap-1"><span class="text-label-sm">Company Name</span><input id="edCompany" type="text" required class="min-h-[44px] rounded-sm border-light-outline-variant text-[16px]" /></label>
+        <label class="flex flex-col gap-1"><span class="text-label-sm">Person Name</span><input id="edPerson" type="text" required class="min-h-[44px] rounded-sm border-light-outline-variant text-[16px]" /></label>
+        <label class="flex flex-col gap-1"><span class="text-label-sm">City</span><input id="edCity" type="text" required class="min-h-[44px] rounded-sm border-light-outline-variant text-[16px]" /></label>
+        <label class="flex flex-col gap-1"><span class="text-label-sm">Mobile (Masked DEMO)</span><input id="edMobile" type="text" required class="min-h-[44px] rounded-sm border-light-outline-variant text-[16px]" /></label>
+        <button type="submit" class="min-h-[48px] rounded-sm bg-brand-green text-white font-label text-label-lg">Save Changes</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Delete Confirmation Modal -->
+  <div id="cdDeleteModal" hidden class="fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-4">
+    <div class="u24-overlay-card w-full max-w-sm p-5 flex flex-col gap-4">
+      <h3 class="font-headline text-title-lg text-light-on-surface">Delete Company (DEMO)?</h3>
+      <p class="text-body-sm text-light-on-surface-variant">This company will be removed from your My Companies list (only in this demo browser session).</p>
+      <div class="grid grid-cols-2 gap-2.5">
+        <button type="button" onclick="document.getElementById('cdDeleteModal').hidden = true" class="min-h-[48px] rounded-sm border border-light-outline-variant font-label text-label-md">Cancel</button>
+        <button type="button" onclick="cdConfirmDelete()" class="min-h-[48px] rounded-sm bg-brand-red text-white font-label text-label-md">Yes, Delete</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../assets/data.js"></script>
+  <script src="../assets/components.js"></script>
+  <script>
+    (function () {
+      var params = new URLSearchParams(window.location.search);
+      var companyId = params.get("id");
+      var cmp = null;
+
+      function refreshCompany() {
+        cmp = window.u24Companies.getById(companyId);
+        if (!cmp) {
+          window.location.href = window.u24Url("/meri-companies");
+          return;
+        }
+        renderDetail();
+      }
+
+      function renderDetail() {
+        document.getElementById("bcHome").href = window.u24Url("/");
+        document.getElementById("bcCompanies").href = window.u24Url("/meri-companies");
+        document.getElementById("bcCompanyTitle").textContent = cmp.companyName;
+        document.getElementById("cdTitle").textContent = cmp.companyName;
+        document.getElementById("cdSubtitle").textContent = cmp.personName + (cmp.designation ? " • " + cmp.designation : "") + " • " + cmp.city;
+
+        // Card Preview
+        var upSlot = document.getElementById("cdUploadedSlot");
+        if (cmp.cardPhotoDataUrl) {
+          upSlot.innerHTML = '<img src="' + cmp.cardPhotoDataUrl + '" alt="Saved visiting card" class="w-full h-full object-contain rounded bg-white" />';
+          upSlot.hidden = false;
+          document.getElementById("cdMockCard").hidden = true;
+        } else {
+          upSlot.innerHTML = "";
+          upSlot.hidden = true;
+          document.getElementById("cdMockCard").hidden = false;
+          document.getElementById("cdCardCompName").textContent = cmp.companyName;
+          document.getElementById("cdCardAddress").textContent = cmp.address || cmp.city;
+          document.getElementById("cdCardPerson").textContent = cmp.personName;
+          document.getElementById("cdCardDesig").textContent = cmp.designation || "Partner";
+          document.getElementById("cdCardPhone").textContent = cmp.mobile;
+          document.getElementById("cdCardCityBadge").textContent = cmp.city;
+        }
+
+        document.getElementById("cdTagsRow").innerHTML = (cmp.relations || []).map(function (r) {
+          var dotClr = r === "Supplier" ? "bg-brand-green" : r === "Buyer" ? "bg-blue-600" : "bg-brand-amber";
+          return '<span class="inline-flex items-center gap-1.5 text-label-sm font-label text-light-on-surface"><span class="w-1.5 h-1.5 rounded-full ' + dotClr + '"></span>' + r + "</span>";
+        }).join("");
+
+        document.getElementById("cdMetaInfo").innerHTML =
+          "<div><strong>Mobile (DEMO):</strong> " + cmp.mobile + "</div>" +
+          (cmp.email ? "<div><strong>Email:</strong> " + cmp.email + "</div>" : "") +
+          (cmp.website ? "<div><strong>Website:</strong> " + cmp.website + "</div>" : "") +
+          (cmp.gst ? "<div><strong>GST (DEMO):</strong> " + cmp.gst + "</div>" : "") +
+          "<div><strong>Materials:</strong> " + (cmp.materials || []).join(", ") + "</div>";
+
+        document.getElementById("cdCallBtn").onclick = function () {
+          window.u24Toast("Simulated DEMO call to " + cmp.personName + " (" + cmp.mobile + ")");
+        };
+        document.getElementById("cdWaBtn").href = window.u24WhatsappUrl("Hi " + cmp.personName + " (" + cmp.companyName + "), reaching out via Useus24 (DEMO).");
+
+        // Follow-up Reminder
+        var badge = document.getElementById("cdFollowupBadge");
+        badge.textContent = cmp.followUpDue ? "Follow-up Due" : "Scheduled";
+        badge.className = cmp.followUpDue
+          ? "px-2.5 py-0.5 rounded-sm bg-[#FEF3C7] text-[#92400E] text-label-sm font-label"
+          : "px-2.5 py-0.5 rounded-sm bg-light-primary-container text-light-on-primary-container text-label-sm font-label";
+        document.getElementById("cdFollowupText").textContent = (cmp.followUpDate || "Tomorrow") + " — " + (cmp.followUpNote || "Regular check-in (DEMO)");
+        document.getElementById("cdToggleFollowupBtn").textContent = cmp.followUpDue ? "Mark Follow-up Done" : "Re-open Follow-up Reminder";
+
+        // Notes Timeline
+        document.getElementById("cdNotesList").innerHTML = (cmp.notesTimeline || []).map(function (n) {
+          return '<div class="py-2.5 flex flex-col gap-0.5"><span class="text-label-sm text-light-on-surface-variant">' + n.date + '</span><p class="text-body-sm text-light-on-surface">' + n.text + "</p></div>";
+        }).join("");
+
+        // History by Relation Tag
+        var rels = cmp.relations || [];
+        var hHtml = "";
+
+        if (rels.indexOf("Supplier") !== -1) {
+          var sOrders = cmp.supplierOrders && cmp.supplierOrders.length ? cmp.supplierOrders : [
+            { date: cmp.lastDealDate || "15 Dec 2026", material: (cmp.materials && cmp.materials[0]) || "PVC Resin SG-5", qtyKg: 2000, rateKg: 84.5, totalSample: 169000 }
+          ];
+          hHtml +=
+            '<section class="u24-surface p-5 sm:p-6 flex flex-col gap-4">' +
+              '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                '<div><span class="inline-flex items-center gap-1.5 text-label-sm font-label text-light-on-surface"><span class="w-1.5 h-1.5 rounded-full bg-brand-green"></span>SUPPLIER HISTORY</span><h2 class="font-headline text-title-lg text-light-on-surface mt-1">What I bought from this company</h2></div>' +
+                '<button type="button" onclick="cdDobaraOrder()" class="min-h-[48px] px-4 rounded-sm bg-brand-green text-white font-label text-label-md inline-flex items-center gap-1.5 hover:opacity-90">' +
+                  window.u24Icon("refresh-cw", 16) + "<span>Order Again</span>" +
+                "</button>" +
+              "</div>" +
+              '<div class="divide-y divide-light-outline-variant">' +
+                sOrders.map(function (o) {
+                  return (
+                    '<div class="py-3 flex flex-wrap items-center justify-between gap-2">' +
+                      '<div><p class="font-title text-title-md text-light-on-surface">' + o.material + " • " + o.qtyKg.toLocaleString("en-IN") + ' kg</p><p class="text-body-sm text-light-on-surface-variant">' + o.date + " • Rate ₹" + o.rateKg.toFixed(2) + "/kg SAMPLE</p></div>" +
+                      '<strong class="font-headline text-title-md text-brand-green tabular-nums">' + window.u24FormatWholeINR(o.totalSample) + " SAMPLE</strong>" +
+                    "</div>"
+                  );
+                }).join("") +
+              "</div>" +
+            "</section>";
+        }
+
+        if (rels.indexOf("Buyer") !== -1) {
+          var bOrders = cmp.buyerOrders && cmp.buyerOrders.length ? cmp.buyerOrders : [
+            { date: cmp.lastDealDate || "15 Dec 2026", material: (cmp.materials && cmp.materials[0]) || "PVC Resin SG-5", qtyKg: 2500, rateKg: 85.0, totalSample: 212500, status: "Quote Sent (SAMPLE)" }
+          ];
+          var pendAmt = Number(cmp.pendingPaymentSample) || 0;
+          hHtml +=
+            '<section class="u24-surface p-5 sm:p-6 flex flex-col gap-4">' +
+              '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                '<div><span class="inline-flex items-center gap-1.5 text-label-sm font-label text-light-on-surface"><span class="w-1.5 h-1.5 rounded-full bg-blue-600"></span>BUYER HISTORY</span><h2 class="font-headline text-title-lg text-light-on-surface mt-1">What this company bought from me</h2></div>' +
+                '<button type="button" onclick="cdSendBuyerQuote()" class="min-h-[48px] px-4 rounded-sm bg-brand-green text-white font-label text-label-md inline-flex items-center gap-1.5 hover:opacity-90">' +
+                  window.u24Icon("receipt", 16) + "<span>Send Quote</span>" +
+                "</button>" +
+              "</div>" +
+              (pendAmt > 0
+                ? '<div class="p-3.5 rounded-sm bg-[#FEF3C7] flex items-center justify-between gap-2"><span class="text-body-sm font-label text-[#92400E]">Pending Payment (SAMPLE):</span><strong class="font-headline text-title-md text-[#92400E] tabular-nums">' + window.u24FormatWholeINR(pendAmt) + "</strong></div>"
+                : "") +
+              '<div class="divide-y divide-light-outline-variant">' +
+                bOrders.map(function (o) {
+                  return (
+                    '<div class="py-3 flex flex-wrap items-center justify-between gap-2">' +
+                      '<div><p class="font-title text-title-md text-light-on-surface">' + o.material + " • " + o.qtyKg.toLocaleString("en-IN") + ' kg</p><p class="text-body-sm text-light-on-surface-variant">' + o.date + " • " + o.status + "</p></div>" +
+                      '<strong class="font-headline text-title-md text-brand-green tabular-nums">' + window.u24FormatWholeINR(o.totalSample) + " SAMPLE</strong>" +
+                    "</div>"
+                  );
+                }).join("") +
+              "</div>" +
+            "</section>";
+        }
+
+        if (rels.indexOf("Transporter") !== -1) {
+          var tTrips = cmp.transporterTrips && cmp.transporterTrips.length ? cmp.transporterTrips : [
+            { date: cmp.lastDealDate || "15 Dec 2026", route: cmp.city + " → Delhi", qtyKg: 2000, rateKg: 4.5, freightSample: 9000 }
+          ];
+          hHtml +=
+            '<section class="u24-surface p-5 sm:p-6 flex flex-col gap-4">' +
+              '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                '<div><span class="inline-flex items-center gap-1.5 text-label-sm font-label text-light-on-surface"><span class="w-1.5 h-1.5 rounded-full bg-light-on-surface-variant"></span>TRANSPORTER HISTORY</span><h2 class="font-headline text-title-lg text-light-on-surface mt-1">Trip History &amp; Freight (SAMPLE)</h2></div>' +
+                '<a href="' + window.u24Url("/shared-truck") + '" class="min-h-[48px] px-4 rounded-sm bg-brand-green text-white font-label text-label-md inline-flex items-center gap-1.5">Book Truck Space</a>' +
+              "</div>" +
+              '<div class="divide-y divide-light-outline-variant">' +
+                tTrips.map(function (tr) {
+                  return (
+                    '<div class="py-3 flex flex-wrap items-center justify-between gap-2">' +
+                      '<div><p class="font-title text-title-md text-light-on-surface">' + tr.route + " • " + tr.qtyKg.toLocaleString("en-IN") + ' kg</p><p class="text-body-sm text-light-on-surface-variant">' + tr.date + " • Freight ₹" + tr.rateKg.toFixed(2) + "/kg SAMPLE</p></div>" +
+                      '<strong class="font-headline text-title-md text-brand-green tabular-nums">' + window.u24FormatWholeINR(tr.freightSample) + " SAMPLE</strong>" +
+                    "</div>"
+                  );
+                }).join("") +
+              "</div>" +
+            "</section>";
+        }
+
+        if (rels.indexOf("Supplier") === -1 && rels.indexOf("Buyer") === -1 && rels.indexOf("Transporter") === -1) {
+          var logs = cmp.customHistory && cmp.customHistory.length ? cmp.customHistory : [
+            { date: cmp.lastDealDate || "15 Dec 2026", summary: (rels.join(", ") || "Contact") + " interaction saved (DEMO)", amountSample: cmp.totalAmountSample || 0 }
+          ];
+          hHtml +=
+            '<section class="u24-surface p-5 sm:p-6 flex flex-col gap-4">' +
+              '<div><span class="px-2 py-0.5 rounded-sm bg-light-surface-container text-label-sm font-label">' + (rels[0] || "CONTACT").toUpperCase() + '</span><h2 class="font-headline text-title-lg text-light-on-surface mt-1">Activity &amp; Records (DEMO)</h2></div>' +
+              '<div class="divide-y divide-light-outline-variant">' +
+                logs.map(function (lg) {
+                  return '<div class="py-3 flex items-center justify-between gap-2"><div><p class="font-title text-body-md text-light-on-surface">' + lg.summary + '</p><p class="text-label-sm text-light-on-surface-variant">' + lg.date + '</p></div><strong class="font-headline text-title-md text-brand-green tabular-nums">' + (lg.amountSample ? window.u24FormatWholeINR(lg.amountSample) + " SAMPLE" : "DEMO") + "</strong></div>";
+                }).join("") +
+              "</div>" +
+            "</section>";
+        }
+
+        document.getElementById("cdHistoryCol").innerHTML = hHtml;
+      }
+
+      window.cdDobaraOrder = function () {
+        var mat = (cmp.materials && cmp.materials[0]) || "PVC Resin";
+        window.u24Basket.add("pvc-resin-sg5", 2000);
+        window.u24Toast("Repeat Order added to Basket (" + mat + " from " + cmp.companyName + " — DEMO)", "/basket", "Open Basket");
+      };
+
+      window.cdSendBuyerQuote = function () {
+        window.u24OpenQuoteModal("pvc-resin-sg5", null, "Quote for Buyer: " + cmp.companyName + " (" + cmp.city + ")");
+      };
+
+      window.cdToggleFollowupStatus = function () {
+        cmp = window.u24Companies.update(cmp.id, { followUpDue: !cmp.followUpDue });
+        renderDetail();
+        window.u24Toast(cmp.followUpDue ? "Follow-up marked due today (DEMO)." : "Follow-up marked completed (DEMO).");
+      };
+
+      window.cdOpenEditModal = function () {
+        document.getElementById("edCompany").value = cmp.companyName;
+        document.getElementById("edPerson").value = cmp.personName;
+        document.getElementById("edCity").value = cmp.city;
+        document.getElementById("edMobile").value = cmp.mobile;
+        document.getElementById("cdEditModal").hidden = false;
+      };
+
+      window.cdOpenDeleteModal = function () {
+        document.getElementById("cdDeleteModal").hidden = false;
+      };
+
+      window.cdConfirmDelete = function () {
+        window.u24Companies.remove(cmp.id);
+        window.location.href = window.u24Url("/meri-companies");
+      };
+
+      document.getElementById("cdAddNoteForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var val = document.getElementById("cdNewNoteInput").value.trim();
+        if (!val) return;
+        cmp = window.u24Companies.addNote(cmp.id, val + " (DEMO)");
+        document.getElementById("cdNewNoteInput").value = "";
+        renderDetail();
+        window.u24Toast("Note added (DEMO).");
+      });
+
+      document.getElementById("cdEditForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        cmp = window.u24Companies.update(cmp.id, {
+          companyName: document.getElementById("edCompany").value.trim(),
+          personName: document.getElementById("edPerson").value.trim(),
+          city: document.getElementById("edCity").value.trim(),
+          mobile: document.getElementById("edMobile").value.trim()
+        });
+        document.getElementById("cdEditModal").hidden = true;
+        renderDetail();
+        window.u24Toast("Company details updated (DEMO).");
+      });
+
+      document.addEventListener("DOMContentLoaded", refreshCompany);
+    })();
+  </script>
+</body>
+</html>

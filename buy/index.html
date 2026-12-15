@@ -7,15 +7,14 @@
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script src="../assets/tailwind-config.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/styles.css" />
 </head>
-<body data-nav="buy" class="min-h-screen bg-light-surface text-light-on-surface font-body antialiased">
+<body data-nav="buy" class="min-h-screen bg-light-background text-light-on-surface font-body antialiased">
   <div id="u24-header"></div>
 
-  <main class="max-w-7xl mx-auto px-4 lg:px-6 py-6 lg:py-8 flex flex-col gap-6">
+  <main class="max-w-7xl mx-auto px-4 lg:px-6 pt-5 pb-8 flex flex-col gap-6">
     <nav class="flex items-center gap-2 text-body-sm text-light-on-surface-variant">
-      <a id="bcHome" href="/" class="text-light-primary hover:underline font-label">Home</a>
+      <a id="bcHome" href="/" class="text-brand-green hover:underline font-label">Home</a>
       <span>/</span>
       <span>Buy &amp; Trade</span>
     </nav>
@@ -23,69 +22,69 @@
     <div class="flex flex-wrap items-center justify-between gap-3">
       <h1 id="buyTitle" class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface">Buy Raw Materials Direct</h1>
       <div class="flex flex-wrap gap-2">
-        <button type="button" id="tabBuy" class="px-4 py-2 rounded-md bg-light-primary text-light-on-primary text-label-md">Buy Now</button>
-        <button type="button" id="tabTrade" class="px-4 py-2 rounded-md border border-light-outline-variant text-label-md">Trade Booked Lots</button>
-        <a id="switchToBook" href="/book" class="px-4 py-2 rounded-md bg-light-primary-container text-light-on-primary-container text-label-md">Book 10% Advance</a>
+        <button type="button" id="tabBuy" class="px-4 py-2 min-h-[42px] rounded-sm bg-brand-green text-white font-label text-label-md">Buy Now</button>
+        <button type="button" id="tabTrade" class="px-4 py-2 min-h-[42px] rounded-sm bg-light-surface border border-light-outline-variant font-label text-label-md">Trade Booked Lots</button>
+        <a id="switchToBook" href="/book" class="px-4 py-2 min-h-[42px] rounded-sm bg-light-primary-container text-light-on-primary-container font-label text-label-md flex items-center">Book 10% Advance</a>
       </div>
     </div>
 
     <div id="buyPanel" class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
-      <div class="lg:col-span-7 p-5 lg:p-6 rounded-lg bg-light-surface border border-light-outline-variant">
+      <div class="lg:col-span-7 u24-surface p-5 lg:p-6">
         <h2 class="font-headline text-title-lg text-light-on-surface mb-4">Instant Purchase Order (Demo)</h2>
         <form id="buyNowForm" class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
           <div class="sm:col-span-2">
             <label for="buyMaterial" class="block text-label-md mb-1">Material</label>
-            <select id="buyMaterial" required class="w-full rounded-md border-light-outline-variant text-body-md truncate"></select>
+            <select id="buyMaterial" required class="w-full rounded-sm border-light-outline-variant text-body-md truncate"></select>
           </div>
           <div>
             <label for="buyQty" class="block text-label-md mb-1">Quantity (kg)</label>
-            <input id="buyQty" type="number" min="100" step="50" required class="w-full rounded-md border-light-outline-variant text-body-md" />
+            <input id="buyQty" type="number" min="100" step="50" required class="w-full rounded-sm border-light-outline-variant text-body-md" />
           </div>
           <div>
             <label for="buyCity" class="block text-label-md mb-1">Delivery City</label>
-            <select id="buyCity" required class="w-full rounded-md border-light-outline-variant text-body-md"></select>
+            <select id="buyCity" required class="w-full rounded-sm border-light-outline-variant text-body-md"></select>
           </div>
           <div>
             <label for="buyPincode" class="block text-label-md mb-1">Factory Pincode</label>
-            <input id="buyPincode" type="text" maxlength="6" placeholder="e.g. 110059" required class="w-full rounded-md border-light-outline-variant text-body-md" />
+            <input id="buyPincode" type="text" maxlength="6" placeholder="e.g. 110059" required class="w-full rounded-sm border-light-outline-variant text-body-md" />
           </div>
           <div>
             <label for="buyPhone" class="block text-label-md mb-1">Mobile / WhatsApp</label>
-            <input id="buyPhone" type="tel" placeholder="+91 98XXXXXXXX" required class="w-full rounded-md border-light-outline-variant text-body-md" />
+            <input id="buyPhone" type="tel" placeholder="+91 98XXXXXXXX" required class="w-full rounded-sm border-light-outline-variant text-body-md" />
           </div>
           <div class="sm:col-span-2 pt-1">
-            <button type="submit" class="w-full py-3 rounded-md bg-light-primary text-light-on-primary text-label-lg hover:opacity-90">Submit Buy Now Order (Demo)</button>
+            <button type="submit" class="w-full min-h-[48px] py-3 rounded-sm bg-brand-green text-white font-label text-label-lg hover:opacity-90">Submit Buy Now Order (Demo)</button>
           </div>
         </form>
-        <div id="buyFeedback" hidden class="mt-4 p-3.5 rounded-md bg-light-primary-container text-light-on-primary-container text-body-md font-label"></div>
+        <div id="buyFeedback" hidden class="mt-4 p-3.5 rounded-sm bg-light-primary-container text-light-on-primary-container text-body-md font-label"></div>
       </div>
 
-      <aside class="lg:col-span-5 p-5 lg:p-6 rounded-lg bg-light-surface border border-light-outline-variant flex flex-col gap-3">
+      <aside class="lg:col-span-5 u24-surface p-5 lg:p-6 flex flex-col gap-3">
         <div class="flex items-center justify-between">
           <h3 class="font-headline text-title-lg">Order Summary</h3>
-          <span class="px-2 py-0.5 rounded-full bg-light-surface-container text-label-sm">SAMPLE</span>
+          <span class="px-2 py-0.5 rounded-sm bg-light-surface-container text-label-sm font-label">SAMPLE</span>
         </div>
-        <div class="rounded-md bg-white border border-light-outline-variant overflow-hidden h-40">
+        <div class="rounded-sm bg-light-surface-container overflow-hidden h-40">
           <img src="../assets/images/buy-book-sell.jpg" alt="Instant buy or trade verified raw material lots" class="w-full h-full object-contain scale-125" />
         </div>
         <div class="divide-y divide-light-outline-variant text-body-md">
           <div class="py-2.5 flex justify-between"><span>Rate / kg</span><strong id="buyRate" class="tabular-nums"></strong></div>
           <div class="py-2.5 flex justify-between"><span>Quantity</span><strong id="buyQtyDisp" class="tabular-nums"></strong></div>
         </div>
-        <div class="p-3.5 rounded-md bg-brand-mint border border-brand-green flex justify-between items-center">
+        <div class="p-3.5 rounded-sm bg-brand-mint flex justify-between items-center">
           <span class="font-label">Estimated Value (Sample)</span>
-          <strong id="buyTotal" class="font-headline text-title-lg text-light-primary tabular-nums"></strong>
+          <strong id="buyTotal" class="font-headline text-title-lg text-brand-green tabular-nums"></strong>
         </div>
-        <a id="buyUseBookLink" href="/book" class="text-label-md text-light-primary hover:underline">Lock with 10% advance instead →</a>
+        <a id="buyUseBookLink" href="/book" class="text-label-md font-label text-brand-green hover:underline">Lock with 10% advance instead →</a>
       </aside>
     </div>
 
     <div id="tradePanel" hidden class="flex flex-col gap-4">
-      <div class="p-3.5 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-wrap items-center justify-between gap-2">
+      <div class="u24-surface p-4 flex flex-wrap items-center justify-between gap-2">
         <span class="text-body-sm"><strong>TRADE EXCHANGE (SAMPLE):</strong> Buy or resell booked raw material lots before dispatch.</span>
-        <span class="px-2 py-0.5 rounded-full bg-light-surface border border-light-outline-variant text-label-sm">DEMO LOTS</span>
+        <span class="px-2 py-0.5 rounded-sm bg-light-surface-container text-label-sm font-label">DEMO LOTS</span>
       </div>
-      <div id="tradeLotsGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+      <div id="tradeLotsGrid" class="u24-surface grid grid-cols-1 md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-light-outline-variant overflow-hidden"></div>
     </div>
   </main>
 
@@ -138,14 +137,14 @@
         { title: "HDPE Blow Moulding Lot", city: "Dahej", qty: "1,500 kg", ask: 97.50, id: "hdpe-blow" }
       ];
       document.getElementById("tradeLotsGrid").innerHTML = tradeLots.map((lot) => `
-        <div class="p-5 rounded-lg bg-light-surface border border-light-outline-variant flex flex-col gap-3">
-          <div class="flex justify-between items-center"><span class="px-2 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container text-label-sm">TRADE LOT</span><span class="px-2 py-0.5 rounded-full bg-light-surface-container text-label-sm">SAMPLE</span></div>
+        <div class="p-5 bg-light-surface flex flex-col gap-3">
+          <div class="flex justify-between items-center"><span class="px-2 py-0.5 rounded-sm bg-light-primary-container text-light-on-primary-container text-label-sm font-label">TRADE LOT</span><span class="px-2 py-0.5 rounded-sm bg-light-surface-container text-label-sm font-label">SAMPLE</span></div>
           <h3 class="font-title text-title-md text-light-on-surface">${lot.title}</h3>
           <p class="text-body-sm text-light-on-surface-variant">${lot.qty} • ${lot.city}</p>
           <p class="font-headline text-title-lg text-light-on-surface tabular-nums">${window.u24FormatINR(lot.ask)}/kg</p>
           <div class="flex gap-2 mt-auto">
-            <button type="button" onclick="window.u24OpenQuoteModal('${lot.id}')" class="flex-1 py-2 rounded-md bg-light-primary text-light-on-primary text-label-md">Bid / Buy Lot</button>
-            <a href="${window.u24Url("/product?id=" + encodeURIComponent(lot.id))}" class="px-3 py-2 rounded-md border border-light-outline-variant text-label-md">Inspect</a>
+            <button type="button" onclick="window.u24OpenQuoteModal('${lot.id}')" class="flex-1 py-2 min-h-[42px] rounded-sm bg-brand-green text-white font-label text-label-md">Bid / Buy Lot</button>
+            <a href="${window.u24Url("/product?id=" + encodeURIComponent(lot.id))}" class="px-3 py-2 min-h-[42px] rounded-sm border border-light-outline-variant flex items-center font-label text-label-md hover:border-brand-green">Inspect</a>
           </div>
         </div>
       `).join("");
@@ -154,8 +153,8 @@
         const isTrade = mode === "trade";
         document.getElementById("buyPanel").hidden = isTrade;
         document.getElementById("tradePanel").hidden = !isTrade;
-        document.getElementById("tabBuy").className = isTrade ? "px-4 py-2 rounded-md border border-light-outline-variant text-label-md" : "px-4 py-2 rounded-md bg-light-primary text-light-on-primary text-label-md";
-        document.getElementById("tabTrade").className = isTrade ? "px-4 py-2 rounded-md bg-light-primary text-light-on-primary text-label-md" : "px-4 py-2 rounded-md border border-light-outline-variant text-label-md";
+        document.getElementById("tabBuy").className = isTrade ? "px-4 py-2 min-h-[42px] rounded-sm bg-light-surface border border-light-outline-variant font-label text-label-md" : "px-4 py-2 min-h-[42px] rounded-sm bg-brand-green text-white font-label text-label-md";
+        document.getElementById("tabTrade").className = isTrade ? "px-4 py-2 min-h-[42px] rounded-sm bg-brand-green text-white font-label text-label-md" : "px-4 py-2 min-h-[42px] rounded-sm bg-light-surface border border-light-outline-variant font-label text-label-md";
         document.getElementById("buyTitle").textContent = isTrade ? "Trade Booked Material Lots" : "Buy Raw Materials Direct";
       }
 

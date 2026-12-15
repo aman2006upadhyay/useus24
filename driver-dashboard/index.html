@@ -7,124 +7,127 @@
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script src="../assets/tailwind-config.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/styles.css" />
   <style>
-    .drv-truck-pos { transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1); }
+    .drv-truck-pos { transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1); }
     @media (prefers-reduced-motion: reduce) { .drv-truck-pos { transition: none !important; } }
     @keyframes drvSlideIn {
-      from { opacity: 0; transform: translateY(-10px); }
+      from { opacity: 0; transform: translateY(-8px); }
       to { opacity: 1; transform: translateY(0); }
     }
-    .drv-new-req { animation: drvSlideIn 280ms ease-out; }
+    .drv-new-req { animation: drvSlideIn 220ms ease-out; }
+    @media (prefers-reduced-motion: reduce) { .drv-new-req { animation: none !important; } }
   </style>
 </head>
-<body data-nav="driver" class="min-h-screen bg-light-surface text-light-on-surface font-body antialiased">
+<body data-nav="driver" class="min-h-screen bg-light-background text-light-on-surface font-body antialiased overflow-x-clip">
 
-  <!-- Driver Partner Top Bar (Desktop + Mobile responsive, no crowded navbar) -->
+  <!-- Driver Partner Top Bar -->
   <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant">
-    <div class="max-w-7xl mx-auto px-3 sm:px-4 lg:px-6 h-16 flex items-center justify-between gap-2 lg:gap-4">
-      <!-- Left: Brand + Driver Avatar / Name / Rating -->
-      <div class="flex items-center gap-2 sm:gap-3 min-w-0">
-        <a id="drvHomeLogo" href="/" class="flex items-center gap-2 shrink-0 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary" title="Back to Useus24 Exchange">
-          <svg class="w-7 h-7 sm:w-8 sm:h-8 shrink-0" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-            <rect x="4" y="15" width="5" height="15" rx="1.5" fill="#DC2626"></rect>
-            <rect x="12" y="10" width="5" height="20" rx="1.5" fill="#F97316"></rect>
-            <rect x="20" y="6" width="5" height="24" rx="1.5" fill="#2563EB"></rect>
-            <path d="M26 11L31 5M31 5H26.5M31 5V9.5" stroke="#EAB308" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
-          </svg>
-        </a>
-
+    <!-- Top Demo Role Switcher Strip -->
+    <div class="bg-light-surface-container border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-3 sm:px-4 lg:px-6 py-1.5 flex flex-wrap items-center justify-between gap-2 text-label-sm">
         <div class="flex items-center gap-2 min-w-0">
-          <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-light-primary-container text-light-on-primary-container border border-brand-green flex items-center justify-center font-label text-label-md shrink-0">RK</span>
-          <div class="min-w-0">
-            <div class="flex items-center gap-1.5">
-              <span class="font-headline text-body-md sm:text-title-md text-light-on-surface truncate">Ramesh Kumar (DEMO)</span>
-              <span class="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container text-label-sm font-label shrink-0">★ 4.8</span>
-            </div>
-            <p class="text-label-sm text-light-on-surface-variant leading-tight hidden sm:block">Useus24 Partner • PB-10-DEMO-04</p>
+          <a id="drvHomeLogo" href="/" class="inline-flex items-center gap-1.5 font-headline font-semibold text-light-on-surface hover:text-brand-green shrink-0" title="Back to Useus24 Exchange">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <rect x="4" y="15" width="5" height="15" rx="1.5" fill="#16A34A" opacity="0.5"></rect>
+              <rect x="12" y="10" width="5" height="20" rx="1.5" fill="#16A34A" opacity="0.75"></rect>
+              <rect x="20" y="6" width="5" height="24" rx="1.5" fill="#16A34A"></rect>
+              <path d="M26 11L31 5M31 5H26.5M31 5V9.5" stroke="#16A34A" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            <span>Useus24 Exchange</span>
+          </a>
+          <span class="text-light-outline hidden sm:inline">•</span>
+          <span class="text-light-on-surface-variant truncate">Active Role: <strong class="text-light-on-surface">Truck Driver (DEMO)</strong> • Real login decides role</span>
+        </div>
+        <div class="flex flex-wrap items-center gap-1.5 sm:shrink-0">
+          <a id="drvScanCardBtn" href="/card-scanner" class="px-2.5 py-0.5 rounded-sm bg-brand-green text-white font-label inline-flex items-center gap-1 hover:opacity-90">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg>
+            <span>Scan Card</span>
+          </a>
+          <a id="drvCompaniesBtn" href="/meri-companies" class="px-2.5 py-0.5 rounded-sm bg-light-surface border border-light-outline-variant text-light-on-surface font-label hover:border-brand-green">My Companies</a>
+          <a id="drvSwitchToCust" href="/customer-dashboard" class="px-2.5 py-0.5 rounded-sm bg-light-surface border border-light-outline-variant text-light-on-surface font-label hover:border-brand-green">Customer View</a>
+          <a id="drvSwitchToSeller" href="/seller-dashboard" class="px-2.5 py-0.5 rounded-sm bg-light-surface border border-light-outline-variant text-light-on-surface font-label hover:border-brand-green">Seller</a>
+          <span class="px-2.5 py-0.5 rounded-sm bg-brand-green text-white font-label">Driver (Active)</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Driver Top Bar -->
+    <div class="max-w-7xl mx-auto px-3 sm:px-4 lg:px-6 h-16 flex items-center justify-between gap-2 lg:gap-4">
+      <!-- Left: Driver Avatar / Name / Rating -->
+      <div class="flex items-center gap-2 sm:gap-2.5 min-w-0">
+        <span class="w-9 h-9 rounded-full bg-light-primary-container text-light-on-primary-container flex items-center justify-center font-headline font-semibold text-label-md shrink-0">RK</span>
+        <div class="min-w-0">
+          <div class="flex items-center gap-1.5">
+            <span class="font-headline text-body-md sm:text-title-md text-light-on-surface truncate">Ramesh Kumar (DEMO)</span>
+            <span class="hidden sm:inline-flex items-center gap-1 px-2 py-0.5 rounded-sm bg-light-primary-container text-light-on-primary-container text-label-sm font-label shrink-0 tabular-nums">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+              <span>4.8</span>
+            </span>
           </div>
+          <p class="text-label-sm text-light-on-surface-variant leading-tight hidden sm:block">Useus24 Partner • PB-10-DEMO-04</p>
         </div>
       </div>
 
-      <!-- Center Desktop Anchors -->
-      <nav aria-label="Driver sections navigation" class="hidden lg:flex items-center p-1 rounded-full bg-light-surface-container-low border border-light-outline-variant gap-1">
-        <a href="#trip" class="px-3.5 py-1.5 rounded-full bg-light-primary-container text-light-on-primary-container text-label-md font-label">Home</a>
-        <a href="#requests" class="px-3.5 py-1.5 rounded-full text-label-md text-light-on-surface-variant hover:text-light-on-surface">Requests</a>
-        <a href="#earnings" class="px-3.5 py-1.5 rounded-full text-label-md text-light-on-surface-variant hover:text-light-on-surface">Earnings</a>
-        <a href="#documents" class="px-3.5 py-1.5 rounded-full text-label-md text-light-on-surface-variant hover:text-light-on-surface">Documents</a>
-        <a href="#digital-id" class="px-3.5 py-1.5 rounded-full text-label-md text-light-on-surface-variant hover:text-light-on-surface">My Profile</a>
+      <!-- Center Desktop Anchors with Sliding Pill Indicator -->
+      <nav id="drvDesktopNav" aria-label="Driver sections navigation" class="hidden lg:flex relative items-center p-1 rounded-full bg-light-surface-container border border-light-outline-variant gap-1">
+        <div id="drv-nav-pill" class="absolute top-1 bottom-1 left-1 rounded-full bg-light-primary-container transition-[transform,width] duration-pill-slide ease-pill-slide pointer-events-none" style="width: 64px; transform: translateX(0px);"></div>
+        <a href="#trip" onclick="drvSlideNav(0, this)" class="drv-nav-item relative z-10 px-3.5 py-1.5 rounded-full text-light-on-primary-container text-label-md font-label">Home</a>
+        <a href="#requests" onclick="drvSlideNav(1, this)" class="drv-nav-item relative z-10 px-3.5 py-1.5 rounded-full text-label-md text-light-on-surface-variant hover:text-light-on-surface">Requests</a>
+        <a href="#earnings" onclick="drvSlideNav(2, this)" class="drv-nav-item relative z-10 px-3.5 py-1.5 rounded-full text-label-md text-light-on-surface-variant hover:text-light-on-surface">Earnings</a>
+        <a href="#documents" onclick="drvSlideNav(3, this)" class="drv-nav-item relative z-10 px-3.5 py-1.5 rounded-full text-label-md text-light-on-surface-variant hover:text-light-on-surface">Documents</a>
+        <a href="#digital-id" onclick="drvSlideNav(4, this)" class="drv-nav-item relative z-10 px-3.5 py-1.5 rounded-full text-label-md text-light-on-surface-variant hover:text-light-on-surface">My Profile</a>
       </nav>
 
       <!-- Right Controls: Online/Offline Switch, Bell Count, Support -->
-      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
-        <button type="button" id="drvOnlineToggle" role="switch" aria-checked="true" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary text-label-sm sm:text-label-md font-label transition-colors">
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button type="button" id="drvOnlineToggle" role="switch" aria-checked="true" class="inline-flex items-center gap-1.5 px-3 min-h-[36px] rounded-sm bg-brand-green text-white text-label-sm sm:text-label-md font-label transition-colors">
           <span id="drvOnlineDot" class="w-2 h-2 rounded-full bg-white"></span>
           <span id="drvOnlineLabel">Online</span>
         </button>
 
         <button type="button" id="drvBellBtn" aria-label="Driver notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface hover:border-brand-green">
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
-          <span id="drvBellBadge" class="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-brand-red text-white text-[10px] leading-4 text-center font-label">5</span>
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
+          <span id="drvBellBadge" class="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-brand-red text-white text-[10px] leading-4 text-center font-label tabular-nums">5</span>
         </button>
 
-        <a href="tel:+918851424070" class="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-full border border-light-outline-variant text-label-md text-light-on-surface hover:border-brand-green">
-          <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">support_agent</span>
+        <a href="tel:+918851424070" class="hidden sm:inline-flex items-center gap-1.5 px-3 min-h-[36px] rounded-sm border border-light-outline-variant text-label-md text-light-on-surface hover:border-brand-green">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="text-brand-green shrink-0" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg>
           <span>Support</span>
         </a>
-        <a href="tel:+918851424070" aria-label="Driver Support" class="sm:hidden inline-flex items-center justify-center w-9 h-9 rounded-full border border-light-outline-variant text-light-primary">
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">support_agent</span>
+        <a href="tel:+918851424070" aria-label="Driver Support" class="sm:hidden inline-flex items-center justify-center w-9 h-9 rounded-full border border-light-outline-variant text-brand-green">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 14h3a2 2 0 0 1 2 2v3a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-7a9 9 0 0 1 18 0v7a2 2 0 0 1-2 2h-1a2 2 0 0 1-2-2v-3a2 2 0 0 1 2-2h3"/></svg>
         </a>
-      </div>
-    </div>
-    <!-- Demo Role Switcher Bar -->
-    <div class="bg-light-surface-container-low border-t border-light-outline-variant">
-      <div class="max-w-7xl mx-auto px-3 sm:px-4 lg:px-6 py-1.5 flex items-center justify-between gap-2 text-label-sm">
-        <span class="text-light-on-surface-variant truncate">Active Role: <strong class="text-light-on-surface">Truck Driver (DEMO)</strong> • Login decides role in production</span>
-        <a id="drvSwitchToCust" href="/customer-dashboard" class="px-2.5 py-1 rounded-full bg-light-surface border border-light-outline-variant text-light-primary font-label hover:border-brand-green shrink-0">⇄ Customer View</a>
       </div>
     </div>
   </header>
 
-  <main class="max-w-7xl mx-auto px-4 lg:px-6 py-6 lg:py-8 pb-28 lg:pb-12 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+  <main class="max-w-7xl mx-auto px-3 sm:px-4 lg:px-6 pt-5 pb-28 lg:pb-12 grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-6 items-start">
 
-    <!-- LEFT 7 COLUMNS: Location (First & Biggest) + Truck Capacity + Step 2 Preview Anchor -->
-    <div class="lg:col-span-7 flex flex-col gap-6 relative min-w-0">
+    <!-- Quick Actions Bar (Top of Driver Dashboard) -->
+    <section id="drvQuickActionsSection" aria-label="Quick Actions" class="lg:col-span-12"></section>
 
-      <!-- Left Skeleton Overlay (240ms shimmer, zero CLS) -->
-      <div id="drvLeftSkel" class="u24-skel-layer absolute inset-0 z-10 bg-light-surface flex flex-col gap-6 pointer-events-none" aria-hidden="true">
-        <div class="p-6 rounded-lg border border-light-outline-variant flex flex-col gap-4">
-          <div class="w-48 h-8 rounded u24-skel-bar"></div>
-          <div class="w-full h-28 rounded-md u24-skel-bar"></div>
-          <div class="w-full h-36 rounded-md u24-skel-bar"></div>
-          <div class="w-full h-12 rounded-md u24-skel-bar"></div>
-        </div>
-        <div class="p-6 rounded-lg border border-light-outline-variant flex flex-col gap-4">
-          <div class="w-40 h-6 rounded u24-skel-bar"></div>
-          <div class="w-full h-4 rounded-full u24-skel-bar"></div>
-          <div class="w-full h-20 rounded-md u24-skel-bar"></div>
-        </div>
-      </div>
+    <!-- LEFT 7 COLUMNS: Location (First & Biggest) + Truck Capacity + Documents -->
+    <div class="lg:col-span-7 flex flex-col gap-5 min-w-0">
 
       <!-- 1. LOCATION — FIRST AND BIGGEST SECTION -->
-      <section id="trip" class="p-5 lg:p-6 rounded-lg bg-light-surface border border-light-outline-variant flex flex-col gap-5">
+      <section id="trip" class="u24-surface p-5 lg:p-6 flex flex-col gap-5">
         <div class="flex flex-wrap items-start justify-between gap-2">
           <div>
             <div class="flex flex-wrap items-center gap-2">
-              <span class="px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container text-label-sm font-label">LIVE TRIP • DEMO</span>
-              <span class="px-2 py-0.5 rounded-full bg-light-surface-container text-label-sm text-light-on-surface-variant">TRP-DEMO-408</span>
+              <span class="px-2 py-0.5 rounded-sm bg-light-primary-container text-light-on-primary-container text-label-sm font-label">LIVE TRIP • DEMO</span>
+              <span class="px-2 py-0.5 rounded-sm bg-light-surface-container text-label-sm text-light-on-surface-variant">TRP-DEMO-408</span>
             </div>
-            <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface mt-1">Current Trip</h1>
-            <p class="text-body-md text-light-on-surface-variant">Jalandhar → Ludhiana → Delhi • 375 km (DEMO)</p>
+            <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface mt-1.5">Current Trip</h1>
+            <p class="text-body-md text-light-on-surface-variant mt-0.5">Jalandhar → Ludhiana → Delhi • 375 km (DEMO)</p>
           </div>
-          <span id="drvTripStatusBadge" class="px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container text-label-md font-label">Loaded (Step 2/6)</span>
+          <span id="drvTripStatusBadge" class="px-3 py-1 rounded-sm bg-light-primary-container text-light-on-primary-container text-label-md font-label">Loaded (Step 2/6)</span>
         </div>
 
-        <!-- Map Route Illustration with Moving Truck Icon -->
-        <div class="rounded-lg bg-brand-mint border border-light-outline-variant p-4 overflow-hidden">
+        <!-- Flat Route Map Placeholder (Minimal Illustration) -->
+        <div class="rounded-sm bg-[#F2F7F4] border border-light-outline-variant p-3 sm:p-4 overflow-hidden">
           <svg viewBox="0 0 600 112" class="w-full h-28" role="img" aria-label="Dashed route map Jalandhar to Ludhiana to Delhi with truck marker">
             <path d="M 48 70 Q 175 22 300 54 T 552 34" fill="none" stroke="#16A34A" stroke-width="3.5" stroke-dasharray="8 6" stroke-linecap="round"></path>
-            <!-- City Dots -->
             <circle cx="48" cy="70" r="8" fill="#15803D" stroke="#FFFFFF" stroke-width="2.5"></circle>
             <circle cx="300" cy="54" r="8" fill="#D97706" stroke="#FFFFFF" stroke-width="2.5"></circle>
             <circle cx="552" cy="34" r="8" fill="#111827" stroke="#FFFFFF" stroke-width="2.5"></circle>
@@ -132,7 +135,6 @@
             <text x="270" y="84" fill="#111827" font-size="13" font-family="Outfit, sans-serif" font-weight="600">Ludhiana (Shared)</text>
             <text x="536" y="62" fill="#111827" font-size="13" font-family="Outfit, sans-serif" font-weight="600">Delhi</text>
 
-            <!-- Animated Truck Marker Moving Along Route -->
             <g id="drvMapTruck" class="drv-truck-pos" transform="translate(155, 22)">
               <rect x="0" y="6" width="32" height="18" rx="3" fill="#16A34A" stroke="#111827" stroke-width="1.8"></rect>
               <path d="M32 10 L42 10 L46 17 L46 24 L32 24 Z" fill="#334155" stroke="#111827" stroke-width="1.8"></path>
@@ -147,9 +149,9 @@
           <div class="absolute left-3 top-2 bottom-2 w-0.5 bg-light-outline-variant"></div>
 
           <div class="relative">
-            <span id="tlDot1" class="absolute -left-7 top-1 w-5 h-5 rounded-full bg-brand-green border-2 border-light-surface flex items-center justify-center text-white text-[11px] font-bold">✓</span>
+            <span id="tlDot1" class="absolute -left-7 top-1 w-5 h-5 rounded-full bg-brand-green border-2 border-light-surface flex items-center justify-center text-white"></span>
             <div class="flex flex-wrap justify-between gap-1">
-              <span class="text-label-sm font-label text-light-primary uppercase">Pickup • Steel TMT Fe500D • 8 Ton</span>
+              <span class="text-label-sm font-label text-brand-green uppercase">Pickup • Steel TMT Fe500D • 8 Ton</span>
               <span class="text-label-sm text-light-on-surface-variant tabular-nums">08:30 AM</span>
             </div>
             <p class="font-headline text-title-md text-light-on-surface mt-0.5">Jalandhar — Punjab Steel &amp; Alloys (DEMO)</p>
@@ -163,7 +165,7 @@
               <span class="text-label-sm text-light-on-surface-variant tabular-nums">10:45 AM</span>
             </div>
             <p class="font-headline text-title-md text-light-on-surface mt-0.5">Ludhiana — Kisan Polymers (DEMO)</p>
-            <p class="text-body-sm font-label text-light-primary">yahan shared material utaarna hai • 2 Ton</p>
+            <p class="text-body-sm font-label text-brand-green">Shared material drop stop • 2 Ton</p>
             <p class="text-body-sm text-light-on-surface-variant">Gill Road Industrial Area • Harpreet Singh (+91 98XXX XX202)</p>
           </div>
 
@@ -179,36 +181,36 @@
         </div>
 
         <!-- 6 Interactive Trip Status Step Buttons -->
-        <div class="pt-2 border-t border-light-outline-variant flex flex-col gap-2.5">
+        <div class="pt-3 border-t border-light-outline-variant flex flex-col gap-2.5">
           <p class="text-label-sm text-light-on-surface-variant font-label">Update Trip Status (Tap step to advance — DEMO):</p>
           <div id="drvStatusSteps" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
         </div>
 
-        <!-- Action Buttons: Navigate, Call Pickup, Call Drop (>= 48px height) -->
+        <!-- Action Buttons: Navigate, Call Pickup, Call Drop -->
         <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
-          <button type="button" id="drvNavigateBtn" class="u24-pressable min-h-[48px] px-4 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg flex items-center justify-center gap-1.5 hover:opacity-90">
-            <span class="material-symbols-outlined text-title-md" aria-hidden="true">navigation</span>
+          <button type="button" id="drvNavigateBtn" class="u24-pressable min-h-[48px] px-4 rounded-sm bg-brand-green text-white font-label text-label-lg flex items-center justify-center gap-1.5 hover:opacity-90">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="3 11 22 2 13 21 11 13 3 11"/></svg>
             <span>Navigate</span>
           </button>
-          <button type="button" data-demo-call="Pickup (+91 98XXX XX101 • Punjab Steel DEMO)" class="min-h-[48px] px-4 rounded-md border border-light-outline-variant font-label text-label-md text-light-on-surface hover:border-brand-green flex items-center justify-center gap-1.5">
-            <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">call</span>
+          <button type="button" data-demo-call="Pickup (+91 98XXX XX101 • Punjab Steel DEMO)" class="min-h-[48px] px-4 rounded-sm border border-light-outline-variant bg-light-surface font-label text-label-md text-light-on-surface hover:border-brand-green flex items-center justify-center gap-1.5">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="text-brand-green" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
             <span>Call Pickup</span>
           </button>
-          <button type="button" data-demo-call="Drop (+91 98XXX XX404 • Capital Pipes DEMO)" class="min-h-[48px] px-4 rounded-md border border-light-outline-variant font-label text-label-md text-light-on-surface hover:border-brand-green flex items-center justify-center gap-1.5">
-            <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">call</span>
+          <button type="button" data-demo-call="Drop (+91 98XXX XX404 • Capital Pipes DEMO)" class="min-h-[48px] px-4 rounded-sm border border-light-outline-variant bg-light-surface font-label text-label-md text-light-on-surface hover:border-brand-green flex items-center justify-center gap-1.5">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" class="text-brand-green" aria-hidden="true"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72 12.84 12.84 0 0 0 .7 2.81 2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45 12.84 12.84 0 0 0 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
             <span>Call Drop</span>
           </button>
         </div>
       </section>
 
-      <!-- 2. TRUCK CAPACITY -->
-      <section id="capacity" class="p-5 lg:p-6 rounded-lg bg-light-surface border border-light-outline-variant flex flex-col gap-4">
+      <!-- 2. TRUCK CAPACITY (ONE Surface + Divided Stat Strip) -->
+      <section id="capacity" class="u24-surface p-5 lg:p-6 flex flex-col gap-4">
         <div class="flex flex-wrap items-center justify-between gap-2">
           <div>
             <h2 class="font-headline text-title-lg text-light-on-surface">Truck Capacity</h2>
             <p class="text-body-sm text-light-on-surface-variant">10-Ton Closed Container (20 ft) • DEMO</p>
           </div>
-          <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant text-label-md font-label">PB-10-DEMO-04</span>
+          <span class="px-2.5 py-0.5 rounded-sm bg-light-surface-container text-light-on-surface-variant text-label-md font-label">PB-10-DEMO-04</span>
         </div>
 
         <div>
@@ -216,102 +218,100 @@
             <span class="text-light-on-surface-variant">Filled Capacity</span>
             <strong class="text-light-on-surface tabular-nums">80% Loaded (8 / 10 Ton)</strong>
           </div>
-          <div class="w-full h-3.5 rounded-full bg-light-surface-container border border-light-outline-variant overflow-hidden">
+          <div class="w-full h-3 rounded-full bg-light-surface-container overflow-hidden">
             <div class="h-full bg-brand-green rounded-full" style="width: 80%;"></div>
           </div>
         </div>
 
-        <div class="grid grid-cols-3 gap-2.5">
-          <div class="p-3.5 rounded-md bg-light-surface-container-low border border-light-outline-variant text-center">
+        <!-- Divided 3-Stat Bar (Zero Cards Inside Cards) -->
+        <div class="rounded-sm border border-light-outline-variant grid grid-cols-3 divide-x divide-light-outline-variant overflow-hidden text-center">
+          <div class="p-3.5 bg-light-surface">
             <p class="text-label-sm text-light-on-surface-variant">Total Capacity</p>
             <p class="font-headline text-title-lg text-light-on-surface tabular-nums mt-0.5">10 Ton</p>
           </div>
-          <div class="p-3.5 rounded-md bg-light-surface-container-low border border-light-outline-variant text-center">
+          <div class="p-3.5 bg-light-surface">
             <p class="text-label-sm text-light-on-surface-variant">Loaded</p>
             <p class="font-headline text-title-lg text-light-on-surface tabular-nums mt-0.5">8 Ton</p>
           </div>
-          <div class="p-3.5 rounded-md bg-brand-mint border border-brand-green text-center">
+          <div class="p-3.5 bg-brand-mint">
             <p class="text-label-sm text-light-on-primary-container font-label">Available Space</p>
-            <p class="font-headline text-headline-md text-light-primary tabular-nums mt-0.5">2 Ton</p>
+            <p class="font-headline text-headline-md text-brand-green tabular-nums mt-0.5">2 Ton</p>
           </div>
         </div>
 
-        <a id="postKhaliSpaceBtn" href="/shared-truck?post=1" class="u24-pressable min-h-[48px] px-5 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg flex items-center justify-center gap-2 hover:opacity-90">
-          <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_circle</span>
-          <span>Post khali space (Shared Truck)</span>
+        <a id="postKhaliSpaceBtn" href="/shared-truck?post=1" class="u24-pressable min-h-[48px] px-5 rounded-sm bg-brand-green text-white font-label text-label-lg flex items-center justify-center gap-2 hover:opacity-90">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/><path d="M12 8v8"/></svg>
+          <span>Post Empty Space (Shared Truck)</span>
         </a>
       </section>
 
-      <!-- Step 2 Documents Anchor Card (Next Step Preview) -->
-      <section id="documents" class="p-5 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-3">
+      <!-- Documents Compliance Section -->
+      <section id="documents" class="u24-surface p-5 flex items-center justify-between gap-3">
         <div>
-          <span class="px-2 py-0.5 rounded-full bg-light-surface border border-light-outline-variant text-label-sm">STEP 2 NEXT</span>
-          <h2 class="font-headline text-title-md text-light-on-surface mt-1">Documents Vault &amp; Compliance</h2>
-          <p class="text-body-sm text-light-on-surface-variant">Licence, RC, Insurance Expiry Alert, Permit, PUC &amp; Aadhaar/PAN cards will be built in Step 2.</p>
+          <span class="px-2 py-0.5 rounded-sm bg-[#FEF3C7] text-[#92400E] text-label-sm font-label">Expiry Soon • DEMO</span>
+          <h2 class="font-headline text-title-md text-light-on-surface mt-1.5">Documents Vault &amp; Compliance</h2>
+          <p class="text-body-sm text-light-on-surface-variant mt-0.5">Licence, RC, Insurance Expiry Alert (18d), Permit, PUC &amp; Verified GST/KYC status (No document numbers shown).</p>
         </div>
       </section>
 
     </div>
 
-    <!-- RIGHT 5 COLUMNS: Nayi Ride Requests (Rapido Style) + Step 2 Anchor Cards -->
-    <div class="lg:col-span-5 flex flex-col gap-6 relative min-w-0">
+    <!-- RIGHT 5 COLUMNS: Nayi Ride Requests + Earnings & Digital ID -->
+    <div class="lg:col-span-5 flex flex-col gap-5 min-w-0">
 
-      <!-- Right Skeleton Overlay -->
-      <div id="drvRightSkel" class="u24-skel-layer absolute inset-0 z-10 bg-light-surface flex flex-col gap-4 pointer-events-none" aria-hidden="true">
-        <div class="p-5 rounded-lg border border-light-outline-variant flex flex-col gap-3">
-          <div class="w-44 h-6 rounded u24-skel-bar"></div>
-          <div class="w-full h-36 rounded-md u24-skel-bar"></div>
-          <div class="w-full h-36 rounded-md u24-skel-bar"></div>
-        </div>
-      </div>
-
-      <!-- 3. RIDE REQUESTS — RAPIDO STYLE -->
-      <section id="requests" class="p-5 lg:p-6 rounded-lg bg-light-surface border border-light-outline-variant flex flex-col gap-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
+      <!-- 3. RIDE REQUESTS — FLAT SURFACE WITH DIVIDED REQUEST ROWS -->
+      <section id="requests" class="u24-surface p-5 lg:p-6 flex flex-col gap-4">
+        <div class="flex flex-wrap items-start justify-between gap-2">
           <div>
-            <h2 class="font-headline text-headline-md text-light-on-surface">Nayi Ride Requests</h2>
-            <p class="text-body-sm text-light-on-surface-variant">New DEMO request arrives every 45s while Online</p>
+            <h2 class="font-headline text-headline-md text-light-on-surface">New Ride Requests</h2>
+            <p class="text-body-sm text-light-on-surface-variant">Tap check button below to fetch next DEMO request</p>
           </div>
-          <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container text-label-sm text-light-on-surface-variant">SAMPLE</span>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <span class="px-2 py-0.5 rounded-sm bg-light-surface-container text-label-sm text-light-on-surface-variant font-label">SAMPLE</span>
+            <button type="button" id="drvCheckNewReqBtn" class="px-2.5 min-h-[32px] rounded-sm bg-light-surface border border-light-outline-variant hover:border-brand-green text-label-sm font-label text-brand-green inline-flex items-center gap-1">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+              <span>Check New Request</span>
+            </button>
+          </div>
         </div>
 
         <!-- Offline Warning Banner -->
-        <div id="drvOfflineBanner" hidden class="p-3.5 rounded-md bg-light-error-container text-light-on-error-container text-body-sm font-label flex items-center justify-between gap-2">
+        <div id="drvOfflineBanner" hidden class="p-3.5 rounded-sm bg-light-error-container text-light-on-error-container text-body-sm font-label flex items-center justify-between gap-2">
           <span>You are Offline — Ride requests paused. Switch Online to receive DEMO requests.</span>
         </div>
 
         <!-- Filter Chips -->
         <div class="flex flex-wrap gap-1.5" role="group" aria-label="Filter ride requests">
-          <button type="button" data-req-filter="All" class="req-filter-btn px-3 py-1.5 rounded-full bg-light-primary-container text-light-on-primary-container border border-brand-green text-label-md">All</button>
-          <button type="button" data-req-filter="Shared Truck" class="req-filter-btn px-3 py-1.5 rounded-full bg-light-surface text-light-on-surface-variant border border-light-outline-variant text-label-md">Shared</button>
-          <button type="button" data-req-filter="Full Truck" class="req-filter-btn px-3 py-1.5 rounded-full bg-light-surface text-light-on-surface-variant border border-light-outline-variant text-label-md">Full Truck</button>
-          <button type="button" data-req-filter="Near Me" class="req-filter-btn px-3 py-1.5 rounded-full bg-light-surface text-light-on-surface-variant border border-light-outline-variant text-label-md">Near Me</button>
+          <button type="button" data-req-filter="All" class="req-filter-btn px-3 py-1.5 rounded-sm bg-light-primary-container text-light-on-primary-container border border-brand-green text-label-md font-label">All</button>
+          <button type="button" data-req-filter="Shared Truck" class="req-filter-btn px-3 py-1.5 rounded-sm bg-light-surface text-light-on-surface-variant border border-light-outline-variant text-label-md">Shared</button>
+          <button type="button" data-req-filter="Full Truck" class="req-filter-btn px-3 py-1.5 rounded-sm bg-light-surface text-light-on-surface-variant border border-light-outline-variant text-label-md">Full Truck</button>
+          <button type="button" data-req-filter="Near Me" class="req-filter-btn px-3 py-1.5 rounded-sm bg-light-surface text-light-on-surface-variant border border-light-outline-variant text-label-md">Near Me</button>
         </div>
 
-        <!-- Requests Stack -->
-        <div id="drvRequestsList" class="flex flex-col gap-3.5"></div>
+        <!-- Requests Stack (1px Divided Rows, No Nested Cards) -->
+        <div id="drvRequestsList" class="divide-y divide-light-outline-variant border-t border-light-outline-variant"></div>
 
         <!-- Upcoming Accepted Trips Section ("Aane Wali Trips") -->
         <div id="upcomingTripsSection" hidden class="pt-4 border-t border-light-outline-variant flex flex-col gap-3">
           <div class="flex items-center justify-between">
-            <h3 class="font-headline text-title-md text-light-on-surface">Aane Wali Trips (Accepted)</h3>
-            <span class="px-2 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container text-label-sm">DEMO</span>
+            <h3 class="font-headline text-title-md text-light-on-surface">Upcoming Trips (Accepted)</h3>
+            <span class="px-2 py-0.5 rounded-sm bg-light-primary-container text-light-on-primary-container text-label-sm font-label">DEMO</span>
           </div>
-          <div id="upcomingTripsList" class="flex flex-col gap-2.5"></div>
+          <div id="upcomingTripsList" class="rounded-sm border border-light-outline-variant divide-y divide-light-outline-variant overflow-hidden"></div>
         </div>
       </section>
 
-      <!-- Step 2 Anchors for Earnings & Digital ID -->
-      <section id="earnings" class="p-5 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-1.5">
-        <span class="self-start px-2 py-0.5 rounded-full bg-light-surface border border-light-outline-variant text-label-sm">STEP 2 NEXT</span>
-        <h2 class="font-headline text-title-md text-light-on-surface">Kamai / Earnings (Aaj / Hafta / Mahina)</h2>
-        <p class="text-body-sm text-light-on-surface-variant">Earning tabs, daily bar chart, and Paid/Pending trip ledger will be built in Step 2.</p>
+      <!-- Earnings & Digital ID Surfaces -->
+      <section id="earnings" class="u24-surface p-5 flex flex-col gap-1.5">
+        <span class="self-start px-2 py-0.5 rounded-sm bg-light-surface-container text-label-sm text-light-on-surface-variant font-label">DEMO LEDGER</span>
+        <h2 class="font-headline text-title-md text-light-on-surface mt-0.5">Earnings (Today / Week / Month)</h2>
+        <p class="text-body-sm text-light-on-surface-variant">Completed trips, Paid/Pending trip ledger, and next payout schedule (DEMO values only).</p>
       </section>
 
-      <section id="digital-id" class="p-5 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-1.5">
-        <span class="self-start px-2 py-0.5 rounded-full bg-light-surface border border-light-outline-variant text-label-sm">STEP 2 NEXT</span>
-        <h2 class="font-headline text-title-md text-light-on-surface">Driver Digital ID, Support &amp; SOS</h2>
-        <p class="text-body-sm text-light-on-surface-variant">Digital gate pass ID, QR placeholder, and SOS modal will be built in Step 2.</p>
+      <section id="digital-id" class="u24-surface p-5 flex flex-col gap-1.5">
+        <span class="self-start px-2 py-0.5 rounded-sm bg-light-surface-container text-label-sm text-light-on-surface-variant font-label">DEMO GATE PASS</span>
+        <h2 class="font-headline text-title-md text-light-on-surface mt-0.5">Driver Digital ID, Support &amp; SOS</h2>
+        <p class="text-body-sm text-light-on-surface-variant">Driver ID DEMO • Masked mobile (+91 98XXX XX210) • Direct support helpline: +91 8851-4240-70</p>
       </section>
     </div>
 
@@ -320,54 +320,58 @@
   <!-- Shared Site Footer -->
   <div id="u24-footer"></div>
 
-  <!-- Mobile 5-Tab Driver Bottom Navigation (Fixed, never covered) -->
+  <!-- Mobile 5-Tab Driver Bottom Navigation -->
   <nav aria-label="Driver mobile navigation" class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-light-surface border-t border-light-outline-variant">
-    <div class="grid grid-cols-5">
-      <a href="#trip" class="flex flex-col items-center justify-center py-2 text-label-sm text-light-primary font-label">
-        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+    <div class="grid grid-cols-5 items-end">
+      <a href="#trip" class="flex flex-col items-center justify-center min-h-[56px] gap-0.5 text-label-sm text-brand-green font-label">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
         <span>Home</span>
       </a>
-      <a href="#requests" class="flex flex-col items-center justify-center py-2 text-label-sm text-light-on-surface-variant">
-        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications_active</span>
+      <a href="#requests" class="flex flex-col items-center justify-center min-h-[56px] gap-0.5 text-label-sm text-light-on-surface-variant">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></svg>
         <span>Requests</span>
       </a>
-      <a href="#earnings" class="flex flex-col items-center justify-center py-2 text-label-sm text-light-on-surface-variant">
-        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">payments</span>
-        <span>Kamai</span>
+      <a id="drvMobileScanBtn" href="/card-scanner" aria-label="Scan Visiting Card" class="flex flex-col items-center justify-end min-h-[56px] pb-1.5 text-label-sm text-brand-green font-label">
+        <span class="u24-scan-center-btn -mt-4 w-12 h-12 rounded-full bg-brand-green text-white ring-4 ring-light-surface flex items-center justify-center">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg>
+        </span>
+        <span class="mt-0.5 text-[11px]">Scan</span>
       </a>
-      <a href="#documents" class="flex flex-col items-center justify-center py-2 text-label-sm text-light-on-surface-variant">
-        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">description</span>
-        <span>Documents</span>
+      <a href="#earnings" class="flex flex-col items-center justify-center min-h-[56px] gap-0.5 text-label-sm text-light-on-surface-variant">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></svg>
+        <span>Earnings</span>
       </a>
-      <a href="#digital-id" class="flex flex-col items-center justify-center py-2 text-label-sm text-light-on-surface-variant">
-        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">badge</span>
-        <span>Meri Details</span>
+      <a href="#digital-id" class="flex flex-col items-center justify-center min-h-[56px] gap-0.5 text-label-sm text-light-on-surface-variant">
+        <svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        <span>My Details</span>
       </a>
     </div>
   </nav>
 
   <!-- Accept Confirmation Modal -->
-  <div id="acceptConfirmModal" hidden class="fixed inset-0 z-50 bg-black/50 backdrop-blur-[2px] flex items-center justify-center p-4">
-    <div role="dialog" aria-modal="true" aria-labelledby="acModalTitle" class="bg-light-surface rounded-xl border border-light-outline-variant w-full max-w-md p-5 lg:p-6 flex flex-col gap-4">
+  <div id="acceptConfirmModal" hidden class="fixed inset-0 z-50 bg-black/45 flex items-center justify-center p-4">
+    <div role="dialog" aria-modal="true" aria-labelledby="acModalTitle" class="u24-overlay-card w-full max-w-md p-5 lg:p-6 flex flex-col gap-4">
       <div class="flex items-start justify-between gap-2 pb-2 border-b border-light-outline-variant">
         <div>
-          <span class="px-2 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container text-label-sm font-label">CONFIRM ACCEPT • DEMO</span>
+          <span class="px-2 py-0.5 rounded-sm bg-light-primary-container text-light-on-primary-container text-label-sm font-label">CONFIRM ACCEPT • DEMO</span>
           <h3 id="acModalTitle" class="font-headline text-title-lg text-light-on-surface mt-1">Accept Ride Request?</h3>
         </div>
-        <button type="button" id="acCloseBtn" aria-label="Close accept dialog" class="w-9 h-9 rounded-full hover:bg-light-surface-container flex items-center justify-center">✕</button>
+        <button type="button" id="acCloseBtn" aria-label="Close accept dialog" class="w-9 h-9 rounded-sm hover:bg-light-surface-container flex items-center justify-center text-light-on-surface-variant">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+        </button>
       </div>
       <div id="acDetailsBox" class="flex flex-col gap-2 text-body-md"></div>
       <div class="grid grid-cols-2 gap-2.5 pt-1">
-        <button type="button" id="acCancelBtn" class="min-h-[48px] rounded-md border border-light-outline-variant text-label-lg">Cancel</button>
-        <button type="button" id="acConfirmBtn" class="min-h-[48px] rounded-md bg-light-primary text-light-on-primary text-label-lg hover:opacity-90">Confirm Trip</button>
+        <button type="button" id="acCancelBtn" class="min-h-[48px] rounded-sm border border-light-outline-variant font-label text-label-lg">Cancel</button>
+        <button type="button" id="acConfirmBtn" class="min-h-[48px] rounded-sm bg-brand-green text-white font-label text-label-lg hover:opacity-90">Confirm Trip</button>
       </div>
     </div>
   </div>
 
   <!-- Undo Toast Container -->
-  <div id="drvToastBox" hidden class="fixed bottom-20 lg:bottom-6 right-4 z-40 max-w-xs px-4 py-3 rounded-lg bg-light-inverse-surface text-light-inverse-on-surface text-label-md shadow-xl flex items-center gap-3">
+  <div id="drvToastBox" hidden class="fixed bottom-20 lg:bottom-6 right-4 z-40 max-w-xs px-4 py-3 rounded-sm bg-light-inverse-surface text-light-inverse-on-surface text-label-md flex items-center gap-3">
     <span id="drvToastText"></span>
-    <button type="button" id="drvToastUndoBtn" hidden class="px-2.5 py-1 rounded bg-light-primary text-light-on-primary text-label-sm shrink-0">Undo</button>
+    <button type="button" id="drvToastUndoBtn" hidden class="px-2.5 py-1 rounded-sm bg-brand-green text-white text-label-sm font-label shrink-0">Undo</button>
   </div>
 
   <script src="../assets/data.js"></script>
@@ -375,19 +379,25 @@
   <script>
     document.addEventListener("DOMContentLoaded", function () {
       const DATA = window.USEUS24_DATA.driverDashboard;
+      const checkSvg = '<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>';
+      const gstBadgeIcon = window.u24Icon ? window.u24Icon("check-circle-2", 14, "shrink-0") : "";
+
       document.getElementById("drvHomeLogo").href = window.u24Url("/");
       document.getElementById("postKhaliSpaceBtn").href = window.u24Url("/shared-truck?post=1");
+      document.getElementById("drvSwitchToSeller").href = window.u24Url("/seller-dashboard");
       document.getElementById("drvSwitchToCust").href = window.u24Url("/customer-dashboard");
+      document.getElementById("drvScanCardBtn").href = window.u24Url("/card-scanner");
+      document.getElementById("drvMobileScanBtn").href = window.u24Url("/card-scanner");
+      document.getElementById("drvCompaniesBtn").href = window.u24Url("/meri-companies");
 
       let isOnline = true;
       let activeFilter = "All";
-      let tripStepIdx = DATA.currentTrip.initialStepIdx; // 1 => Loaded
+      let tripStepIdx = DATA.currentTrip.initialStepIdx;
       let requests = DATA.rideRequests.map((r) => ({ ...r }));
       let upcomingTrips = [];
       let pendingAcceptId = null;
       let simIndex = 0;
 
-      // 1. Toast helper with Undo support
       function showDrvToast(msg, onUndo) {
         const box = document.getElementById("drvToastBox");
         const txt = document.getElementById("drvToastText");
@@ -407,14 +417,13 @@
         box._t = setTimeout(() => { box.hidden = true; }, 4500);
       }
 
-      // 2. Trip Status Steps + Animated Truck Position on Route
       const TRUCK_COORDS = [
-        "translate(32, 36)",   // 0: Reached Pickup
-        "translate(155, 22)",  // 1: Loaded
-        "translate(284, 20)",  // 2: Reached Shared Stop
-        "translate(360, 22)",  // 3: Unloaded
-        "translate(480, 12)",  // 4: Reached Drop
-        "translate(520, 4)"    // 5: Delivered
+        "translate(32, 36)",
+        "translate(155, 22)",
+        "translate(284, 20)",
+        "translate(360, 22)",
+        "translate(480, 12)",
+        "translate(520, 4)"
       ];
 
       function renderTripSteps() {
@@ -423,24 +432,23 @@
         document.getElementById("drvTripStatusBadge").textContent = `${steps[tripStepIdx]} (Step ${tripStepIdx + 1}/${steps.length})`;
         document.getElementById("drvMapTruck").setAttribute("transform", TRUCK_COORDS[tripStepIdx] || TRUCK_COORDS[1]);
 
-        // Sync timeline dots
         const d1 = document.getElementById("tlDot1");
         const d2 = document.getElementById("tlDot2");
         const d3 = document.getElementById("tlDot3");
         if (tripStepIdx >= 1) {
-          d1.className = "absolute -left-7 top-1 w-5 h-5 rounded-full bg-brand-green border-2 border-light-surface flex items-center justify-center text-white text-[11px] font-bold";
-          d1.textContent = "✓";
+          d1.className = "absolute -left-7 top-1 w-5 h-5 rounded-full bg-brand-green border-2 border-light-surface flex items-center justify-center text-white";
+          d1.innerHTML = checkSvg;
         }
         if (tripStepIdx >= 3) {
-          d2.className = "absolute -left-7 top-1 w-5 h-5 rounded-full bg-brand-green border-2 border-light-surface flex items-center justify-center text-white text-[11px] font-bold";
-          d2.textContent = "✓";
+          d2.className = "absolute -left-7 top-1 w-5 h-5 rounded-full bg-brand-green border-2 border-light-surface flex items-center justify-center text-white";
+          d2.innerHTML = checkSvg;
         } else {
           d2.className = "absolute -left-7 top-1 w-5 h-5 rounded-full bg-brand-amber border-2 border-light-surface flex items-center justify-center text-white text-[11px] font-bold";
           d2.textContent = "2";
         }
         if (tripStepIdx >= 5) {
-          d3.className = "absolute -left-7 top-1 w-5 h-5 rounded-full bg-brand-green border-2 border-light-surface flex items-center justify-center text-white text-[11px] font-bold";
-          d3.textContent = "✓";
+          d3.className = "absolute -left-7 top-1 w-5 h-5 rounded-full bg-brand-green border-2 border-light-surface flex items-center justify-center text-white";
+          d3.innerHTML = checkSvg;
         } else {
           d3.className = "absolute -left-7 top-1 w-5 h-5 rounded-full bg-light-surface border-2 border-light-on-surface flex items-center justify-center text-light-on-surface text-[11px] font-bold";
           d3.textContent = "3";
@@ -450,14 +458,14 @@
           const done = idx <= tripStepIdx;
           const isNext = idx === tripStepIdx + 1;
           return `
-            <button type="button" data-trip-step="${idx}" class="min-h-[48px] px-2.5 py-2 rounded-md border text-label-sm font-label flex items-center justify-center gap-1.5 transition-colors ${
+            <button type="button" data-trip-step="${idx}" class="min-h-[48px] px-2.5 py-2 rounded-sm border text-label-sm font-label flex items-center justify-center gap-1.5 transition-colors ${
               done
                 ? "bg-light-primary-container border-brand-green text-light-on-primary-container"
                 : isNext
-                ? "bg-light-primary text-light-on-primary border-light-primary"
+                ? "bg-brand-green text-white border-brand-green"
                 : "bg-light-surface border-light-outline-variant text-light-on-surface-variant hover:border-brand-green"
             }">
-              <span>${done ? "✓" : (idx + 1) + "."}</span>
+              <span>${done ? checkSvg : (idx + 1) + "."}</span>
               <span class="truncate">${label}</span>
             </button>
           `;
@@ -466,7 +474,10 @@
         container.querySelectorAll("[data-trip-step]").forEach((btn) => {
           btn.addEventListener("click", () => {
             tripStepIdx = Number(btn.getAttribute("data-trip-step"));
-            renderTripSteps();
+            if (window.u24RenderQuickActions) {
+        window.u24RenderQuickActions("drvQuickActionsSection", { variant: "driver" });
+      }
+      renderTripSteps();
             showDrvToast(`Status updated: ${steps[tripStepIdx]} (DEMO)`);
           });
         });
@@ -481,7 +492,6 @@
         });
       });
 
-      // 3. Ride Requests Rendering + Countdown + Filter + Accept/Reject
       function formatSec(sec) {
         const s = Math.max(0, sec);
         const m = String(Math.floor(s / 60)).padStart(2, "0");
@@ -502,25 +512,25 @@
 
         if (filtered.length === 0) {
           listEl.innerHTML = `
-            <div class="p-6 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col items-center text-center gap-3">
-              <div class="w-16 h-16 rounded-md bg-white border border-light-outline-variant overflow-hidden flex items-center justify-center">
+            <div class="py-6 flex flex-col items-center text-center gap-3">
+              <div class="w-16 h-16 rounded-sm bg-light-surface-container overflow-hidden flex items-center justify-center">
                 <img src="../assets/images/search-empty.jpg" alt="No requests in selected filter" class="w-full h-full object-contain scale-110" />
               </div>
               <p class="text-body-sm text-light-on-surface-variant">No DEMO ride requests in "${activeFilter}" right now.</p>
-              <button type="button" onclick="document.querySelector('[data-req-filter=\\'All\\']').click()" class="px-4 py-2 rounded-md bg-light-primary text-light-on-primary text-label-md">Show All Requests</button>
+              <button type="button" onclick="document.querySelector('[data-req-filter=\\'All\\']').click()" class="px-4 py-2 rounded-sm bg-brand-green text-white font-label text-label-md">Show All Requests</button>
             </div>
           `;
           return;
         }
 
         listEl.innerHTML = filtered.map((r) => `
-          <article data-req-id="${r.id}" class="${r._isNew ? "drv-new-req" : ""} p-4 rounded-lg bg-light-surface-container-low border ${r._isNew ? "border-brand-green bg-brand-mint/40" : "border-light-outline-variant"} flex flex-col gap-3">
+          <article data-req-id="${r.id}" class="${r._isNew ? "drv-new-req bg-brand-mint/45 px-2 -mx-2 rounded-sm" : ""} py-4 first:pt-3 last:pb-0 flex flex-col gap-3">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-1.5">
-                <span class="px-2.5 py-0.5 rounded-full ${r.loadType === "Shared Truck" ? "bg-light-primary-container text-light-on-primary-container" : "bg-light-surface border border-light-outline-variant text-light-on-surface"} text-label-sm font-label">${r.loadType}</span>
-                <span class="px-2 py-0.5 rounded-full bg-light-surface border border-light-outline-variant text-label-sm">DEMO</span>
+                <span class="px-2 py-0.5 rounded-sm ${r.loadType === "Shared Truck" ? "bg-light-primary-container text-light-on-primary-container" : "bg-light-surface-container text-light-on-surface"} text-label-sm font-label">${r.loadType}</span>
+                <span class="px-2 py-0.5 rounded-sm bg-light-surface-container text-light-on-surface-variant text-label-sm">DEMO</span>
               </div>
-              <span data-timer-id="${r.id}" class="text-label-sm text-light-error font-label tabular-nums">${formatSec(r.countdownSec)} left</span>
+              <span data-timer-id="${r.id}" class="text-label-sm text-brand-red font-label tabular-nums">${formatSec(r.countdownSec)} window</span>
             </div>
 
             <div class="flex items-start justify-between gap-2">
@@ -530,20 +540,20 @@
                 <p class="text-label-sm text-light-on-surface-variant mt-0.5">Pickup: ${r.pickupTime}</p>
               </div>
               <div class="text-right shrink-0">
-                <p class="font-headline text-headline-md text-light-primary tabular-nums">Rs ${r.priceTotal.toLocaleString("en-IN")}</p>
+                <p class="font-headline text-headline-md text-brand-green tabular-nums">Rs ${r.priceTotal.toLocaleString("en-IN")}</p>
                 <p class="text-label-sm text-light-on-surface-variant tabular-nums">Rs ${r.ratePerKg.toFixed(2)}/kg • SAMPLE</p>
               </div>
             </div>
 
-            <div class="p-2.5 rounded-md bg-light-surface border border-light-outline-variant text-label-sm text-light-on-surface-variant flex flex-col gap-1">
-              <div class="truncate"><strong>Pickup:</strong> ${r.pickupCompany}</div>
-              <div class="truncate"><strong>Drop:</strong> ${r.dropCompany}</div>
-              <div class="text-light-primary font-label">${r.gstEway ? "✓ GST Invoice & E-Way Bill Included" : "Confirm GST"}</div>
+            <div class="px-3 py-2 rounded-sm bg-light-surface-container text-label-sm text-light-on-surface-variant flex flex-col gap-1">
+              <div class="truncate"><strong class="text-light-on-surface">Pickup:</strong> ${r.pickupCompany}</div>
+              <div class="truncate"><strong class="text-light-on-surface">Drop:</strong> ${r.dropCompany}</div>
+              <div class="text-brand-green font-label inline-flex items-center gap-1">${r.gstEway ? `${gstBadgeIcon}<span>GST Invoice &amp; E-Way Bill Included</span>` : "Confirm GST"}</div>
             </div>
 
-            <div class="grid grid-cols-2 gap-2.5 pt-0.5">
-              <button type="button" data-accept-id="${r.id}" class="u24-pressable min-h-[48px] rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90">Accept</button>
-              <button type="button" data-reject-id="${r.id}" class="min-h-[48px] rounded-md bg-light-surface border border-light-outline-variant font-label text-label-lg text-light-on-surface hover:border-brand-red">Reject</button>
+            <div class="grid grid-cols-2 gap-2.5">
+              <button type="button" data-accept-id="${r.id}" class="u24-pressable min-h-[48px] rounded-sm bg-brand-green text-white font-label text-label-lg hover:opacity-90">Accept</button>
+              <button type="button" data-reject-id="${r.id}" class="min-h-[48px] rounded-sm bg-light-surface border border-light-outline-variant font-label text-label-lg text-light-on-surface hover:border-brand-red">Reject</button>
             </div>
           </article>
         `).join("");
@@ -571,38 +581,38 @@
         const listEl = document.getElementById("upcomingTripsList");
         sec.hidden = upcomingTrips.length === 0;
         listEl.innerHTML = upcomingTrips.map((t) => `
-          <div class="p-3.5 rounded-md bg-brand-mint border border-brand-green flex items-center justify-between gap-2">
+          <div class="p-3.5 bg-brand-mint flex items-center justify-between gap-2">
             <div>
               <p class="font-title text-title-md text-light-on-surface">${t.fromCity} → ${t.toCity} (${t.qtyTon} ton)</p>
               <p class="text-body-sm text-light-on-surface-variant">${t.product} • Pickup ${t.pickupTime}</p>
             </div>
-            <span class="font-headline text-title-md text-light-primary tabular-nums shrink-0">Rs ${t.priceTotal.toLocaleString("en-IN")} SAMPLE</span>
+            <span class="font-headline text-title-md text-brand-green tabular-nums shrink-0">Rs ${t.priceTotal.toLocaleString("en-IN")} SAMPLE</span>
           </div>
         `).join("");
       }
 
-      // Accept Modal flow
       const acModal = document.getElementById("acceptConfirmModal");
       function openAcceptModal(reqId) {
         const req = requests.find((r) => r.id === reqId);
         if (!req) return;
         pendingAcceptId = reqId;
         document.getElementById("acDetailsBox").innerHTML = `
-          <div class="p-3.5 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-1.5">
-            <div class="flex justify-between"><span>Route</span><strong>${req.fromCity} → ${req.toCity} (${req.distanceKm} km)</strong></div>
-            <div class="flex justify-between"><span>Material</span><strong>${req.product} • ${req.qtyTon} ton</strong></div>
-            <div class="flex justify-between"><span>Pickup Company</span><span>${req.pickupCompany}</span></div>
-            <div class="flex justify-between"><span>Drop Company</span><span>${req.dropCompany}</span></div>
-            <div class="flex justify-between pt-1 border-t border-light-outline-variant"><span>SAMPLE Offered Payout</span><strong class="text-light-primary tabular-nums">Rs ${req.priceTotal.toLocaleString("en-IN")} (Rs ${req.ratePerKg.toFixed(2)}/kg)</strong></div>
+          <div class="rounded-sm border border-light-outline-variant divide-y divide-light-outline-variant bg-light-surface text-body-sm">
+            <div class="p-2.5 flex justify-between gap-2"><span class="text-light-on-surface-variant">Route</span><strong class="text-light-on-surface">${req.fromCity} → ${req.toCity} (${req.distanceKm} km)</strong></div>
+            <div class="p-2.5 flex justify-between gap-2"><span class="text-light-on-surface-variant">Material</span><strong class="text-light-on-surface">${req.product} • ${req.qtyTon} ton</strong></div>
+            <div class="p-2.5 flex justify-between gap-2"><span class="text-light-on-surface-variant">Pickup Company</span><span class="text-light-on-surface text-right">${req.pickupCompany}</span></div>
+            <div class="p-2.5 flex justify-between gap-2"><span class="text-light-on-surface-variant">Drop Company</span><span class="text-light-on-surface text-right">${req.dropCompany}</span></div>
+            <div class="p-2.5 flex justify-between gap-2 bg-brand-mint"><span class="font-label text-light-on-surface">SAMPLE Payout</span><strong class="text-brand-green tabular-nums">Rs ${req.priceTotal.toLocaleString("en-IN")} (Rs ${req.ratePerKg.toFixed(2)}/kg)</strong></div>
           </div>
-          <p class="text-label-sm text-light-on-surface-variant">✓ GST Invoice &amp; E-Way bill verified (DEMO preview only — no real booking created).</p>
+          <p class="text-label-sm text-light-on-surface-variant inline-flex items-center gap-1.5">${gstBadgeIcon}<span>GST Invoice &amp; E-Way bill verified (DEMO preview only).</span></p>
         `;
         acModal.hidden = false;
       }
 
-      document.getElementById("acCloseBtn").addEventListener("click", () => { acModal.hidden = true; });
-      document.getElementById("acCancelBtn").addEventListener("click", () => { acModal.hidden = true; });
-      acModal.addEventListener("click", (e) => { if (e.target === acModal) acModal.hidden = true; });
+      const closeAcModal = () => (window.u24CloseModal ? window.u24CloseModal(acModal) : (acModal.hidden = true));
+      document.getElementById("acCloseBtn").addEventListener("click", closeAcModal);
+      document.getElementById("acCancelBtn").addEventListener("click", closeAcModal);
+      acModal.addEventListener("click", (e) => { if (e.target === acModal) closeAcModal(); });
       document.getElementById("acConfirmBtn").addEventListener("click", () => {
         if (!pendingAcceptId) return;
         const idx = requests.findIndex((r) => r.id === pendingAcceptId);
@@ -611,83 +621,84 @@
           upcomingTrips.unshift(accepted);
           renderRequests();
           renderUpcomingTrips();
-          showDrvToast("Trip accept ho gayi (DEMO)");
+          showDrvToast("Trip accepted (DEMO) — Added to Upcoming Trips");
         }
+        pendingAcceptId = null;
         acModal.hidden = true;
       });
 
-      // Filter Chips
       document.querySelectorAll(".req-filter-btn").forEach((btn) => {
         btn.addEventListener("click", () => {
-          activeFilter = btn.getAttribute("data-req-filter") || "All";
+          activeFilter = btn.getAttribute("data-req-filter");
           document.querySelectorAll(".req-filter-btn").forEach((b) => {
             const on = b === btn;
-            b.className = "req-filter-btn px-3 py-1.5 rounded-full text-label-md border " +
-              (on ? "bg-light-primary-container text-light-on-primary-container border-brand-green" : "bg-light-surface text-light-on-surface-variant border-light-outline-variant");
+            b.className = `req-filter-btn px-3 py-1.5 rounded-sm text-label-md font-label border ${on ? "bg-light-primary-container text-light-on-primary-container border-brand-green" : "bg-light-surface text-light-on-surface-variant border-light-outline-variant"}`;
           });
           renderRequests();
         });
       });
 
-      // Online / Offline Toggle
-      const toggleBtn = document.getElementById("drvOnlineToggle");
-      toggleBtn.addEventListener("click", () => {
-        isOnline = !isOnline;
-        toggleBtn.setAttribute("aria-checked", isOnline ? "true" : "false");
-        document.getElementById("drvOnlineLabel").textContent = isOnline ? "Online" : "Offline";
-        document.getElementById("drvOfflineBanner").hidden = isOnline;
-        if (isOnline) {
-          toggleBtn.className = "inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary text-label-sm sm:text-label-md font-label transition-colors";
-          showDrvToast("You are Online — Live DEMO requests resumed");
-        } else {
-          toggleBtn.className = "inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-light-surface-container-high text-light-on-surface text-label-sm sm:text-label-md font-label transition-colors";
-          showDrvToast("You are Offline — Ride requests paused");
+      // Explicit user action to load new DEMO request (Rule 7 — zero looping timer)
+      document.getElementById("drvCheckNewReqBtn").addEventListener("click", () => {
+        if (!isOnline) {
+          showDrvToast("Switch Online first to check DEMO ride requests");
+          return;
         }
-      });
-
-      document.getElementById("drvBellBtn").addEventListener("click", () => {
-        document.getElementById("requests").scrollIntoView({ behavior: window.u24IsReducedMotion() ? "auto" : "smooth" });
-      });
-
-      // 1-second timer tick + 45-second simulated incoming request while Online
-      setInterval(() => {
-        if (!isOnline) return;
-        requests.forEach((r) => {
-          if (r.countdownSec > 1) r.countdownSec -= 1;
-          const timerEl = document.querySelector(`[data-timer-id="${r.id}"]`);
-          if (timerEl) timerEl.textContent = `${formatSec(r.countdownSec)} left`;
-        });
-      }, 1000);
-
-      setInterval(() => {
-        if (!isOnline || !DATA.simulatedIncoming || !DATA.simulatedIncoming.length) return;
+        if (!DATA.simulatedIncoming || !DATA.simulatedIncoming.length) return;
         const tpl = DATA.simulatedIncoming[simIndex % DATA.simulatedIncoming.length];
         simIndex += 1;
         const nextReq = {
           ...tpl,
           id: "req-sim-" + Date.now(),
-          _isNew: !window.u24IsReducedMotion()
+          _isNew: true
         };
         requests.unshift(nextReq);
         renderRequests();
         showDrvToast(`New Ride Request: ${nextReq.fromCity} → ${nextReq.toCity} (DEMO)`);
-      }, 45000);
+      });
 
-      // Initial render + Skeleton Cross-fade (instant if reduced motion)
+      window.drvSlideNav = function (idx, el) {
+        const pill = document.getElementById("drv-nav-pill");
+        const nav = document.getElementById("drvDesktopNav");
+        if (pill && nav && el) {
+          pill.style.width = el.offsetWidth + "px";
+          pill.style.transform = `translateX(${Math.max(0, el.offsetLeft - 4)}px)`;
+        }
+        document.querySelectorAll("#drvDesktopNav .drv-nav-item").forEach((item, i) => {
+          item.classList.toggle("text-light-on-primary-container", i === idx);
+          item.classList.toggle("font-label", i === idx);
+          item.classList.toggle("text-light-on-surface-variant", i !== idx);
+        });
+      };
+      requestAnimationFrame(() => {
+        const firstDrv = document.querySelector("#drvDesktopNav .drv-nav-item");
+        if (firstDrv) window.drvSlideNav(0, firstDrv);
+      });
+
+      const toggleBtn = document.getElementById("drvOnlineToggle");
+      toggleBtn.addEventListener("click", () => {
+        isOnline = !isOnline;
+        toggleBtn.setAttribute("aria-checked", String(isOnline));
+        document.getElementById("drvOnlineLabel").textContent = isOnline ? "Online" : "Offline";
+        document.getElementById("drvOfflineBanner").hidden = isOnline;
+        if (isOnline) {
+          toggleBtn.className = "inline-flex items-center gap-1.5 px-3 min-h-[36px] rounded-sm bg-brand-green text-white text-label-sm sm:text-label-md font-label transition-colors";
+          showDrvToast("You are Online — Ready for DEMO requests");
+        } else {
+          toggleBtn.className = "inline-flex items-center gap-1.5 px-3 min-h-[36px] rounded-sm bg-light-surface-container-high text-light-on-surface text-label-sm sm:text-label-md font-label transition-colors";
+          showDrvToast("You are Offline — Ride requests paused");
+        }
+      });
+
+      document.getElementById("drvBellBtn").addEventListener("click", () => {
+        document.getElementById("requests").scrollIntoView({ behavior: window.u24IsReducedMotion && window.u24IsReducedMotion() ? "auto" : "smooth" });
+      });
+
+      if (window.u24RenderQuickActions) {
+        window.u24RenderQuickActions("drvQuickActionsSection", { variant: "driver" });
+      }
       renderTripSteps();
       renderRequests();
-
-      const skels = [document.getElementById("drvLeftSkel"), document.getElementById("drvRightSkel")];
-      if (window.u24IsReducedMotion && window.u24IsReducedMotion()) {
-        skels.forEach((s) => { if (s) s.hidden = true; });
-      } else {
-        setTimeout(() => {
-          skels.forEach((s) => { if (s) s.classList.add("is-fading-out"); });
-          setTimeout(() => {
-            skels.forEach((s) => { if (s) s.hidden = true; });
-          }, 200);
-        }, 240);
-      }
     });
   </script>
 </body>

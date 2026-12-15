@@ -7,77 +7,84 @@
   <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
   <script src="../assets/tailwind-config.js"></script>
   <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet" />
-  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/styles.css" />
 </head>
-<body data-nav="profile" class="min-h-screen bg-light-surface text-light-on-surface font-body antialiased">
+<body data-nav="profile" class="min-h-screen bg-light-background text-light-on-surface font-body antialiased">
   <div id="u24-header"></div>
 
-  <main class="max-w-7xl mx-auto px-4 lg:px-6 py-6 lg:py-8 flex flex-col gap-6">
+  <main class="max-w-7xl mx-auto px-4 lg:px-6 pt-5 pb-8 flex flex-col gap-6">
     <nav class="flex items-center gap-2 text-body-sm text-light-on-surface-variant">
-      <a id="bcHome" href="/" class="text-light-primary hover:underline font-label">Home</a>
+      <a id="bcHome" href="/" class="text-brand-green hover:underline font-label">Home</a>
       <span>/</span>
       <span>Portfolio &amp; Price Alerts</span>
     </nav>
 
-    <!-- Demo Role Entry Switcher Cards -->
-    <section class="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
-      <div class="p-5 rounded-lg bg-light-surface border border-brand-green flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+    <!-- Demo Role Entry Switcher Surface (Divided, Not Nested Cards) -->
+    <section class="u24-surface grid grid-cols-1 md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-light-outline-variant overflow-hidden">
+      <div class="p-5 bg-light-surface flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
         <div>
-          <span class="px-2 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container text-label-sm font-label">CUSTOMER ROLE</span>
-          <h2 class="font-headline text-title-md text-light-on-surface mt-1">Customer Dashboard — material book karo</h2>
+          <span class="px-2 py-0.5 rounded-sm bg-light-primary-container text-light-on-primary-container text-label-sm font-label">CUSTOMER ROLE</span>
+          <h2 class="font-headline text-title-md text-light-on-surface mt-1">Customer Dashboard — book material</h2>
         </div>
-        <a id="profCustomerLink" href="/customer-dashboard" class="w-full sm:w-auto px-4 py-2.5 rounded-md bg-light-primary text-light-on-primary text-center text-label-md hover:opacity-90 shrink-0">Open Customer</a>
+        <a id="profCustomerLink" href="/customer-dashboard" class="w-full sm:w-auto px-4 py-2.5 min-h-[44px] flex items-center justify-center rounded-sm bg-brand-green text-white font-label text-label-md hover:opacity-90 shrink-0">Open Customer</a>
       </div>
-      <div class="p-5 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+      <div class="p-5 bg-light-surface flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
         <div>
-          <span class="px-2 py-0.5 rounded-full bg-light-surface border border-light-outline-variant text-label-sm text-light-on-surface-variant font-label">DRIVER ROLE</span>
-          <h2 class="font-headline text-title-md text-light-on-surface mt-1">Driver Dashboard — ride accept karo</h2>
+          <span class="px-2 py-0.5 rounded-sm bg-light-surface-container text-label-sm text-light-on-surface-variant font-label">DRIVER ROLE</span>
+          <h2 class="font-headline text-title-md text-light-on-surface mt-1">Driver Dashboard — accept rides</h2>
         </div>
-        <a id="profDriverRoleBtn" href="/driver-dashboard" class="w-full sm:w-auto px-4 py-2.5 rounded-md bg-light-inverse-surface text-light-inverse-on-surface text-center text-label-md hover:opacity-90 shrink-0">Open Driver</a>
+        <a id="profDriverRoleBtn" href="/driver-dashboard" class="w-full sm:w-auto px-4 py-2.5 min-h-[44px] flex items-center justify-center rounded-sm bg-light-inverse-surface text-light-inverse-on-surface font-label text-label-md hover:opacity-90 shrink-0">Open Driver</a>
       </div>
     </section>
 
     <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
-      <div class="p-5 lg:p-6 rounded-lg bg-light-surface border border-light-outline-variant flex flex-col gap-4">
+      <div class="u24-surface p-5 lg:p-6 flex flex-col gap-4">
         <div class="flex items-center justify-between gap-2">
           <h1 class="font-headline text-headline-md text-light-on-surface">Profile &amp; Price Alerts</h1>
-          <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container text-label-sm">DEMO ACCOUNT</span>
+          <span class="px-2.5 py-0.5 rounded-sm bg-light-surface-container text-label-sm font-label">DEMO ACCOUNT</span>
         </div>
 
         <form id="alertForm" class="flex flex-col gap-3">
           <div>
             <label for="alertMat" class="block text-label-md mb-1">Material to Watch</label>
-            <select id="alertMat" class="w-full rounded-md border-light-outline-variant text-body-md truncate"></select>
+            <select id="alertMat" class="w-full rounded-sm border-light-outline-variant text-body-md truncate"></select>
           </div>
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <div>
               <label for="alertTarget" class="block text-label-md mb-1">Target Price (₹/kg)</label>
-              <input id="alertTarget" type="number" step="0.01" required class="w-full rounded-md border-light-outline-variant text-body-md" />
+              <input id="alertTarget" type="number" step="0.01" required class="w-full rounded-sm border-light-outline-variant text-body-md" />
             </div>
             <div>
               <label for="alertPhone" class="block text-label-md mb-1">WhatsApp Alert Number</label>
-              <input id="alertPhone" type="tel" placeholder="+91 98XXXXXXXX" required class="w-full rounded-md border-light-outline-variant text-body-md" />
+              <input id="alertPhone" type="tel" placeholder="+91 98XXXXXXXX" required class="w-full rounded-sm border-light-outline-variant text-body-md" />
             </div>
           </div>
-          <button type="submit" class="w-full py-3 rounded-md bg-light-primary text-light-on-primary text-label-lg hover:opacity-90">Save Price Alert (Demo)</button>
+          <button type="submit" class="w-full min-h-[46px] py-3 rounded-sm bg-brand-green text-white font-label text-label-lg hover:opacity-90">Save Price Alert (Demo)</button>
         </form>
-        <div id="alertFeedback" hidden class="p-3 rounded-md bg-light-primary-container text-light-on-primary-container text-body-sm font-label"></div>
+        <div id="alertFeedback" hidden class="p-3 rounded-sm bg-light-primary-container text-light-on-primary-container text-body-sm font-label"></div>
 
         <div class="flex flex-wrap gap-2 pt-3 border-t border-light-outline-variant">
-          <a id="profBookingsLink" href="/bookings" class="px-4 py-2 rounded-md border border-light-outline-variant text-label-md hover:bg-light-surface-container-low">View Orders</a>
-          <a id="profMarketLink" href="/market" class="px-4 py-2 rounded-md border border-light-outline-variant text-label-md hover:bg-light-surface-container-low">Market Watch</a>
-          <a id="profBasketLink" href="/basket" class="px-4 py-2 rounded-md border border-light-outline-variant text-label-md hover:bg-light-surface-container-low">Material Basket</a>
-          <a id="profFavLink" href="/favourites" class="px-4 py-2 rounded-md border border-light-outline-variant text-label-md hover:bg-light-surface-container-low">Favourites &amp; Alerts</a>
-          <a id="profServicesLink" href="/services" class="px-4 py-2 rounded-md border border-light-outline-variant text-label-md hover:bg-light-surface-container-low">Services</a>
-          <a id="profTruckLink" href="/shared-truck" class="px-4 py-2 rounded-md bg-light-primary-container text-light-on-primary-container border border-brand-green text-label-md">Shared Truck</a>
-          <a id="profDriverLink" href="/driver-dashboard" class="px-4 py-2 rounded-md border border-brand-green text-label-md text-light-primary font-label hover:bg-light-primary-container">Driver Dashboard (Partner)</a>
+          <a id="profScanBtn" href="/card-scanner" class="min-h-[44px] px-4 py-2 rounded-sm bg-brand-green text-white font-label text-label-md inline-flex items-center gap-1.5 hover:opacity-90">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2"/><path d="M17 3h2a2 2 0 0 1 2 2v2"/><path d="M21 17v2a2 2 0 0 1-2 2h-2"/><path d="M7 21H5a2 2 0 0 1-2-2v-2"/><path d="M7 12h10"/></svg>
+            <span>Scan Visiting Card</span>
+          </a>
+          <a id="profCompaniesBtn" href="/meri-companies" class="min-h-[44px] px-4 py-2 rounded-sm bg-light-primary-container text-light-on-primary-container font-label text-label-md inline-flex items-center gap-1.5 hover:opacity-90">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22V4a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v18Z"/><path d="M6 12H4a2 2 0 0 0-2 2v6a2 2 0 0 0 2 2h2"/><path d="M18 9h2a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-2"/></svg>
+            <span>My Companies</span>
+          </a>
+          <a id="profBookingsLink" href="/bookings" class="px-4 py-2 rounded-sm border border-light-outline-variant text-label-md font-label hover:border-brand-green">View Orders</a>
+          <a id="profMarketLink" href="/market" class="px-4 py-2 rounded-sm border border-light-outline-variant text-label-md font-label hover:border-brand-green">Market Watch</a>
+          <a id="profBasketLink" href="/basket" class="px-4 py-2 rounded-sm border border-light-outline-variant text-label-md font-label hover:border-brand-green">Material Basket</a>
+          <a id="profFavLink" href="/favourites" class="px-4 py-2 rounded-sm border border-light-outline-variant text-label-md font-label hover:border-brand-green">Favourites &amp; Alerts</a>
+          <a id="profServicesLink" href="/services" class="px-4 py-2 rounded-sm border border-light-outline-variant text-label-md font-label hover:border-brand-green">Services</a>
+          <a id="profTruckLink" href="/shared-truck" class="px-4 py-2 rounded-sm bg-light-primary-container text-light-on-primary-container font-label text-label-md">Shared Truck</a>
+          <a id="profDriverLink" href="/driver-dashboard" class="px-4 py-2 rounded-sm border border-brand-green text-label-md text-brand-green font-label hover:bg-brand-mint">Driver Dashboard (Partner)</a>
         </div>
       </div>
 
-      <article id="premiumCard" class="p-6 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col justify-between gap-4">
+      <article id="premiumCard" class="u24-surface p-6 flex flex-col justify-between gap-4">
         <div class="flex flex-col gap-2">
-          <span class="self-start px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container text-label-sm">PREMIUM TRADER</span>
+          <span class="self-start px-2.5 py-0.5 rounded-sm bg-light-primary-container text-light-on-primary-container text-label-sm font-label">PREMIUM TRADER</span>
           <h2 class="font-headline text-headline-md text-light-on-surface">Premium Trader Membership</h2>
           <p class="text-body-md text-light-on-surface-variant">Zero platform fee on direct factory RFQs, priority 10% advance booking slots, and unlimited price alerts.</p>
           <ul class="list-disc pl-5 text-body-sm text-light-on-surface-variant flex flex-col gap-1.5 mt-1">
@@ -88,11 +95,36 @@
         </div>
         <div class="flex items-center justify-between pt-3 border-t border-light-outline-variant">
           <p class="font-headline text-title-lg text-light-on-surface tabular-nums">₹1,000<span class="text-body-sm text-light-on-surface-variant">/month</span></p>
-          <button type="button" id="activatePremiumBtn" class="px-5 py-2.5 rounded-md bg-light-primary text-light-on-primary text-label-lg hover:opacity-90">Activate (Demo)</button>
+          <button type="button" id="activatePremiumBtn" class="px-5 py-2.5 rounded-sm bg-brand-green text-white font-label text-label-lg hover:opacity-90">Activate (Demo)</button>
         </div>
-        <div id="premiumMsg" hidden class="p-3 rounded-md bg-light-primary-container text-light-on-primary-container text-body-sm font-label"></div>
+        <div id="premiumMsg" hidden class="p-3 rounded-sm bg-light-primary-container text-light-on-primary-container text-body-sm font-label"></div>
       </article>
     </div>
+
+    <!-- Account Settings & Role Demo Preferences (#settings) -->
+    <section id="settings" class="scroll-mt-24 u24-surface overflow-hidden">
+      <div class="p-5 lg:px-6 border-b border-light-outline-variant flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="font-headline text-title-lg text-light-on-surface">Account Settings &amp; Alert Preferences</h2>
+          <p class="text-body-sm text-light-on-surface-variant">Control how price alerts, GST invoices, and booking updates appear (DEMO).</p>
+        </div>
+        <span class="px-2.5 py-0.5 rounded-sm bg-light-surface-container text-label-sm font-label">DEMO SETTINGS</span>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-3 divide-y sm:divide-y-0 sm:divide-x divide-light-outline-variant">
+        <label class="p-4 bg-light-surface flex items-center justify-between gap-2 cursor-pointer hover:bg-light-surface-container">
+          <span class="text-body-sm font-label">App Rate Alerts</span>
+          <input type="checkbox" checked onchange="window.u24Toast('App alert setting updated (DEMO)')" class="rounded-sm text-brand-green focus:ring-brand-green" />
+        </label>
+        <label class="p-4 bg-light-surface flex items-center justify-between gap-2 cursor-pointer hover:bg-light-surface-container">
+          <span class="text-body-sm font-label">WhatsApp Updates (DEMO)</span>
+          <input type="checkbox" checked onchange="window.u24Toast('WhatsApp preference updated (DEMO — no real message)')" class="rounded-sm text-brand-green focus:ring-brand-green" />
+        </label>
+        <label class="p-4 bg-light-surface flex items-center justify-between gap-2 cursor-pointer hover:bg-light-surface-container">
+          <span class="text-body-sm font-label">GST Invoice Auto-Attach</span>
+          <input type="checkbox" checked onchange="window.u24Toast('GST invoice setting updated (DEMO)')" class="rounded-sm text-brand-green focus:ring-brand-green" />
+        </label>
+      </div>
+    </section>
   </main>
 
   <div id="u24-footer"></div>
@@ -105,6 +137,8 @@
       const DATA = window.USEUS24_DATA;
       const params = new URLSearchParams(window.location.search);
       document.getElementById("bcHome").href = window.u24Url("/");
+      document.getElementById("profScanBtn").href = window.u24Url("/card-scanner");
+      document.getElementById("profCompaniesBtn").href = window.u24Url("/meri-companies");
       document.getElementById("profBookingsLink").href = window.u24Url("/bookings");
       document.getElementById("profMarketLink").href = window.u24Url("/market");
       document.getElementById("profBasketLink").href = window.u24Url("/basket");
