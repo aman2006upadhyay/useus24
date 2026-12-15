@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="en" data-root="..">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Material Basket — Useus24 Raw Material Exchange</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../assets/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/styles.css" />
+</head>
+<body data-nav="basket" class="min-h-screen bg-light-surface text-light-on-surface font-body antialiased">
+  <div id="u24-header"></div>
+
+  <main class="max-w-7xl mx-auto px-4 lg:px-6 py-6 lg:py-8 flex flex-col gap-6">
+    <nav class="flex items-center gap-2 text-body-sm text-light-on-surface-variant">
+      <a id="bcHome" href="/" class="text-light-primary hover:underline font-label">Home</a>
+      <span>/</span>
+      <span>Material Basket</span>
+    </nav>
+
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface">Material Basket</h1>
+        <p class="text-body-sm text-light-on-surface-variant">Combine raw materials, adjust kg or tonne lots, and estimate GST + transport (SAMPLE rates).</p>
+      </div>
+      <div class="flex items-center gap-2">
+        <a id="basketRatesLink" href="/market" class="px-4 py-2 rounded-md border border-light-outline-variant text-label-md text-light-on-surface hover:border-brand-green">+ Add Materials</a>
+        <button type="button" id="clearBasketBtn" hidden class="px-3.5 py-2 rounded-md border border-light-outline-variant text-label-md text-light-error hover:bg-light-error-container">Clear Basket</button>
+      </div>
+    </div>
+
+    <!-- Empty Basket View -->
+    <section id="basketEmptyState" hidden class="p-8 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col items-center text-center gap-4">
+      <div class="w-28 h-28 rounded-lg bg-white border border-light-outline-variant overflow-hidden flex items-center justify-center">
+        <img src="../assets/images/search-empty.jpg" alt="Empty material basket illustration" class="w-full h-full object-contain scale-110" />
+      </div>
+      <div class="max-w-md flex flex-col gap-1">
+        <h2 class="font-headline text-title-lg text-light-on-surface">Your raw material basket is empty</h2>
+        <p class="text-body-sm text-light-on-surface-variant">Add Steel TMT, PVC Resin, HDPE, or Chemicals from reference rates to calculate line totals, GST, transport, and 10% advance.</p>
+      </div>
+      <a id="emptySeeRatesBtn" href="/market" class="u24-pressable px-6 py-3 rounded-md bg-light-primary text-light-on-primary text-label-lg hover:opacity-90">See rates</a>
+    </section>
+
+    <!-- Active Basket Grid -->
+    <div id="basketActiveGrid" hidden class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+      <section class="lg:col-span-7 flex flex-col gap-4 min-w-0">
+        <div id="basketItemsList" class="flex flex-col gap-3"></div>
+
+        <form id="saveBasketForm" class="p-4 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-wrap items-center gap-2.5">
+          <input id="saveBasketName" type="text" placeholder="Save basket name (e.g. Monthly Extrusion Run)" required class="flex-1 min-w-[200px] rounded-md border-light-outline-variant bg-light-surface text-body-md" />
+          <button type="submit" class="px-4 py-2.5 rounded-md bg-light-surface border border-light-outline-variant text-label-md text-light-primary hover:bg-light-primary-container hover:border-brand-green">Save Basket (Demo)</button>
+        </form>
+        <div id="saveBasketMsg" hidden class="p-3 rounded-md bg-light-primary-container text-light-on-primary-container text-body-sm font-label"></div>
+      </section>
+
+      <aside class="lg:col-span-5 p-5 lg:p-6 rounded-lg bg-light-surface border border-light-outline-variant flex flex-col gap-3.5 lg:sticky lg:top-20">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-title-lg text-light-on-surface">Basket Cost Estimate</h2>
+          <span class="px-2 py-0.5 rounded-full bg-light-surface-container text-label-sm">SAMPLE</span>
+        </div>
+
+        <div class="divide-y divide-light-outline-variant text-body-md">
+          <div class="py-2.5 flex justify-between gap-2"><span class="text-light-on-surface-variant">Material Total (Sample)</span><strong id="bskMatTotal" class="tabular-nums">₹0</strong></div>
+          <div class="py-2.5 flex justify-between gap-2"><span class="text-light-on-surface-variant">Estimated GST (5%–18%)</span><strong id="bskGstTotal" class="tabular-nums">₹0</strong></div>
+          <div class="py-2.5 flex justify-between gap-2"><span class="text-light-on-surface-variant">Transport Estimate (₹2.50/kg sample)</span><strong id="bskTransTotal" class="tabular-nums">₹0</strong></div>
+          <div class="py-3 flex justify-between gap-2"><span class="font-label text-light-on-surface">Total Estimate (Mat + GST + Transport)</span><strong id="bskGrandTotal" class="font-headline text-title-lg text-light-on-surface tabular-nums">₹0</strong></div>
+        </div>
+
+        <div class="p-3.5 rounded-md bg-brand-mint border border-brand-green flex flex-col gap-1.5">
+          <div class="flex justify-between items-center gap-2">
+            <span class="font-label text-label-md text-light-on-primary-container">Booking Advance (10% of Material)</span>
+            <strong id="bskAdvance" class="font-headline text-title-md text-light-primary tabular-nums">₹0</strong>
+          </div>
+          <div class="flex justify-between items-center gap-2 text-body-sm text-light-on-primary-container">
+            <span>Balance + GST + Transport on Delivery</span>
+            <strong id="bskBalance" class="tabular-nums">₹0</strong>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
+          <button type="button" id="bskQuoteBtn" class="px-4 py-3 rounded-md border border-light-outline-variant text-label-lg text-light-on-surface hover:bg-light-surface-container-low">Get Quote</button>
+          <button type="button" id="bskBookBtn" class="px-4 py-3 rounded-md bg-light-primary text-light-on-primary text-label-lg hover:opacity-90">Book Basket (Demo)</button>
+        </div>
+
+        <div id="bskBookConfirm" hidden class="p-3.5 rounded-md bg-light-primary-container text-light-on-primary-container text-body-sm flex flex-col gap-2">
+          <p id="bskBookConfirmText" class="font-label"></p>
+          <a id="bskOrdersLink" href="/bookings" class="self-start px-3 py-1.5 rounded bg-light-primary text-light-on-primary text-label-sm">View in Demo Orders →</a>
+        </div>
+        <p class="text-label-sm text-light-on-surface-variant">Demo calculator only — no real payment or live dispatch is triggered.</p>
+      </aside>
+    </div>
+
+    <!-- Saved Baskets Section -->
+    <section class="p-5 lg:p-6 rounded-lg bg-light-surface border border-light-outline-variant flex flex-col gap-4">
+      <div class="flex items-center justify-between gap-2">
+        <div>
+          <h2 class="font-headline text-title-lg text-light-on-surface">Saved Baskets &amp; Reorder Presets</h2>
+          <p class="text-body-sm text-light-on-surface-variant">Quickly reload recurring factory material runs (DEMO)</p>
+        </div>
+        <span class="px-2 py-0.5 rounded-full bg-light-surface-container text-label-sm">DEMO</span>
+      </div>
+      <div id="savedBasketsList" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+    </section>
+  </main>
+
+  <div id="u24-footer"></div>
+  <div id="u24-bottom-nav"></div>
+
+  <script src="../assets/data.js"></script>
+  <script src="../assets/components.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      document.getElementById("bcHome").href = window.u24Url("/");
+      document.getElementById("basketRatesLink").href = window.u24Url("/market");
+      document.getElementById("emptySeeRatesBtn").href = window.u24Url("/market");
+      document.getElementById("bskOrdersLink").href = window.u24Url("/bookings");
+
+      function renderBasketPage() {
+        const items = window.u24Basket.get();
+        const emptyEl = document.getElementById("basketEmptyState");
+        const activeEl = document.getElementById("basketActiveGrid");
+        const clearBtn = document.getElementById("clearBasketBtn");
+
+        emptyEl.hidden = items.length > 0;
+        activeEl.hidden = items.length === 0;
+        clearBtn.hidden = items.length === 0;
+
+        if (items.length > 0) {
+          const listEl = document.getElementById("basketItemsList");
+          listEl.innerHTML = items.map((item) => {
+            const p = window.u24GetProduct(item.productId);
+            const sup = window.u24GetSupplier(p.supplierId);
+            const unit = item.unit === "tonne" ? "tonne" : "kg";
+            const dispVal = unit === "tonne" ? (item.qtyKg / 1000) : item.qtyKg;
+            const lineTotal = item.qtyKg * p.pricePerKg;
+            const prodUrl = window.u24Url("/product?id=" + encodeURIComponent(p.id));
+            return `
+              <article class="p-4 rounded-lg bg-light-surface border border-light-outline-variant flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="flex items-start gap-3 min-w-0">
+                  <a href="${prodUrl}" class="w-16 h-16 rounded-md bg-light-surface-container-low border border-light-outline-variant overflow-hidden shrink-0">
+                    <img src="${window.u24Asset(p.image)}" alt="${p.name}" class="w-full h-full object-cover" />
+                  </a>
+                  <div class="min-w-0">
+                    <div class="flex flex-wrap items-center gap-1.5">
+                      <a href="${prodUrl}" class="font-title text-title-md text-light-on-surface hover:text-light-primary truncate">${p.name}</a>
+                      <span class="px-1.5 py-0.5 rounded-full bg-light-surface-container text-label-sm">SAMPLE</span>
+                    </div>
+                    <p class="text-body-sm text-light-on-surface-variant">${p.grade} • ${p.city}</p>
+                    <p class="text-label-sm text-light-on-surface-variant mt-0.5">${sup.name} • <strong>${window.u24FormatINR(p.pricePerKg)}/kg</strong></p>
+                  </div>
+                </div>
+
+                <div class="flex flex-wrap sm:flex-col items-center sm:items-end justify-between gap-2 shrink-0">
+                  <div class="flex items-center gap-1.5">
+                    <input type="number" step="${unit === "tonne" ? "0.25" : p.unitStep}" min="${unit === "tonne" ? "0.25" : p.moqKg}" value="${dispVal}" data-bsk-qty="${p.id}" aria-label="Quantity for ${p.name}" class="w-24 rounded-md border-light-outline-variant text-body-md tabular-nums" />
+                    <select data-bsk-unit="${p.id}" aria-label="Unit for ${p.name}" class="rounded-md border-light-outline-variant text-body-sm">
+                      <option value="kg" ${unit === "kg" ? "selected" : ""}>kg</option>
+                      <option value="tonne" ${unit === "tonne" ? "selected" : ""}>tonne</option>
+                    </select>
+                  </div>
+                  <div class="flex items-center gap-3">
+                    <div class="text-right">
+                      <span class="text-label-sm text-light-on-surface-variant block">Line Total (${item.qtyKg.toLocaleString("en-IN")} kg)</span>
+                      <strong class="font-headline text-title-md text-light-on-surface tabular-nums">${window.u24FormatWholeINR(lineTotal)}</strong>
+                    </div>
+                    <button type="button" data-bsk-remove="${p.id}" aria-label="Remove ${p.name}" class="px-2.5 py-1.5 rounded-md border border-light-outline-variant text-label-sm text-light-error hover:bg-light-error-container">Remove</button>
+                  </div>
+                </div>
+              </article>
+            `;
+          }).join("");
+
+          const sum = window.u24Basket.calcSummary(items);
+          document.getElementById("bskMatTotal").textContent = window.u24FormatWholeINR(sum.materialTotal);
+          document.getElementById("bskGstTotal").textContent = window.u24FormatWholeINR(sum.gstTotal);
+          document.getElementById("bskTransTotal").textContent = window.u24FormatWholeINR(sum.transportEstimate);
+          document.getElementById("bskGrandTotal").textContent = window.u24FormatWholeINR(sum.grandTotal);
+          document.getElementById("bskAdvance").textContent = window.u24FormatWholeINR(sum.bookingAdvance10);
+          document.getElementById("bskBalance").textContent = window.u24FormatWholeINR(sum.balanceOnDelivery);
+
+          listEl.querySelectorAll("[data-bsk-qty]").forEach((inp) => {
+            inp.addEventListener("change", () => {
+              const pid = inp.getAttribute("data-bsk-qty");
+              const unitSel = listEl.querySelector(`[data-bsk-unit="${pid}"]`);
+              const u = unitSel ? unitSel.value : "kg";
+              const kg = u === "tonne" ? (Number(inp.value) || 1) * 1000 : (Number(inp.value) || 500);
+              window.u24Basket.update(pid, kg, u);
+              renderBasketPage();
+            });
+          });
+          listEl.querySelectorAll("[data-bsk-unit]").forEach((sel) => {
+            sel.addEventListener("change", () => {
+              const pid = sel.getAttribute("data-bsk-unit");
+              const cur = window.u24Basket.get().find((i) => i.productId === pid);
+              if (!cur) return;
+              window.u24Basket.update(pid, cur.qtyKg, sel.value);
+              renderBasketPage();
+            });
+          });
+          listEl.querySelectorAll("[data-bsk-remove]").forEach((btn) => {
+            btn.addEventListener("click", () => {
+              window.u24Basket.remove(btn.getAttribute("data-bsk-remove"));
+              renderBasketPage();
+            });
+          });
+        }
+
+        renderSavedBaskets();
+      }
+
+      function renderSavedBaskets() {
+        const list = window.u24Basket.getSaved();
+        const el = document.getElementById("savedBasketsList");
+        if (!list.length) {
+          el.innerHTML = `<p class="text-body-sm text-light-on-surface-variant">No saved baskets yet. Save your active basket above to reorder in one click.</p>`;
+          return;
+        }
+        el.innerHTML = list.map((s) => {
+          const sum = window.u24Basket.calcSummary(s.items);
+          return `
+            <article class="p-4 rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-3">
+              <div class="min-w-0">
+                <p class="font-title text-title-md text-light-on-surface truncate">${s.name}</p>
+                <p class="text-body-sm text-light-on-surface-variant">${s.items.length} materials • ${sum.totalKg.toLocaleString("en-IN")} kg • Sample est. ${window.u24FormatWholeINR(sum.grandTotal)}</p>
+              </div>
+              <div class="flex items-center gap-1.5 shrink-0">
+                <button type="button" data-reorder="${s.id}" class="px-3 py-1.5 rounded-md bg-light-primary text-light-on-primary text-label-sm hover:opacity-90">Reorder</button>
+                <button type="button" data-del-saved="${s.id}" aria-label="Delete saved basket" class="px-2.5 py-1.5 rounded-md border border-light-outline-variant text-label-sm text-light-on-surface-variant hover:text-light-error">✕</button>
+              </div>
+            </article>
+          `;
+        }).join("");
+
+        el.querySelectorAll("[data-reorder]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            window.u24Basket.reorderSaved(btn.getAttribute("data-reorder"));
+            renderBasketPage();
+            window.u24Toast("Saved basket loaded into cart");
+          });
+        });
+        el.querySelectorAll("[data-del-saved]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            window.u24Basket.deleteSaved(btn.getAttribute("data-del-saved"));
+            renderSavedBaskets();
+          });
+        });
+      }
+
+      document.getElementById("clearBasketBtn").addEventListener("click", () => {
+        window.u24Basket.clear();
+        renderBasketPage();
+      });
+
+      document.getElementById("saveBasketForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = document.getElementById("saveBasketName").value.trim();
+        if (window.u24Basket.saveAs(name)) {
+          document.getElementById("saveBasketName").value = "";
+          const msg = document.getElementById("saveBasketMsg");
+          msg.hidden = false;
+          msg.textContent = `Demo basket "${name}" saved below for 1-click reorder.`;
+          renderSavedBaskets();
+        }
+      });
+
+      document.getElementById("bskQuoteBtn").addEventListener("click", () => {
+        const items = window.u24Basket.get();
+        const sum = window.u24Basket.calcSummary(items);
+        const summary = `Basket (${items.length} materials, ${sum.totalKg.toLocaleString("en-IN")} kg)`;
+        window.u24OpenQuoteModal(null, { name: "Verified Multi-Supplier Lot", city: "Pan-India" }, summary);
+      });
+
+      document.getElementById("bskBookBtn").addEventListener("click", () => {
+        const items = window.u24Basket.get();
+        if (!items.length) return;
+        const sum = window.u24Basket.calcSummary(items);
+        const names = items.map((i) => window.u24GetProduct(i.productId).name).join(" + ");
+        const firstP = window.u24GetProduct(items[0].productId);
+        const booking = {
+          bookingId: "BK-BASK-" + Math.floor(1000 + Math.random() * 9000),
+          productId: firstP.id,
+          material: `Basket: ${names}`,
+          qtyKg: sum.totalKg,
+          ratePerKg: Math.round((sum.materialTotal / sum.totalKg) * 100) / 100,
+          advancePaid: sum.bookingAdvance10,
+          balanceOnDelivery: sum.balanceOnDelivery,
+          deliveryCity: firstP.city,
+          pincode: "110059",
+          deliveryDate: new Date(Date.now() + 4 * 86400000).toISOString().split("T")[0],
+          status: "Basket Booking Draft (10% Demo)"
+        };
+        const list = JSON.parse(sessionStorage.getItem("u24_bookings") || "[]");
+        list.unshift(booking);
+        sessionStorage.setItem("u24_bookings", JSON.stringify(list));
+
+        const box = document.getElementById("bskBookConfirm");
+        box.hidden = false;
+        document.getElementById("bskBookConfirmText").textContent =
+          `Demo Basket Booking ${booking.bookingId} prepared • Advance ${window.u24FormatWholeINR(sum.bookingAdvance10)} (10% material lock) • Balance on delivery ${window.u24FormatWholeINR(sum.balanceOnDelivery)}.`;
+      });
+
+      renderBasketPage();
+    });
+  </script>
+</body>
+</html>

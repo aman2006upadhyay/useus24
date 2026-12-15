@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en" data-root="..">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio, Price Alerts &amp; Premium Trader — Useus24</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../assets/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/styles.css" />
+</head>
+<body data-nav="profile" class="min-h-screen bg-light-surface text-light-on-surface font-body antialiased">
+  <div id="u24-header"></div>
+
+  <main class="max-w-7xl mx-auto px-4 lg:px-6 py-6 lg:py-8 flex flex-col gap-6">
+    <nav class="flex items-center gap-2 text-body-sm text-light-on-surface-variant">
+      <a id="bcHome" href="/" class="text-light-primary hover:underline font-label">Home</a>
+      <span>/</span>
+      <span>Portfolio &amp; Price Alerts</span>
+    </nav>
+
+    <!-- Demo Role Entry Switcher Cards -->
+    <section class="grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
+      <div class="p-5 rounded-lg bg-light-surface border border-brand-green flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <div>
+          <span class="px-2 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container text-label-sm font-label">CUSTOMER ROLE</span>
+          <h2 class="font-headline text-title-md text-light-on-surface mt-1">Customer Dashboard — material book karo</h2>
+        </div>
+        <a id="profCustomerLink" href="/customer-dashboard" class="w-full sm:w-auto px-4 py-2.5 rounded-md bg-light-primary text-light-on-primary text-center text-label-md hover:opacity-90 shrink-0">Open Customer</a>
+      </div>
+      <div class="p-5 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+        <div>
+          <span class="px-2 py-0.5 rounded-full bg-light-surface border border-light-outline-variant text-label-sm text-light-on-surface-variant font-label">DRIVER ROLE</span>
+          <h2 class="font-headline text-title-md text-light-on-surface mt-1">Driver Dashboard — ride accept karo</h2>
+        </div>
+        <a id="profDriverRoleBtn" href="/driver-dashboard" class="w-full sm:w-auto px-4 py-2.5 rounded-md bg-light-inverse-surface text-light-inverse-on-surface text-center text-label-md hover:opacity-90 shrink-0">Open Driver</a>
+      </div>
+    </section>
+
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+      <div class="p-5 lg:p-6 rounded-lg bg-light-surface border border-light-outline-variant flex flex-col gap-4">
+        <div class="flex items-center justify-between gap-2">
+          <h1 class="font-headline text-headline-md text-light-on-surface">Profile &amp; Price Alerts</h1>
+          <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container text-label-sm">DEMO ACCOUNT</span>
+        </div>
+
+        <form id="alertForm" class="flex flex-col gap-3">
+          <div>
+            <label for="alertMat" class="block text-label-md mb-1">Material to Watch</label>
+            <select id="alertMat" class="w-full rounded-md border-light-outline-variant text-body-md truncate"></select>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <div>
+              <label for="alertTarget" class="block text-label-md mb-1">Target Price (₹/kg)</label>
+              <input id="alertTarget" type="number" step="0.01" required class="w-full rounded-md border-light-outline-variant text-body-md" />
+            </div>
+            <div>
+              <label for="alertPhone" class="block text-label-md mb-1">WhatsApp Alert Number</label>
+              <input id="alertPhone" type="tel" placeholder="+91 98XXXXXXXX" required class="w-full rounded-md border-light-outline-variant text-body-md" />
+            </div>
+          </div>
+          <button type="submit" class="w-full py-3 rounded-md bg-light-primary text-light-on-primary text-label-lg hover:opacity-90">Save Price Alert (Demo)</button>
+        </form>
+        <div id="alertFeedback" hidden class="p-3 rounded-md bg-light-primary-container text-light-on-primary-container text-body-sm font-label"></div>
+
+        <div class="flex flex-wrap gap-2 pt-3 border-t border-light-outline-variant">
+          <a id="profBookingsLink" href="/bookings" class="px-4 py-2 rounded-md border border-light-outline-variant text-label-md hover:bg-light-surface-container-low">View Orders</a>
+          <a id="profMarketLink" href="/market" class="px-4 py-2 rounded-md border border-light-outline-variant text-label-md hover:bg-light-surface-container-low">Market Watch</a>
+          <a id="profBasketLink" href="/basket" class="px-4 py-2 rounded-md border border-light-outline-variant text-label-md hover:bg-light-surface-container-low">Material Basket</a>
+          <a id="profFavLink" href="/favourites" class="px-4 py-2 rounded-md border border-light-outline-variant text-label-md hover:bg-light-surface-container-low">Favourites &amp; Alerts</a>
+          <a id="profServicesLink" href="/services" class="px-4 py-2 rounded-md border border-light-outline-variant text-label-md hover:bg-light-surface-container-low">Services</a>
+          <a id="profTruckLink" href="/shared-truck" class="px-4 py-2 rounded-md bg-light-primary-container text-light-on-primary-container border border-brand-green text-label-md">Shared Truck</a>
+          <a id="profDriverLink" href="/driver-dashboard" class="px-4 py-2 rounded-md border border-brand-green text-label-md text-light-primary font-label hover:bg-light-primary-container">Driver Dashboard (Partner)</a>
+        </div>
+      </div>
+
+      <article id="premiumCard" class="p-6 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col justify-between gap-4">
+        <div class="flex flex-col gap-2">
+          <span class="self-start px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container text-label-sm">PREMIUM TRADER</span>
+          <h2 class="font-headline text-headline-md text-light-on-surface">Premium Trader Membership</h2>
+          <p class="text-body-md text-light-on-surface-variant">Zero platform fee on direct factory RFQs, priority 10% advance booking slots, and unlimited price alerts.</p>
+          <ul class="list-disc pl-5 text-body-sm text-light-on-surface-variant flex flex-col gap-1.5 mt-1">
+            <li>Instant WhatsApp &amp; dashboard price alerts</li>
+            <li>Trade and resell booked allocations</li>
+            <li>Dedicated support desk: +91 8851-4240-70</li>
+          </ul>
+        </div>
+        <div class="flex items-center justify-between pt-3 border-t border-light-outline-variant">
+          <p class="font-headline text-title-lg text-light-on-surface tabular-nums">₹1,000<span class="text-body-sm text-light-on-surface-variant">/month</span></p>
+          <button type="button" id="activatePremiumBtn" class="px-5 py-2.5 rounded-md bg-light-primary text-light-on-primary text-label-lg hover:opacity-90">Activate (Demo)</button>
+        </div>
+        <div id="premiumMsg" hidden class="p-3 rounded-md bg-light-primary-container text-light-on-primary-container text-body-sm font-label"></div>
+      </article>
+    </div>
+  </main>
+
+  <div id="u24-footer"></div>
+  <div id="u24-bottom-nav"></div>
+
+  <script src="../assets/data.js"></script>
+  <script src="../assets/components.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const DATA = window.USEUS24_DATA;
+      const params = new URLSearchParams(window.location.search);
+      document.getElementById("bcHome").href = window.u24Url("/");
+      document.getElementById("profBookingsLink").href = window.u24Url("/bookings");
+      document.getElementById("profMarketLink").href = window.u24Url("/market");
+      document.getElementById("profBasketLink").href = window.u24Url("/basket");
+      document.getElementById("profFavLink").href = window.u24Url("/favourites");
+      document.getElementById("profServicesLink").href = window.u24Url("/services");
+      document.getElementById("profTruckLink").href = window.u24Url("/shared-truck");
+      document.getElementById("profDriverLink").href = window.u24Url("/driver-dashboard");
+      document.getElementById("profCustomerLink").href = window.u24Url("/customer-dashboard");
+      document.getElementById("profDriverRoleBtn").href = window.u24Url("/driver-dashboard");
+
+      const alertSel = document.getElementById("alertMat");
+      const targetIn = document.getElementById("alertTarget");
+      alertSel.innerHTML = DATA.products.map((p) => `<option value="${p.id}">${p.name} (Sample: ${window.u24FormatINR(p.pricePerKg)}/kg)</option>`).join("");
+
+      const preProd = window.u24GetProduct(params.get("alert"));
+      alertSel.value = preProd.id;
+      targetIn.value = (preProd.pricePerKg * 0.96).toFixed(2);
+      alertSel.addEventListener("change", () => {
+        targetIn.value = (window.u24GetProduct(alertSel.value).pricePerKg * 0.96).toFixed(2);
+      });
+
+      document.getElementById("alertForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const p = window.u24GetProduct(alertSel.value);
+        const fb = document.getElementById("alertFeedback");
+        fb.hidden = false;
+        fb.textContent = `Demo Price Alert Set: Notify when ${p.name} reaches ₹${targetIn.value}/kg.`;
+      });
+
+      document.getElementById("activatePremiumBtn").addEventListener("click", () => {
+        const msg = document.getElementById("premiumMsg");
+        msg.hidden = false;
+        msg.textContent = "Demo preview: Connects to the Useus24 ₹1,000/month subscription flow in production.";
+      });
+    });
+  </script>
+</body>
+</html>

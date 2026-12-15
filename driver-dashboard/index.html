@@ -1,0 +1,694 @@
+<!DOCTYPE html>
+<html lang="en" data-root="..">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Driver Dashboard — Useus24 Delivery Partner (DEMO)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../assets/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Noto+Sans+Devanagari:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/styles.css" />
+  <style>
+    .drv-truck-pos { transition: transform 350ms cubic-bezier(0.22, 1, 0.36, 1); }
+    @media (prefers-reduced-motion: reduce) { .drv-truck-pos { transition: none !important; } }
+    @keyframes drvSlideIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .drv-new-req { animation: drvSlideIn 280ms ease-out; }
+  </style>
+</head>
+<body data-nav="driver" class="min-h-screen bg-light-surface text-light-on-surface font-body antialiased">
+
+  <!-- Driver Partner Top Bar (Desktop + Mobile responsive, no crowded navbar) -->
+  <header class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant">
+    <div class="max-w-7xl mx-auto px-3 sm:px-4 lg:px-6 h-16 flex items-center justify-between gap-2 lg:gap-4">
+      <!-- Left: Brand + Driver Avatar / Name / Rating -->
+      <div class="flex items-center gap-2 sm:gap-3 min-w-0">
+        <a id="drvHomeLogo" href="/" class="flex items-center gap-2 shrink-0 rounded-md focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-light-primary" title="Back to Useus24 Exchange">
+          <svg class="w-7 h-7 sm:w-8 sm:h-8 shrink-0" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+            <rect x="4" y="15" width="5" height="15" rx="1.5" fill="#DC2626"></rect>
+            <rect x="12" y="10" width="5" height="20" rx="1.5" fill="#F97316"></rect>
+            <rect x="20" y="6" width="5" height="24" rx="1.5" fill="#2563EB"></rect>
+            <path d="M26 11L31 5M31 5H26.5M31 5V9.5" stroke="#EAB308" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+          </svg>
+        </a>
+
+        <div class="flex items-center gap-2 min-w-0">
+          <span class="w-8 h-8 sm:w-9 sm:h-9 rounded-full bg-light-primary-container text-light-on-primary-container border border-brand-green flex items-center justify-center font-label text-label-md shrink-0">RK</span>
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span class="font-headline text-body-md sm:text-title-md text-light-on-surface truncate">Ramesh Kumar (DEMO)</span>
+              <span class="hidden sm:inline-flex items-center px-1.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container text-label-sm font-label shrink-0">★ 4.8</span>
+            </div>
+            <p class="text-label-sm text-light-on-surface-variant leading-tight hidden sm:block">Useus24 Partner • PB-10-DEMO-04</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Center Desktop Anchors -->
+      <nav aria-label="Driver sections navigation" class="hidden lg:flex items-center p-1 rounded-full bg-light-surface-container-low border border-light-outline-variant gap-1">
+        <a href="#trip" class="px-3.5 py-1.5 rounded-full bg-light-primary-container text-light-on-primary-container text-label-md font-label">Home</a>
+        <a href="#requests" class="px-3.5 py-1.5 rounded-full text-label-md text-light-on-surface-variant hover:text-light-on-surface">Requests</a>
+        <a href="#earnings" class="px-3.5 py-1.5 rounded-full text-label-md text-light-on-surface-variant hover:text-light-on-surface">Earnings</a>
+        <a href="#documents" class="px-3.5 py-1.5 rounded-full text-label-md text-light-on-surface-variant hover:text-light-on-surface">Documents</a>
+        <a href="#digital-id" class="px-3.5 py-1.5 rounded-full text-label-md text-light-on-surface-variant hover:text-light-on-surface">My Profile</a>
+      </nav>
+
+      <!-- Right Controls: Online/Offline Switch, Bell Count, Support -->
+      <div class="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
+        <button type="button" id="drvOnlineToggle" role="switch" aria-checked="true" class="inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary text-label-sm sm:text-label-md font-label transition-colors">
+          <span id="drvOnlineDot" class="w-2 h-2 rounded-full bg-white"></span>
+          <span id="drvOnlineLabel">Online</span>
+        </button>
+
+        <button type="button" id="drvBellBtn" aria-label="Driver notifications" class="relative inline-flex items-center justify-center w-9 h-9 rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface hover:border-brand-green">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">notifications</span>
+          <span id="drvBellBadge" class="absolute -top-1 -right-1 min-w-[16px] h-4 px-1 rounded-full bg-brand-red text-white text-[10px] leading-4 text-center font-label">5</span>
+        </button>
+
+        <a href="tel:+918851424070" class="hidden sm:inline-flex items-center gap-1 px-3 py-1.5 rounded-full border border-light-outline-variant text-label-md text-light-on-surface hover:border-brand-green">
+          <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">support_agent</span>
+          <span>Support</span>
+        </a>
+        <a href="tel:+918851424070" aria-label="Driver Support" class="sm:hidden inline-flex items-center justify-center w-9 h-9 rounded-full border border-light-outline-variant text-light-primary">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">support_agent</span>
+        </a>
+      </div>
+    </div>
+    <!-- Demo Role Switcher Bar -->
+    <div class="bg-light-surface-container-low border-t border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-3 sm:px-4 lg:px-6 py-1.5 flex items-center justify-between gap-2 text-label-sm">
+        <span class="text-light-on-surface-variant truncate">Active Role: <strong class="text-light-on-surface">Truck Driver (DEMO)</strong> • Login decides role in production</span>
+        <a id="drvSwitchToCust" href="/customer-dashboard" class="px-2.5 py-1 rounded-full bg-light-surface border border-light-outline-variant text-light-primary font-label hover:border-brand-green shrink-0">⇄ Customer View</a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 lg:px-6 py-6 lg:py-8 pb-28 lg:pb-12 grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
+
+    <!-- LEFT 7 COLUMNS: Location (First & Biggest) + Truck Capacity + Step 2 Preview Anchor -->
+    <div class="lg:col-span-7 flex flex-col gap-6 relative min-w-0">
+
+      <!-- Left Skeleton Overlay (240ms shimmer, zero CLS) -->
+      <div id="drvLeftSkel" class="u24-skel-layer absolute inset-0 z-10 bg-light-surface flex flex-col gap-6 pointer-events-none" aria-hidden="true">
+        <div class="p-6 rounded-lg border border-light-outline-variant flex flex-col gap-4">
+          <div class="w-48 h-8 rounded u24-skel-bar"></div>
+          <div class="w-full h-28 rounded-md u24-skel-bar"></div>
+          <div class="w-full h-36 rounded-md u24-skel-bar"></div>
+          <div class="w-full h-12 rounded-md u24-skel-bar"></div>
+        </div>
+        <div class="p-6 rounded-lg border border-light-outline-variant flex flex-col gap-4">
+          <div class="w-40 h-6 rounded u24-skel-bar"></div>
+          <div class="w-full h-4 rounded-full u24-skel-bar"></div>
+          <div class="w-full h-20 rounded-md u24-skel-bar"></div>
+        </div>
+      </div>
+
+      <!-- 1. LOCATION — FIRST AND BIGGEST SECTION -->
+      <section id="trip" class="p-5 lg:p-6 rounded-lg bg-light-surface border border-light-outline-variant flex flex-col gap-5">
+        <div class="flex flex-wrap items-start justify-between gap-2">
+          <div>
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container text-label-sm font-label">LIVE TRIP • DEMO</span>
+              <span class="px-2 py-0.5 rounded-full bg-light-surface-container text-label-sm text-light-on-surface-variant">TRP-DEMO-408</span>
+            </div>
+            <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface mt-1">Current Trip</h1>
+            <p class="text-body-md text-light-on-surface-variant">Jalandhar → Ludhiana → Delhi • 375 km (DEMO)</p>
+          </div>
+          <span id="drvTripStatusBadge" class="px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container text-label-md font-label">Loaded (Step 2/6)</span>
+        </div>
+
+        <!-- Map Route Illustration with Moving Truck Icon -->
+        <div class="rounded-lg bg-brand-mint border border-light-outline-variant p-4 overflow-hidden">
+          <svg viewBox="0 0 600 112" class="w-full h-28" role="img" aria-label="Dashed route map Jalandhar to Ludhiana to Delhi with truck marker">
+            <path d="M 48 70 Q 175 22 300 54 T 552 34" fill="none" stroke="#16A34A" stroke-width="3.5" stroke-dasharray="8 6" stroke-linecap="round"></path>
+            <!-- City Dots -->
+            <circle cx="48" cy="70" r="8" fill="#15803D" stroke="#FFFFFF" stroke-width="2.5"></circle>
+            <circle cx="300" cy="54" r="8" fill="#D97706" stroke="#FFFFFF" stroke-width="2.5"></circle>
+            <circle cx="552" cy="34" r="8" fill="#111827" stroke="#FFFFFF" stroke-width="2.5"></circle>
+            <text x="16" y="98" fill="#111827" font-size="13" font-family="Outfit, sans-serif" font-weight="600">Jalandhar</text>
+            <text x="270" y="84" fill="#111827" font-size="13" font-family="Outfit, sans-serif" font-weight="600">Ludhiana (Shared)</text>
+            <text x="536" y="62" fill="#111827" font-size="13" font-family="Outfit, sans-serif" font-weight="600">Delhi</text>
+
+            <!-- Animated Truck Marker Moving Along Route -->
+            <g id="drvMapTruck" class="drv-truck-pos" transform="translate(155, 22)">
+              <rect x="0" y="6" width="32" height="18" rx="3" fill="#16A34A" stroke="#111827" stroke-width="1.8"></rect>
+              <path d="M32 10 L42 10 L46 17 L46 24 L32 24 Z" fill="#334155" stroke="#111827" stroke-width="1.8"></path>
+              <circle cx="9" cy="25" r="4" fill="#F59E0B" stroke="#111827" stroke-width="1.5"></circle>
+              <circle cx="38" cy="25" r="4" fill="#F59E0B" stroke="#111827" stroke-width="1.5"></circle>
+            </g>
+          </svg>
+        </div>
+
+        <!-- Vertical Route Timeline -->
+        <div class="flex flex-col gap-5 relative pl-7" id="drvTimeline">
+          <div class="absolute left-3 top-2 bottom-2 w-0.5 bg-light-outline-variant"></div>
+
+          <div class="relative">
+            <span id="tlDot1" class="absolute -left-7 top-1 w-5 h-5 rounded-full bg-brand-green border-2 border-light-surface flex items-center justify-center text-white text-[11px] font-bold">✓</span>
+            <div class="flex flex-wrap justify-between gap-1">
+              <span class="text-label-sm font-label text-light-primary uppercase">Pickup • Steel TMT Fe500D • 8 Ton</span>
+              <span class="text-label-sm text-light-on-surface-variant tabular-nums">08:30 AM</span>
+            </div>
+            <p class="font-headline text-title-md text-light-on-surface mt-0.5">Jalandhar — Punjab Steel &amp; Alloys (DEMO)</p>
+            <p class="text-body-sm text-light-on-surface-variant">Focal Point Phase II • Sukhbir Gill (+91 98XXX XX101)</p>
+          </div>
+
+          <div class="relative">
+            <span id="tlDot2" class="absolute -left-7 top-1 w-5 h-5 rounded-full bg-brand-amber border-2 border-light-surface flex items-center justify-center text-white text-[11px] font-bold">2</span>
+            <div class="flex flex-wrap justify-between gap-1">
+              <span class="text-label-sm font-label text-brand-amber uppercase">Shared Stop • Drop 2 Ton</span>
+              <span class="text-label-sm text-light-on-surface-variant tabular-nums">10:45 AM</span>
+            </div>
+            <p class="font-headline text-title-md text-light-on-surface mt-0.5">Ludhiana — Kisan Polymers (DEMO)</p>
+            <p class="text-body-sm font-label text-light-primary">yahan shared material utaarna hai • 2 Ton</p>
+            <p class="text-body-sm text-light-on-surface-variant">Gill Road Industrial Area • Harpreet Singh (+91 98XXX XX202)</p>
+          </div>
+
+          <div class="relative">
+            <span id="tlDot3" class="absolute -left-7 top-1 w-5 h-5 rounded-full bg-light-surface border-2 border-light-on-surface flex items-center justify-center text-light-on-surface text-[11px] font-bold">3</span>
+            <div class="flex flex-wrap justify-between gap-1">
+              <span class="text-label-sm font-label text-light-on-surface-variant uppercase">Final Drop • Balance 6–8 Ton</span>
+              <span class="text-label-sm text-light-on-surface-variant tabular-nums">Expected 04:15 PM (DEMO)</span>
+            </div>
+            <p class="font-headline text-title-md text-light-on-surface mt-0.5">Delhi — Capital Pipes &amp; Infra (DEMO)</p>
+            <p class="text-body-sm text-light-on-surface-variant">Bawana Industrial Area • Amit Verma (+91 98XXX XX404)</p>
+          </div>
+        </div>
+
+        <!-- 6 Interactive Trip Status Step Buttons -->
+        <div class="pt-2 border-t border-light-outline-variant flex flex-col gap-2.5">
+          <p class="text-label-sm text-light-on-surface-variant font-label">Update Trip Status (Tap step to advance — DEMO):</p>
+          <div id="drvStatusSteps" class="grid grid-cols-2 sm:grid-cols-3 gap-2"></div>
+        </div>
+
+        <!-- Action Buttons: Navigate, Call Pickup, Call Drop (>= 48px height) -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 pt-1">
+          <button type="button" id="drvNavigateBtn" class="u24-pressable min-h-[48px] px-4 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg flex items-center justify-center gap-1.5 hover:opacity-90">
+            <span class="material-symbols-outlined text-title-md" aria-hidden="true">navigation</span>
+            <span>Navigate</span>
+          </button>
+          <button type="button" data-demo-call="Pickup (+91 98XXX XX101 • Punjab Steel DEMO)" class="min-h-[48px] px-4 rounded-md border border-light-outline-variant font-label text-label-md text-light-on-surface hover:border-brand-green flex items-center justify-center gap-1.5">
+            <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">call</span>
+            <span>Call Pickup</span>
+          </button>
+          <button type="button" data-demo-call="Drop (+91 98XXX XX404 • Capital Pipes DEMO)" class="min-h-[48px] px-4 rounded-md border border-light-outline-variant font-label text-label-md text-light-on-surface hover:border-brand-green flex items-center justify-center gap-1.5">
+            <span class="material-symbols-outlined text-title-md text-light-primary" aria-hidden="true">call</span>
+            <span>Call Drop</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 2. TRUCK CAPACITY -->
+      <section id="capacity" class="p-5 lg:p-6 rounded-lg bg-light-surface border border-light-outline-variant flex flex-col gap-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-headline text-title-lg text-light-on-surface">Truck Capacity</h2>
+            <p class="text-body-sm text-light-on-surface-variant">10-Ton Closed Container (20 ft) • DEMO</p>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant text-label-md font-label">PB-10-DEMO-04</span>
+        </div>
+
+        <div>
+          <div class="flex justify-between text-label-sm mb-1.5">
+            <span class="text-light-on-surface-variant">Filled Capacity</span>
+            <strong class="text-light-on-surface tabular-nums">80% Loaded (8 / 10 Ton)</strong>
+          </div>
+          <div class="w-full h-3.5 rounded-full bg-light-surface-container border border-light-outline-variant overflow-hidden">
+            <div class="h-full bg-brand-green rounded-full" style="width: 80%;"></div>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-3 gap-2.5">
+          <div class="p-3.5 rounded-md bg-light-surface-container-low border border-light-outline-variant text-center">
+            <p class="text-label-sm text-light-on-surface-variant">Total Capacity</p>
+            <p class="font-headline text-title-lg text-light-on-surface tabular-nums mt-0.5">10 Ton</p>
+          </div>
+          <div class="p-3.5 rounded-md bg-light-surface-container-low border border-light-outline-variant text-center">
+            <p class="text-label-sm text-light-on-surface-variant">Loaded</p>
+            <p class="font-headline text-title-lg text-light-on-surface tabular-nums mt-0.5">8 Ton</p>
+          </div>
+          <div class="p-3.5 rounded-md bg-brand-mint border border-brand-green text-center">
+            <p class="text-label-sm text-light-on-primary-container font-label">Available Space</p>
+            <p class="font-headline text-headline-md text-light-primary tabular-nums mt-0.5">2 Ton</p>
+          </div>
+        </div>
+
+        <a id="postKhaliSpaceBtn" href="/shared-truck?post=1" class="u24-pressable min-h-[48px] px-5 rounded-md bg-light-primary text-light-on-primary font-label text-label-lg flex items-center justify-center gap-2 hover:opacity-90">
+          <span class="material-symbols-outlined text-title-md" aria-hidden="true">add_circle</span>
+          <span>Post khali space (Shared Truck)</span>
+        </a>
+      </section>
+
+      <!-- Step 2 Documents Anchor Card (Next Step Preview) -->
+      <section id="documents" class="p-5 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-3">
+        <div>
+          <span class="px-2 py-0.5 rounded-full bg-light-surface border border-light-outline-variant text-label-sm">STEP 2 NEXT</span>
+          <h2 class="font-headline text-title-md text-light-on-surface mt-1">Documents Vault &amp; Compliance</h2>
+          <p class="text-body-sm text-light-on-surface-variant">Licence, RC, Insurance Expiry Alert, Permit, PUC &amp; Aadhaar/PAN cards will be built in Step 2.</p>
+        </div>
+      </section>
+
+    </div>
+
+    <!-- RIGHT 5 COLUMNS: Nayi Ride Requests (Rapido Style) + Step 2 Anchor Cards -->
+    <div class="lg:col-span-5 flex flex-col gap-6 relative min-w-0">
+
+      <!-- Right Skeleton Overlay -->
+      <div id="drvRightSkel" class="u24-skel-layer absolute inset-0 z-10 bg-light-surface flex flex-col gap-4 pointer-events-none" aria-hidden="true">
+        <div class="p-5 rounded-lg border border-light-outline-variant flex flex-col gap-3">
+          <div class="w-44 h-6 rounded u24-skel-bar"></div>
+          <div class="w-full h-36 rounded-md u24-skel-bar"></div>
+          <div class="w-full h-36 rounded-md u24-skel-bar"></div>
+        </div>
+      </div>
+
+      <!-- 3. RIDE REQUESTS — RAPIDO STYLE -->
+      <section id="requests" class="p-5 lg:p-6 rounded-lg bg-light-surface border border-light-outline-variant flex flex-col gap-4">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="font-headline text-headline-md text-light-on-surface">Nayi Ride Requests</h2>
+            <p class="text-body-sm text-light-on-surface-variant">New DEMO request arrives every 45s while Online</p>
+          </div>
+          <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container text-label-sm text-light-on-surface-variant">SAMPLE</span>
+        </div>
+
+        <!-- Offline Warning Banner -->
+        <div id="drvOfflineBanner" hidden class="p-3.5 rounded-md bg-light-error-container text-light-on-error-container text-body-sm font-label flex items-center justify-between gap-2">
+          <span>You are Offline — Ride requests paused. Switch Online to receive DEMO requests.</span>
+        </div>
+
+        <!-- Filter Chips -->
+        <div class="flex flex-wrap gap-1.5" role="group" aria-label="Filter ride requests">
+          <button type="button" data-req-filter="All" class="req-filter-btn px-3 py-1.5 rounded-full bg-light-primary-container text-light-on-primary-container border border-brand-green text-label-md">All</button>
+          <button type="button" data-req-filter="Shared Truck" class="req-filter-btn px-3 py-1.5 rounded-full bg-light-surface text-light-on-surface-variant border border-light-outline-variant text-label-md">Shared</button>
+          <button type="button" data-req-filter="Full Truck" class="req-filter-btn px-3 py-1.5 rounded-full bg-light-surface text-light-on-surface-variant border border-light-outline-variant text-label-md">Full Truck</button>
+          <button type="button" data-req-filter="Near Me" class="req-filter-btn px-3 py-1.5 rounded-full bg-light-surface text-light-on-surface-variant border border-light-outline-variant text-label-md">Near Me</button>
+        </div>
+
+        <!-- Requests Stack -->
+        <div id="drvRequestsList" class="flex flex-col gap-3.5"></div>
+
+        <!-- Upcoming Accepted Trips Section ("Aane Wali Trips") -->
+        <div id="upcomingTripsSection" hidden class="pt-4 border-t border-light-outline-variant flex flex-col gap-3">
+          <div class="flex items-center justify-between">
+            <h3 class="font-headline text-title-md text-light-on-surface">Aane Wali Trips (Accepted)</h3>
+            <span class="px-2 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container text-label-sm">DEMO</span>
+          </div>
+          <div id="upcomingTripsList" class="flex flex-col gap-2.5"></div>
+        </div>
+      </section>
+
+      <!-- Step 2 Anchors for Earnings & Digital ID -->
+      <section id="earnings" class="p-5 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-1.5">
+        <span class="self-start px-2 py-0.5 rounded-full bg-light-surface border border-light-outline-variant text-label-sm">STEP 2 NEXT</span>
+        <h2 class="font-headline text-title-md text-light-on-surface">Kamai / Earnings (Aaj / Hafta / Mahina)</h2>
+        <p class="text-body-sm text-light-on-surface-variant">Earning tabs, daily bar chart, and Paid/Pending trip ledger will be built in Step 2.</p>
+      </section>
+
+      <section id="digital-id" class="p-5 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-1.5">
+        <span class="self-start px-2 py-0.5 rounded-full bg-light-surface border border-light-outline-variant text-label-sm">STEP 2 NEXT</span>
+        <h2 class="font-headline text-title-md text-light-on-surface">Driver Digital ID, Support &amp; SOS</h2>
+        <p class="text-body-sm text-light-on-surface-variant">Digital gate pass ID, QR placeholder, and SOS modal will be built in Step 2.</p>
+      </section>
+    </div>
+
+  </main>
+
+  <!-- Shared Site Footer -->
+  <div id="u24-footer"></div>
+
+  <!-- Mobile 5-Tab Driver Bottom Navigation (Fixed, never covered) -->
+  <nav aria-label="Driver mobile navigation" class="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-light-surface border-t border-light-outline-variant">
+    <div class="grid grid-cols-5">
+      <a href="#trip" class="flex flex-col items-center justify-center py-2 text-label-sm text-light-primary font-label">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">home</span>
+        <span>Home</span>
+      </a>
+      <a href="#requests" class="flex flex-col items-center justify-center py-2 text-label-sm text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">notifications_active</span>
+        <span>Requests</span>
+      </a>
+      <a href="#earnings" class="flex flex-col items-center justify-center py-2 text-label-sm text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">payments</span>
+        <span>Kamai</span>
+      </a>
+      <a href="#documents" class="flex flex-col items-center justify-center py-2 text-label-sm text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">description</span>
+        <span>Documents</span>
+      </a>
+      <a href="#digital-id" class="flex flex-col items-center justify-center py-2 text-label-sm text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-title-lg" aria-hidden="true">badge</span>
+        <span>Meri Details</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Accept Confirmation Modal -->
+  <div id="acceptConfirmModal" hidden class="fixed inset-0 z-50 bg-black/50 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div role="dialog" aria-modal="true" aria-labelledby="acModalTitle" class="bg-light-surface rounded-xl border border-light-outline-variant w-full max-w-md p-5 lg:p-6 flex flex-col gap-4">
+      <div class="flex items-start justify-between gap-2 pb-2 border-b border-light-outline-variant">
+        <div>
+          <span class="px-2 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container text-label-sm font-label">CONFIRM ACCEPT • DEMO</span>
+          <h3 id="acModalTitle" class="font-headline text-title-lg text-light-on-surface mt-1">Accept Ride Request?</h3>
+        </div>
+        <button type="button" id="acCloseBtn" aria-label="Close accept dialog" class="w-9 h-9 rounded-full hover:bg-light-surface-container flex items-center justify-center">✕</button>
+      </div>
+      <div id="acDetailsBox" class="flex flex-col gap-2 text-body-md"></div>
+      <div class="grid grid-cols-2 gap-2.5 pt-1">
+        <button type="button" id="acCancelBtn" class="min-h-[48px] rounded-md border border-light-outline-variant text-label-lg">Cancel</button>
+        <button type="button" id="acConfirmBtn" class="min-h-[48px] rounded-md bg-light-primary text-light-on-primary text-label-lg hover:opacity-90">Confirm Trip</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Undo Toast Container -->
+  <div id="drvToastBox" hidden class="fixed bottom-20 lg:bottom-6 right-4 z-40 max-w-xs px-4 py-3 rounded-lg bg-light-inverse-surface text-light-inverse-on-surface text-label-md shadow-xl flex items-center gap-3">
+    <span id="drvToastText"></span>
+    <button type="button" id="drvToastUndoBtn" hidden class="px-2.5 py-1 rounded bg-light-primary text-light-on-primary text-label-sm shrink-0">Undo</button>
+  </div>
+
+  <script src="../assets/data.js"></script>
+  <script src="../assets/components.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const DATA = window.USEUS24_DATA.driverDashboard;
+      document.getElementById("drvHomeLogo").href = window.u24Url("/");
+      document.getElementById("postKhaliSpaceBtn").href = window.u24Url("/shared-truck?post=1");
+      document.getElementById("drvSwitchToCust").href = window.u24Url("/customer-dashboard");
+
+      let isOnline = true;
+      let activeFilter = "All";
+      let tripStepIdx = DATA.currentTrip.initialStepIdx; // 1 => Loaded
+      let requests = DATA.rideRequests.map((r) => ({ ...r }));
+      let upcomingTrips = [];
+      let pendingAcceptId = null;
+      let simIndex = 0;
+
+      // 1. Toast helper with Undo support
+      function showDrvToast(msg, onUndo) {
+        const box = document.getElementById("drvToastBox");
+        const txt = document.getElementById("drvToastText");
+        const undoBtn = document.getElementById("drvToastUndoBtn");
+        txt.textContent = msg;
+        if (typeof onUndo === "function") {
+          undoBtn.hidden = false;
+          undoBtn.onclick = () => {
+            onUndo();
+            box.hidden = true;
+          };
+        } else {
+          undoBtn.hidden = true;
+        }
+        box.hidden = false;
+        clearTimeout(box._t);
+        box._t = setTimeout(() => { box.hidden = true; }, 4500);
+      }
+
+      // 2. Trip Status Steps + Animated Truck Position on Route
+      const TRUCK_COORDS = [
+        "translate(32, 36)",   // 0: Reached Pickup
+        "translate(155, 22)",  // 1: Loaded
+        "translate(284, 20)",  // 2: Reached Shared Stop
+        "translate(360, 22)",  // 3: Unloaded
+        "translate(480, 12)",  // 4: Reached Drop
+        "translate(520, 4)"    // 5: Delivered
+      ];
+
+      function renderTripSteps() {
+        const steps = DATA.currentTrip.steps;
+        const container = document.getElementById("drvStatusSteps");
+        document.getElementById("drvTripStatusBadge").textContent = `${steps[tripStepIdx]} (Step ${tripStepIdx + 1}/${steps.length})`;
+        document.getElementById("drvMapTruck").setAttribute("transform", TRUCK_COORDS[tripStepIdx] || TRUCK_COORDS[1]);
+
+        // Sync timeline dots
+        const d1 = document.getElementById("tlDot1");
+        const d2 = document.getElementById("tlDot2");
+        const d3 = document.getElementById("tlDot3");
+        if (tripStepIdx >= 1) {
+          d1.className = "absolute -left-7 top-1 w-5 h-5 rounded-full bg-brand-green border-2 border-light-surface flex items-center justify-center text-white text-[11px] font-bold";
+          d1.textContent = "✓";
+        }
+        if (tripStepIdx >= 3) {
+          d2.className = "absolute -left-7 top-1 w-5 h-5 rounded-full bg-brand-green border-2 border-light-surface flex items-center justify-center text-white text-[11px] font-bold";
+          d2.textContent = "✓";
+        } else {
+          d2.className = "absolute -left-7 top-1 w-5 h-5 rounded-full bg-brand-amber border-2 border-light-surface flex items-center justify-center text-white text-[11px] font-bold";
+          d2.textContent = "2";
+        }
+        if (tripStepIdx >= 5) {
+          d3.className = "absolute -left-7 top-1 w-5 h-5 rounded-full bg-brand-green border-2 border-light-surface flex items-center justify-center text-white text-[11px] font-bold";
+          d3.textContent = "✓";
+        } else {
+          d3.className = "absolute -left-7 top-1 w-5 h-5 rounded-full bg-light-surface border-2 border-light-on-surface flex items-center justify-center text-light-on-surface text-[11px] font-bold";
+          d3.textContent = "3";
+        }
+
+        container.innerHTML = steps.map((label, idx) => {
+          const done = idx <= tripStepIdx;
+          const isNext = idx === tripStepIdx + 1;
+          return `
+            <button type="button" data-trip-step="${idx}" class="min-h-[48px] px-2.5 py-2 rounded-md border text-label-sm font-label flex items-center justify-center gap-1.5 transition-colors ${
+              done
+                ? "bg-light-primary-container border-brand-green text-light-on-primary-container"
+                : isNext
+                ? "bg-light-primary text-light-on-primary border-light-primary"
+                : "bg-light-surface border-light-outline-variant text-light-on-surface-variant hover:border-brand-green"
+            }">
+              <span>${done ? "✓" : (idx + 1) + "."}</span>
+              <span class="truncate">${label}</span>
+            </button>
+          `;
+        }).join("");
+
+        container.querySelectorAll("[data-trip-step]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            tripStepIdx = Number(btn.getAttribute("data-trip-step"));
+            renderTripSteps();
+            showDrvToast(`Status updated: ${steps[tripStepIdx]} (DEMO)`);
+          });
+        });
+      }
+
+      document.getElementById("drvNavigateBtn").addEventListener("click", () => {
+        showDrvToast("Route navigation preview opened: Jalandhar → Ludhiana → Delhi (DEMO)");
+      });
+      document.querySelectorAll("[data-demo-call]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          showDrvToast(`DEMO Contact: ${btn.getAttribute("data-demo-call")} (No real call)`);
+        });
+      });
+
+      // 3. Ride Requests Rendering + Countdown + Filter + Accept/Reject
+      function formatSec(sec) {
+        const s = Math.max(0, sec);
+        const m = String(Math.floor(s / 60)).padStart(2, "0");
+        const r = String(s % 60).padStart(2, "0");
+        return `${m}:${r}`;
+      }
+
+      function renderRequests() {
+        const listEl = document.getElementById("drvRequestsList");
+        const badgeEl = document.getElementById("drvBellBadge");
+        if (badgeEl) badgeEl.textContent = String(requests.length);
+
+        const filtered = requests.filter((r) => {
+          if (activeFilter === "All") return true;
+          if (activeFilter === "Near Me") return !!r.nearMe;
+          return r.loadType === activeFilter;
+        });
+
+        if (filtered.length === 0) {
+          listEl.innerHTML = `
+            <div class="p-6 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col items-center text-center gap-3">
+              <div class="w-16 h-16 rounded-md bg-white border border-light-outline-variant overflow-hidden flex items-center justify-center">
+                <img src="../assets/images/search-empty.jpg" alt="No requests in selected filter" class="w-full h-full object-contain scale-110" />
+              </div>
+              <p class="text-body-sm text-light-on-surface-variant">No DEMO ride requests in "${activeFilter}" right now.</p>
+              <button type="button" onclick="document.querySelector('[data-req-filter=\\'All\\']').click()" class="px-4 py-2 rounded-md bg-light-primary text-light-on-primary text-label-md">Show All Requests</button>
+            </div>
+          `;
+          return;
+        }
+
+        listEl.innerHTML = filtered.map((r) => `
+          <article data-req-id="${r.id}" class="${r._isNew ? "drv-new-req" : ""} p-4 rounded-lg bg-light-surface-container-low border ${r._isNew ? "border-brand-green bg-brand-mint/40" : "border-light-outline-variant"} flex flex-col gap-3">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <div class="flex items-center gap-1.5">
+                <span class="px-2.5 py-0.5 rounded-full ${r.loadType === "Shared Truck" ? "bg-light-primary-container text-light-on-primary-container" : "bg-light-surface border border-light-outline-variant text-light-on-surface"} text-label-sm font-label">${r.loadType}</span>
+                <span class="px-2 py-0.5 rounded-full bg-light-surface border border-light-outline-variant text-label-sm">DEMO</span>
+              </div>
+              <span data-timer-id="${r.id}" class="text-label-sm text-light-error font-label tabular-nums">${formatSec(r.countdownSec)} left</span>
+            </div>
+
+            <div class="flex items-start justify-between gap-2">
+              <div class="min-w-0">
+                <h3 class="font-headline text-title-lg text-light-on-surface">${r.fromCity} → ${r.toCity}</h3>
+                <p class="text-body-sm text-light-on-surface-variant">${r.distanceKm} km • ${r.product} (${r.grade}) • <strong>${r.qtyTon} ton</strong></p>
+                <p class="text-label-sm text-light-on-surface-variant mt-0.5">Pickup: ${r.pickupTime}</p>
+              </div>
+              <div class="text-right shrink-0">
+                <p class="font-headline text-headline-md text-light-primary tabular-nums">Rs ${r.priceTotal.toLocaleString("en-IN")}</p>
+                <p class="text-label-sm text-light-on-surface-variant tabular-nums">Rs ${r.ratePerKg.toFixed(2)}/kg • SAMPLE</p>
+              </div>
+            </div>
+
+            <div class="p-2.5 rounded-md bg-light-surface border border-light-outline-variant text-label-sm text-light-on-surface-variant flex flex-col gap-1">
+              <div class="truncate"><strong>Pickup:</strong> ${r.pickupCompany}</div>
+              <div class="truncate"><strong>Drop:</strong> ${r.dropCompany}</div>
+              <div class="text-light-primary font-label">${r.gstEway ? "✓ GST Invoice & E-Way Bill Included" : "Confirm GST"}</div>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5 pt-0.5">
+              <button type="button" data-accept-id="${r.id}" class="u24-pressable min-h-[48px] rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90">Accept</button>
+              <button type="button" data-reject-id="${r.id}" class="min-h-[48px] rounded-md bg-light-surface border border-light-outline-variant font-label text-label-lg text-light-on-surface hover:border-brand-red">Reject</button>
+            </div>
+          </article>
+        `).join("");
+
+        listEl.querySelectorAll("[data-accept-id]").forEach((btn) => {
+          btn.addEventListener("click", () => openAcceptModal(btn.getAttribute("data-accept-id")));
+        });
+        listEl.querySelectorAll("[data-reject-id]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const rid = btn.getAttribute("data-reject-id");
+            const idx = requests.findIndex((x) => x.id === rid);
+            if (idx < 0) return;
+            const removed = requests.splice(idx, 1)[0];
+            renderRequests();
+            showDrvToast(`Rejected ${removed.fromCity} → ${removed.toCity} (DEMO)`, () => {
+              requests.splice(Math.min(idx, requests.length), 0, removed);
+              renderRequests();
+            });
+          });
+        });
+      }
+
+      function renderUpcomingTrips() {
+        const sec = document.getElementById("upcomingTripsSection");
+        const listEl = document.getElementById("upcomingTripsList");
+        sec.hidden = upcomingTrips.length === 0;
+        listEl.innerHTML = upcomingTrips.map((t) => `
+          <div class="p-3.5 rounded-md bg-brand-mint border border-brand-green flex items-center justify-between gap-2">
+            <div>
+              <p class="font-title text-title-md text-light-on-surface">${t.fromCity} → ${t.toCity} (${t.qtyTon} ton)</p>
+              <p class="text-body-sm text-light-on-surface-variant">${t.product} • Pickup ${t.pickupTime}</p>
+            </div>
+            <span class="font-headline text-title-md text-light-primary tabular-nums shrink-0">Rs ${t.priceTotal.toLocaleString("en-IN")} SAMPLE</span>
+          </div>
+        `).join("");
+      }
+
+      // Accept Modal flow
+      const acModal = document.getElementById("acceptConfirmModal");
+      function openAcceptModal(reqId) {
+        const req = requests.find((r) => r.id === reqId);
+        if (!req) return;
+        pendingAcceptId = reqId;
+        document.getElementById("acDetailsBox").innerHTML = `
+          <div class="p-3.5 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-1.5">
+            <div class="flex justify-between"><span>Route</span><strong>${req.fromCity} → ${req.toCity} (${req.distanceKm} km)</strong></div>
+            <div class="flex justify-between"><span>Material</span><strong>${req.product} • ${req.qtyTon} ton</strong></div>
+            <div class="flex justify-between"><span>Pickup Company</span><span>${req.pickupCompany}</span></div>
+            <div class="flex justify-between"><span>Drop Company</span><span>${req.dropCompany}</span></div>
+            <div class="flex justify-between pt-1 border-t border-light-outline-variant"><span>SAMPLE Offered Payout</span><strong class="text-light-primary tabular-nums">Rs ${req.priceTotal.toLocaleString("en-IN")} (Rs ${req.ratePerKg.toFixed(2)}/kg)</strong></div>
+          </div>
+          <p class="text-label-sm text-light-on-surface-variant">✓ GST Invoice &amp; E-Way bill verified (DEMO preview only — no real booking created).</p>
+        `;
+        acModal.hidden = false;
+      }
+
+      document.getElementById("acCloseBtn").addEventListener("click", () => { acModal.hidden = true; });
+      document.getElementById("acCancelBtn").addEventListener("click", () => { acModal.hidden = true; });
+      acModal.addEventListener("click", (e) => { if (e.target === acModal) acModal.hidden = true; });
+      document.getElementById("acConfirmBtn").addEventListener("click", () => {
+        if (!pendingAcceptId) return;
+        const idx = requests.findIndex((r) => r.id === pendingAcceptId);
+        if (idx >= 0) {
+          const accepted = requests.splice(idx, 1)[0];
+          upcomingTrips.unshift(accepted);
+          renderRequests();
+          renderUpcomingTrips();
+          showDrvToast("Trip accept ho gayi (DEMO)");
+        }
+        acModal.hidden = true;
+      });
+
+      // Filter Chips
+      document.querySelectorAll(".req-filter-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          activeFilter = btn.getAttribute("data-req-filter") || "All";
+          document.querySelectorAll(".req-filter-btn").forEach((b) => {
+            const on = b === btn;
+            b.className = "req-filter-btn px-3 py-1.5 rounded-full text-label-md border " +
+              (on ? "bg-light-primary-container text-light-on-primary-container border-brand-green" : "bg-light-surface text-light-on-surface-variant border-light-outline-variant");
+          });
+          renderRequests();
+        });
+      });
+
+      // Online / Offline Toggle
+      const toggleBtn = document.getElementById("drvOnlineToggle");
+      toggleBtn.addEventListener("click", () => {
+        isOnline = !isOnline;
+        toggleBtn.setAttribute("aria-checked", isOnline ? "true" : "false");
+        document.getElementById("drvOnlineLabel").textContent = isOnline ? "Online" : "Offline";
+        document.getElementById("drvOfflineBanner").hidden = isOnline;
+        if (isOnline) {
+          toggleBtn.className = "inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-light-primary text-light-on-primary text-label-sm sm:text-label-md font-label transition-colors";
+          showDrvToast("You are Online — Live DEMO requests resumed");
+        } else {
+          toggleBtn.className = "inline-flex items-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-full bg-light-surface-container-high text-light-on-surface text-label-sm sm:text-label-md font-label transition-colors";
+          showDrvToast("You are Offline — Ride requests paused");
+        }
+      });
+
+      document.getElementById("drvBellBtn").addEventListener("click", () => {
+        document.getElementById("requests").scrollIntoView({ behavior: window.u24IsReducedMotion() ? "auto" : "smooth" });
+      });
+
+      // 1-second timer tick + 45-second simulated incoming request while Online
+      setInterval(() => {
+        if (!isOnline) return;
+        requests.forEach((r) => {
+          if (r.countdownSec > 1) r.countdownSec -= 1;
+          const timerEl = document.querySelector(`[data-timer-id="${r.id}"]`);
+          if (timerEl) timerEl.textContent = `${formatSec(r.countdownSec)} left`;
+        });
+      }, 1000);
+
+      setInterval(() => {
+        if (!isOnline || !DATA.simulatedIncoming || !DATA.simulatedIncoming.length) return;
+        const tpl = DATA.simulatedIncoming[simIndex % DATA.simulatedIncoming.length];
+        simIndex += 1;
+        const nextReq = {
+          ...tpl,
+          id: "req-sim-" + Date.now(),
+          _isNew: !window.u24IsReducedMotion()
+        };
+        requests.unshift(nextReq);
+        renderRequests();
+        showDrvToast(`New Ride Request: ${nextReq.fromCity} → ${nextReq.toCity} (DEMO)`);
+      }, 45000);
+
+      // Initial render + Skeleton Cross-fade (instant if reduced motion)
+      renderTripSteps();
+      renderRequests();
+
+      const skels = [document.getElementById("drvLeftSkel"), document.getElementById("drvRightSkel")];
+      if (window.u24IsReducedMotion && window.u24IsReducedMotion()) {
+        skels.forEach((s) => { if (s) s.hidden = true; });
+      } else {
+        setTimeout(() => {
+          skels.forEach((s) => { if (s) s.classList.add("is-fading-out"); });
+          setTimeout(() => {
+            skels.forEach((s) => { if (s) s.hidden = true; });
+          }, 200);
+        }, 240);
+      }
+    });
+  </script>
+</body>
+</html>

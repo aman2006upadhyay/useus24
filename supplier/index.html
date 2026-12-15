@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en" data-root="..">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Supplier Profile — Useus24 Raw Material Exchange</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../assets/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/styles.css" />
+</head>
+<body data-nav="market" class="min-h-screen bg-light-surface text-light-on-surface font-body antialiased">
+  <div id="u24-header"></div>
+
+  <main class="max-w-7xl mx-auto px-4 lg:px-6 py-6 lg:py-8 flex flex-col gap-6">
+    <nav class="flex flex-wrap items-center gap-2 text-body-sm text-light-on-surface-variant" id="supBreadcrumb"></nav>
+
+    <div id="supplierHeroCard" class="p-6 rounded-lg bg-light-surface border border-light-outline-variant"></div>
+
+    <div id="supplierTrustGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+
+    <section class="flex flex-col gap-4">
+      <div class="flex items-center justify-between">
+        <h2 class="font-headline text-headline-md text-light-on-surface">Products Supplied</h2>
+        <a id="supAllMarket" href="/market" class="text-label-md text-light-primary hover:underline">Full Market →</a>
+      </div>
+      <div id="supplierProductsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"></div>
+    </section>
+
+    <section class="rounded-lg bg-light-surface border border-light-outline-variant overflow-hidden">
+      <div class="p-4 border-b border-light-outline-variant flex items-center justify-between">
+        <h3 class="font-headline text-title-lg text-light-on-surface">All Demo Suppliers</h3>
+        <span class="px-2 py-0.5 rounded-full bg-light-surface-container text-label-sm">DEMO</span>
+      </div>
+      <div id="allSuppliersSwitchList" class="grid grid-cols-1 md:grid-cols-3 gap-4 p-4"></div>
+    </section>
+  </main>
+
+  <div id="u24-footer"></div>
+  <div id="u24-bottom-nav"></div>
+
+  <script src="../assets/data.js"></script>
+  <script src="../assets/components.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const DATA = window.USEUS24_DATA;
+      const params = new URLSearchParams(window.location.search);
+      const supplier = window.u24GetSupplier(params.get("id"));
+
+      document.title = `${supplier.name} — Useus24 Verified Supplier`;
+      document.getElementById("supAllMarket").href = window.u24Url("/market");
+
+      document.getElementById("supBreadcrumb").innerHTML = `
+        <a href="${window.u24Url("/")}" class="text-light-primary hover:underline font-label">Home</a>
+        <span>/</span>
+        <a href="${window.u24Url("/market")}" class="text-light-primary hover:underline font-label">Market</a>
+        <span>/</span>
+        <span>${supplier.name}</span>
+      `;
+
+      document.getElementById("supplierHeroCard").innerHTML = `
+        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
+          <div class="flex flex-col sm:flex-row items-start sm:items-center gap-4 max-w-2xl">
+            <div class="w-24 h-24 sm:w-28 sm:h-28 rounded-md bg-white border border-light-outline-variant overflow-hidden shrink-0">
+              <img src="../assets/images/verified-gst.jpg" alt="Verified GST Supplier Tax Invoice Shield" class="w-full h-full object-contain scale-125" />
+            </div>
+            <div class="flex flex-col gap-2">
+              <div class="flex items-center gap-2 flex-wrap">
+                <span class="px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container text-label-sm">Verified GST</span>
+                <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant text-label-sm">DEMO SUPPLIER PROFILE</span>
+              </div>
+              <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface">${supplier.name}</h1>
+              <p class="text-body-md text-light-on-surface-variant">${supplier.city} • ★ ${supplier.rating} • ${supplier.categories.join(", ")}</p>
+              <p class="text-body-sm text-light-on-surface-variant">${supplier.about}</p>
+            </div>
+          </div>
+          <div class="flex flex-col sm:flex-row md:flex-col gap-2.5 w-full md:w-52 shrink-0">
+            <a href="${window.u24WhatsappUrl("Hi Useus24, I want to connect with " + supplier.name + " (" + supplier.city + ").")}" target="_blank" rel="noopener noreferrer" class="px-4 py-2.5 rounded-md bg-light-primary text-light-on-primary text-center text-label-lg hover:opacity-90">WhatsApp Chat</a>
+            <button type="button" id="supQuoteBtn" class="px-4 py-2.5 rounded-md border border-light-outline-variant text-label-lg text-light-on-surface hover:bg-light-surface-container-low">Request Quote</button>
+          </div>
+        </div>
+      `;
+
+      document.getElementById("supQuoteBtn").addEventListener("click", () => window.u24OpenQuoteModal(null, supplier));
+
+      document.getElementById("supplierTrustGrid").innerHTML = `
+        <div class="p-5 rounded-lg bg-light-surface-container-low border border-light-outline-variant">
+          <p class="text-label-sm text-light-on-surface-variant uppercase">Deals Completed</p>
+          <p class="font-headline text-headline-md text-light-on-surface mt-1">${supplier.dealsCompleted}</p>
+        </div>
+        <div class="p-5 rounded-lg bg-light-surface-container-low border border-light-outline-variant">
+          <p class="text-label-sm text-light-on-surface-variant uppercase">On-Time Delivery</p>
+          <p class="font-headline text-headline-md text-light-primary mt-1">${supplier.onTimeDelivery}</p>
+        </div>
+        <div class="p-5 rounded-lg bg-light-surface-container-low border border-light-outline-variant">
+          <p class="text-label-sm text-light-on-surface-variant uppercase">GST Verification</p>
+          <p class="font-headline text-headline-md text-light-on-surface mt-1">${supplier.gstStatus}</p>
+        </div>
+      `;
+
+      const products = DATA.products.filter((p) => p.supplierId === supplier.id);
+      document.getElementById("supplierProductsGrid").innerHTML = products.map(window.u24RenderProductCard).join("");
+      window.u24RenderSuppliersGrid("allSuppliersSwitchList");
+    });
+  </script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en" data-root="..">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Market Watch — Useus24 Raw Material Exchange</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../assets/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/styles.css" />
+</head>
+<body data-nav="market" class="min-h-screen bg-light-surface text-light-on-surface font-body antialiased">
+  <div id="u24-header"></div>
+
+  <main class="max-w-7xl mx-auto px-4 lg:px-6 py-6 lg:py-8 flex flex-col gap-6">
+    <nav class="flex items-center gap-2 text-body-sm text-light-on-surface-variant">
+      <a id="bcHome" href="/" class="text-light-primary hover:underline font-label">Home</a>
+      <span>/</span>
+      <span>Market Watch</span>
+    </nav>
+
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <div>
+        <h1 class="font-headline text-headline-lg-mobile lg:text-headline-lg text-light-on-surface">Market Watch</h1>
+        <p class="text-body-sm text-light-on-surface-variant">Physical raw material rates • Prices are samples — verified price on request.</p>
+      </div>
+      <a id="marketBookBtn" href="/book" class="px-5 py-2.5 rounded-md bg-light-primary text-light-on-primary text-label-lg hover:opacity-90">Book — 10% Advance</a>
+    </div>
+
+    <div id="marketSponsoredAd"></div>
+
+    <section id="market-page-section">
+      <div id="marketPageContainer"></div>
+    </section>
+
+    <section id="market-empty-fallback" hidden class="p-6 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-4">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-4 min-w-0">
+          <img src="../assets/images/search-empty.jpg" alt="Inspecting warehouse raw material inventory" class="w-20 h-20 object-contain bg-white rounded-md border border-light-outline-variant p-1 shrink-0" />
+          <span class="text-body-md text-light-on-surface"><strong>No market rows active</strong> — empty table hidden. Contact Verified Top Suppliers below.</span>
+        </div>
+        <button type="button" onclick="window.u24ToggleEmptyMarketDemo()" class="px-4 py-2 rounded-md bg-light-primary text-light-on-primary text-label-md">Show Sample Market Data</button>
+      </div>
+      <div id="marketFallbackSuppliers" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+    </section>
+  </main>
+
+  <div id="u24-footer"></div>
+  <div id="u24-bottom-nav"></div>
+
+  <script src="../assets/data.js"></script>
+  <script src="../assets/components.js"></script>
+  <script src="../assets/market-widget.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      document.getElementById("bcHome").href = window.u24Url("/");
+      document.getElementById("marketBookBtn").href = window.u24Url("/book");
+      window.u24RenderSponsoredBanner("marketSponsoredAd", "market");
+
+      window.u24InitMarketWatch({
+        containerId: "marketPageContainer",
+        sectionId: "market-page-section",
+        emptyFallbackId: "market-empty-fallback",
+        pageSize: 6,
+        onEmpty: function () {
+          window.u24RenderSuppliersGrid("marketFallbackSuppliers");
+        }
+      });
+    });
+  </script>
+</body>
+</html>

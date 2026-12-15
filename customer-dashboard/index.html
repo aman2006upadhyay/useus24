@@ -1,0 +1,2094 @@
+<!DOCTYPE html>
+<html lang="en" data-root="..">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Customer Dashboard — Useus24 Raw Material Exchange (DEMO)</title>
+  <meta name="description" content="Useus24 Customer Dashboard (DEMO): Book physical raw materials, book shared truck space, reserve 25-ton hub space, and track deliveries." />
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../assets/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/styles.css" />
+</head>
+<body class="min-h-screen bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container overflow-x-clip">
+
+  <!-- Sticky Customer Partner Header + Demo Role Switcher -->
+  <header id="cust-top" class="sticky top-0 z-40 bg-light-surface border-b border-light-outline-variant">
+    <!-- Top Demo Role Switcher Bar -->
+    <div class="bg-light-surface-container-low border-b border-light-outline-variant">
+      <div class="max-w-7xl mx-auto px-4 lg:px-6 py-1.5 flex flex-wrap items-center justify-between gap-2 text-label-sm">
+        <div class="flex items-center gap-2 min-w-0">
+          <a id="custBrandLink" href="../index.html" class="inline-flex items-center gap-1.5 font-headline font-semibold text-light-on-surface hover:text-light-primary shrink-0">
+            <svg class="w-4 h-4 shrink-0" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+              <rect x="4" y="15" width="5" height="15" rx="1.5" fill="#DC2626"></rect>
+              <rect x="12" y="10" width="5" height="20" rx="1.5" fill="#F97316"></rect>
+              <rect x="20" y="6" width="5" height="24" rx="1.5" fill="#2563EB"></rect>
+              <path d="M26 11L31 5M31 5H26.5M31 5V9.5" stroke="#EAB308" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"></path>
+            </svg>
+            <span>Useus24</span>
+          </a>
+          <span class="text-light-outline hidden sm:inline">•</span>
+          <span class="text-light-on-surface-variant truncate">Role Switcher (DEMO): <strong class="text-light-on-surface">Customer View</strong> • Real login decides role</span>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <span class="px-2.5 py-0.5 rounded-full bg-light-primary text-light-on-primary font-label">Customer (Active)</span>
+          <a id="switchToDriverLink" href="../driver-dashboard/index.html" class="px-2.5 py-0.5 rounded-full bg-light-on-surface text-light-surface font-label hover:opacity-90 transition-opacity inline-flex items-center gap-1">
+            <span class="material-symbols-outlined text-[14px]" aria-hidden="true">swap_horiz</span>
+            <span>Switch to Driver</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Customer Dashboard Top Bar -->
+    <div class="max-w-7xl mx-auto px-4 lg:px-6 h-16 flex items-center justify-between gap-3">
+      <!-- Company Identity -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <span id="custAvatar" class="w-10 h-10 rounded-full bg-light-primary-container text-light-on-primary-container border border-brand-green/30 flex items-center justify-center font-headline font-semibold text-title-md shrink-0">SP</span>
+        <div class="flex flex-col min-w-0">
+          <div class="flex items-center gap-1.5 min-w-0">
+            <span id="custCompany" class="font-headline text-title-md text-light-on-surface truncate">Sharma Pipes &amp; Ind. (DEMO)</span>
+            <span class="hidden sm:inline-flex px-2 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container text-label-sm shrink-0">GST Verified (DEMO)</span>
+          </div>
+          <span id="custCityLine" class="text-label-sm text-light-on-surface-variant truncate">Delhi NCR • Buy &amp; Book Portal</span>
+        </div>
+      </div>
+
+      <!-- Desktop 5-Item Customer Navigation with 250ms Sliding Pill -->
+      <nav id="cust-desktop-nav" aria-label="Customer Dashboard navigation" class="hidden lg:flex relative items-center p-1 rounded-full bg-light-surface-container-low border border-light-outline-variant shrink-0">
+        <div id="cust-nav-pill" class="absolute top-1 bottom-1 left-1 rounded-full bg-light-primary-container transition-transform duration-pill-slide ease-pill-slide pointer-events-none" style="width: 68px; transform: translateX(0px);"></div>
+        <a href="#cust-top" onclick="custSlideNav(0, this)" data-cnav="0" class="cust-nav-item relative z-10 px-3.5 py-1.5 rounded-full text-label-md text-light-on-primary-container transition-colors">Home</a>
+        <a href="#book-karo" onclick="custSlideNav(1, this)" data-cnav="1" class="cust-nav-item relative z-10 px-3.5 py-1.5 rounded-full text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors">Book</a>
+        <a href="#my-bookings" onclick="custSlideNav(2, this)" data-cnav="2" class="cust-nav-item relative z-10 px-3.5 py-1.5 rounded-full text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors">My Bookings</a>
+        <a href="#cust-basket" onclick="custSlideNav(3, this)" data-cnav="3" class="cust-nav-item relative z-10 px-3.5 py-1.5 rounded-full text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors">Basket</a>
+        <a href="#cust-payments" onclick="custSlideNav(4, this)" data-cnav="4" class="cust-nav-item relative z-10 px-3.5 py-1.5 rounded-full text-label-md text-light-on-surface-variant hover:text-light-on-surface transition-colors">Account</a>
+      </nav>
+
+      <!-- Bell, Basket, Favourite, Support -->
+      <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+        <button id="custBellBtn" type="button" onclick="custOpenNotifModal()" aria-label="Customer alerts" class="relative inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">notifications</span>
+          <span id="custNotifCount" class="absolute -top-0.5 -right-0.5 px-1.5 py-0.5 rounded-full bg-brand-amber text-light-on-surface text-[10px] font-label leading-none">2</span>
+        </button>
+
+        <a id="custTopBasketLink" href="../basket/index.html" aria-label="Product Basket" class="relative inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low transition-colors">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_basket</span>
+          <span data-u24-basket-count class="hidden absolute -top-0.5 -right-0.5 min-w-[18px] px-1 py-0.5 rounded-full bg-light-primary text-light-on-primary text-[10px] font-label leading-none text-center">0</span>
+        </a>
+
+        <a id="custTopFavLink" href="../favourites/index.html" aria-label="Favourites" class="relative inline-flex items-center justify-center min-w-[44px] min-h-[44px] rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface hover:bg-light-surface-container-low transition-colors">
+          <span class="material-symbols-outlined text-[20px] text-brand-amber" aria-hidden="true">star</span>
+          <span data-u24-fav-count class="hidden absolute -top-0.5 -right-0.5 min-w-[18px] px-1 py-0.5 rounded-full bg-light-on-surface text-light-surface text-[10px] font-label leading-none text-center">0</span>
+        </a>
+
+        <a href="tel:+918851424070" class="hidden sm:inline-flex items-center gap-1.5 px-3.5 min-h-[44px] rounded-full bg-light-primary-container text-light-on-primary-container font-label text-label-md hover:opacity-90">
+          <span class="material-symbols-outlined text-[18px]" aria-hidden="true">support_agent</span>
+          <span>Support</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 lg:px-6 pt-6 pb-28 lg:pb-12 flex flex-col gap-8">
+
+    <!-- Skeleton Shimmer + First Section A: Book Karo -->
+    <div class="relative">
+      <div id="custSkeleton" class="u24-skel-layer absolute inset-0 z-10 p-5 sm:p-6 rounded-lg bg-light-surface border border-light-outline-variant flex flex-col gap-5 pointer-events-none" aria-hidden="true">
+        <div class="flex items-center justify-between gap-4">
+          <div class="w-64 h-7 rounded-md u24-shimmer"></div>
+          <div class="w-32 h-6 rounded-full u24-shimmer"></div>
+        </div>
+        <div class="w-full h-12 rounded-md u24-shimmer"></div>
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+          <div class="h-64 rounded-lg u24-shimmer"></div>
+          <div class="h-64 rounded-lg u24-shimmer"></div>
+          <div class="h-64 rounded-lg u24-shimmer"></div>
+        </div>
+      </div>
+
+      <!-- SECTION A: BOOK KARO — FIRST SECTION -->
+      <section id="book-karo" class="scroll-mt-32 p-5 sm:p-6 rounded-lg bg-light-surface border border-light-outline-variant flex flex-col gap-5">
+        <div class="flex flex-wrap items-start justify-between gap-3">
+          <div class="min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+              <span class="px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container text-label-sm">STEP 1 • CUSTOMER DASHBOARD</span>
+              <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-200 text-label-sm">ALL RATES SAMPLE / DEMO</span>
+            </div>
+            <h1 class="font-headline text-headline-lg-mobile sm:text-headline-lg text-light-on-surface mt-1.5">Book Karo — Material, Truck ya Space</h1>
+            <p class="text-body-sm text-light-on-surface-variant">Direct factory procurement, shared per-kg freight, aur 25-ton regional hubs • Physical goods only</p>
+          </div>
+          <a href="#my-bookings" class="inline-flex items-center gap-1.5 px-4 min-h-[48px] rounded-md bg-light-surface-container-low border border-light-outline-variant text-label-md text-light-on-surface hover:border-brand-green shrink-0">
+            <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">fact_check</span>
+            <span>View My Bookings (<span id="custTopBookingCount">2</span>)</span>
+          </a>
+        </div>
+
+        <!-- Google Maps Style Two-Point Route Search Card -->
+        <form id="custRouteSearchCard" novalidate class="scroll-mt-32 u24-route-card rounded-lg bg-light-surface border border-light-outline-variant p-4 sm:p-5 flex flex-col gap-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div class="flex items-center gap-2 min-w-0">
+              <span class="w-2.5 h-2.5 rounded-full bg-brand-green shrink-0"></span>
+              <span class="font-title text-title-md text-light-on-surface">Route &amp; Truck Search</span>
+            </div>
+            <span class="px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant text-label-sm shrink-0">DEMO MAP &amp; SAMPLE FREIGHT</span>
+          </div>
+
+          <!-- Two-Point Connected Pickup -> Delivery Box with Vertical Dotted Line & Swap -->
+          <div class="flex items-stretch gap-2.5 sm:gap-3">
+            <!-- Left Vertical Track (Green Dot -> Dotted Line -> Red Pin) -->
+            <div class="flex flex-col items-center pt-5 pb-5 shrink-0" aria-hidden="true">
+              <span class="w-3.5 h-3.5 rounded-full bg-brand-green ring-4 ring-light-primary-container shrink-0"></span>
+              <div class="w-0 flex-1 border-l-2 border-dotted border-light-outline my-1.5 min-h-[52px]"></div>
+              <span class="material-symbols-outlined text-[20px] text-brand-red shrink-0">location_on</span>
+            </div>
+
+            <!-- Middle Stacked Inputs (Pickup + Current Location + Delivery) -->
+            <div class="flex-1 min-w-0 flex flex-col gap-2.5 relative">
+              <!-- Pickup Point Field -->
+              <div class="relative">
+                <label for="routePickupInput" class="block text-label-sm font-label text-light-on-surface-variant mb-1">Pickup Point</label>
+                <div class="flex items-center gap-2 px-3 min-h-[48px] rounded-md bg-light-surface-container-low border border-light-outline-variant focus-within:border-brand-green focus-within:bg-light-surface">
+                  <input id="routePickupInput" type="text" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="routePickupDropdown" aria-autocomplete="list" placeholder="Pickup city ya area likho — jaise Jalandhar" class="w-full min-w-0 border-0 bg-transparent p-0 text-[16px] leading-snug text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0" />
+                  <button type="button" id="routePickupClearBtn" onclick="custClearPoint('pickup')" hidden aria-label="Clear pickup" class="w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center text-light-on-surface-variant shrink-0">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+                  </button>
+                </div>
+                <button type="button" id="routeUseCurrLocBtn" onclick="custUseCurrentLocation()" class="mt-1 inline-flex items-center gap-1.5 text-label-md text-light-primary hover:underline py-0.5 min-h-[32px]">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">my_location</span>
+                  <span>Use my current location (DEMO)</span>
+                </button>
+                <div id="routePickupDropdown" hidden role="listbox" class="absolute -left-6 -right-14 sm:left-0 sm:right-0 top-[70px] z-40 rounded-lg bg-light-surface border border-light-outline-variant shadow-xl max-h-72 overflow-y-auto"></div>
+              </div>
+
+              <!-- Delivery Point Field -->
+              <div class="relative">
+                <label for="routeDeliveryInput" class="block text-label-sm font-label text-light-on-surface-variant mb-1">Delivery Point</label>
+                <div class="flex items-center gap-2 px-3 min-h-[48px] rounded-md bg-light-surface-container-low border border-light-outline-variant focus-within:border-brand-green focus-within:bg-light-surface">
+                  <input id="routeDeliveryInput" type="text" autocomplete="off" role="combobox" aria-expanded="false" aria-controls="routeDeliveryDropdown" aria-autocomplete="list" placeholder="Delivery city ya area likho — jaise Delhi" class="w-full min-w-0 border-0 bg-transparent p-0 text-[16px] leading-snug text-light-on-surface placeholder:text-light-on-surface-variant focus:ring-0" />
+                  <button type="button" id="routeDeliveryClearBtn" onclick="custClearPoint('delivery')" hidden aria-label="Clear delivery" class="w-8 h-8 rounded-full hover:bg-light-surface-container flex items-center justify-center text-light-on-surface-variant shrink-0">
+                    <span class="material-symbols-outlined text-[18px]" aria-hidden="true">close</span>
+                  </button>
+                </div>
+                <div id="routeDeliveryDropdown" hidden role="listbox" class="absolute -left-6 -right-14 sm:left-0 sm:right-0 top-full mt-1 z-40 rounded-lg bg-light-surface border border-light-outline-variant shadow-xl max-h-72 overflow-y-auto"></div>
+              </div>
+            </div>
+
+            <!-- Right Round Swap Button -->
+            <div class="flex items-center self-center shrink-0">
+              <button type="button" id="routeSwapBtn" onclick="custSwapRoutePoints()" title="Swap Pickup & Delivery" aria-label="Swap Pickup and Delivery" class="u24-swap-btn w-11 h-11 min-w-[44px] min-h-[44px] rounded-full bg-light-surface border border-light-outline-variant shadow-sm hover:border-brand-green hover:bg-brand-mint flex items-center justify-center text-light-on-surface">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">swap_vert</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Row Below: Date Picker, Material Dropdown, Quantity + kg/tonne Toggle -->
+          <div class="grid grid-cols-1 sm:grid-cols-12 gap-3 pt-1">
+            <label class="sm:col-span-4 flex flex-col gap-1 min-w-0">
+              <span class="text-label-sm font-label text-light-on-surface-variant">Dispatch Date</span>
+              <input id="routeDateInput" type="date" class="w-full min-h-[48px] rounded-md border border-light-outline-variant bg-light-surface text-[16px] text-light-on-surface focus:border-brand-green focus:ring-brand-green" />
+            </label>
+
+            <label class="sm:col-span-4 flex flex-col gap-1 min-w-0">
+              <span class="text-label-sm font-label text-light-on-surface-variant">Material</span>
+              <select id="routeMaterialSelect" class="w-full min-h-[48px] rounded-md border border-light-outline-variant bg-light-surface text-[16px] text-light-on-surface focus:border-brand-green focus:ring-brand-green">
+                <option value="PVC Resin">PVC Resin</option>
+                <option value="Steel TMT">Steel TMT</option>
+                <option value="HDPE">HDPE</option>
+                <option value="PP Granules">PP Granules</option>
+                <option value="Calcium Carbonate">Calcium Carbonate</option>
+                <option value="Other">Other</option>
+              </select>
+            </label>
+
+            <div class="sm:col-span-4 flex flex-col gap-1 min-w-0">
+              <span class="text-label-sm font-label text-light-on-surface-variant">Quantity</span>
+              <div class="flex items-stretch gap-1.5">
+                <input id="routeQtyInput" type="number" min="1" step="any" value="2000" class="w-full min-w-0 min-h-[48px] rounded-md border border-light-outline-variant bg-light-surface px-3 text-[16px] text-light-on-surface tabular-nums focus:border-brand-green focus:ring-brand-green" />
+                <div class="inline-flex p-1 rounded-md bg-light-surface-container-low border border-light-outline-variant shrink-0" role="group" aria-label="Weight unit">
+                  <button type="button" id="unitKgBtn" onclick="custSetQtyUnit('kg')" class="px-3 min-h-[38px] rounded bg-light-primary text-light-on-primary text-label-md font-label">kg</button>
+                  <button type="button" id="unitTonBtn" onclick="custSetQtyUnit('tonne')" class="px-2.5 min-h-[38px] rounded text-light-on-surface-variant text-label-md font-label hover:text-light-on-surface">tonne</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Big Green Action Button (Sticky above 56px bottom nav on mobile, inline on desktop) -->
+          <div class="sticky bottom-[57px] z-20 sm:static bg-light-surface/95 sm:bg-transparent pt-2 pb-1 sm:p-0 border-t sm:border-t-0 border-light-outline-variant">
+            <button type="submit" id="routeSearchSubmitBtn" class="w-full min-h-[48px] rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90 flex items-center justify-center gap-2 u24-btn-press shadow-sm sm:shadow-none">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">directions</span>
+              <span>Route aur Truck Dekho</span>
+            </button>
+          </div>
+
+          <!-- Trending Route Chips -->
+          <div class="flex flex-wrap items-center gap-1.5 pt-1 border-t border-light-outline-variant">
+            <span class="text-label-sm text-light-on-surface-variant mr-1">Trending routes:</span>
+            <button type="button" onclick="custSelectTrendingRoute('Jalandhar', 'Delhi')" class="px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-sm text-light-on-surface hover:border-brand-green min-h-[36px]">Jalandhar → Delhi</button>
+            <button type="button" onclick="custSelectTrendingRoute('Ludhiana', 'Delhi')" class="px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-sm text-light-on-surface hover:border-brand-green min-h-[36px]">Ludhiana → Delhi</button>
+            <button type="button" onclick="custSelectTrendingRoute('Delhi', 'Jaipur')" class="px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-sm text-light-on-surface hover:border-brand-green min-h-[36px]">Delhi → Jaipur</button>
+            <button type="button" onclick="custSelectTrendingRoute('Ahmedabad', 'Mumbai')" class="px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-sm text-light-on-surface hover:border-brand-green min-h-[36px]">Ahmedabad → Mumbai</button>
+          </div>
+        </form>
+
+        <!-- Dynamic Route Result Panel: 600ms Skeleton -> Map + Summary + Available Trucks -->
+        <div id="custRouteResultWrap" hidden class="flex flex-col gap-4">
+          <!-- 600ms Skeleton Loading State -->
+          <div id="custRouteResultSkel" hidden class="p-4 sm:p-5 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-4" aria-hidden="true">
+            <div class="h-52 w-full rounded-lg u24-shimmer"></div>
+            <div class="h-16 w-full rounded-md u24-shimmer"></div>
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-3">
+              <div class="h-52 rounded-lg u24-shimmer"></div>
+              <div class="h-52 rounded-lg u24-shimmer"></div>
+              <div class="h-52 rounded-lg u24-shimmer"></div>
+            </div>
+          </div>
+
+          <!-- Loaded Result Content -->
+          <div id="custRouteResultContent" hidden class="flex flex-col gap-5">
+            <!-- Map Illustration + Route Summary Bar -->
+            <div id="routeMapPanel" class="rounded-lg bg-light-surface border border-light-outline-variant overflow-hidden">
+              <div class="relative bg-brand-mint/70 border-b border-light-outline-variant p-3 sm:p-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+                  <span class="px-2.5 py-0.5 rounded-full bg-light-surface border border-light-outline-variant text-label-sm font-label text-light-on-surface inline-flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-[15px] text-light-primary" aria-hidden="true">map</span>
+                    <span id="mapCorridorBadge">NH Route Map Preview</span>
+                  </span>
+                  <span class="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-200 text-label-sm font-label">DEMO ILLUSTRATION • NOT LIVE GPS</span>
+                </div>
+
+                <!-- Mint/Grey Streets Style Route Map SVG -->
+                <svg id="routeResultSvg" viewBox="0 0 760 210" class="w-full h-44 sm:h-52 rounded-md border border-brand-green/20 bg-[#F2F7F4]" role="img" aria-label="Demo route corridor map illustration">
+                  <!-- Subtle street & highway grid -->
+                  <g stroke="#DCE7E0" stroke-width="1.2">
+                    <line x1="0" y1="45" x2="760" y2="45" />
+                    <line x1="0" y1="95" x2="760" y2="95" />
+                    <line x1="0" y1="145" x2="760" y2="145" />
+                    <line x1="120" y1="0" x2="120" y2="210" />
+                    <line x1="270" y1="0" x2="270" y2="210" />
+                    <line x1="430" y1="0" x2="430" y2="210" />
+                    <line x1="590" y1="0" x2="590" y2="210" />
+                    <path d="M 40 190 L 180 15 L 490 195" fill="none" stroke="#E4ECE7" stroke-width="6" />
+                    <path d="M 290 0 L 340 210" fill="none" stroke="#E4ECE7" stroke-width="5" />
+                  </g>
+                  <!-- Industrial zone subtle blocks -->
+                  <rect x="65" y="102" width="44" height="32" rx="4" fill="#E3EFE7" />
+                  <rect x="352" y="54" width="52" height="30" rx="4" fill="#E3EFE7" />
+                  <rect x="625" y="52" width="58" height="36" rx="4" fill="#E3EFE7" />
+
+                  <!-- Background road casing -->
+                  <path d="M 85 138 Q 225 65 375 108 T 675 76" fill="none" stroke="#CBD5E1" stroke-width="10" stroke-linecap="round" />
+                  <!-- Animated Thick Green Route Line (800ms draw) -->
+                  <path id="routeAnimPath" d="M 85 138 Q 225 65 375 108 T 675 76" fill="none" stroke="#16A34A" stroke-width="5.5" stroke-linecap="round" class="u24-route-line-anim" />
+
+                  <!-- Truck Icons Along Route -->
+                  <g transform="translate(195, 76)">
+                    <rect x="-13" y="-10" width="26" height="19" rx="5" fill="#15803D" stroke="#FFFFFF" stroke-width="2" />
+                    <path d="M-8 -4h9v7h-9zm9 2h3l2 2v3h-5z" fill="#FFFFFF" />
+                  </g>
+                  <g transform="translate(505, 86)">
+                    <rect x="-13" y="-10" width="26" height="19" rx="5" fill="#16A34A" stroke="#FFFFFF" stroke-width="2" />
+                    <path d="M-8 -4h9v7h-9zm9 2h3l2 2v3h-5z" fill="#FFFFFF" />
+                  </g>
+
+                  <!-- Shared Stop Pin 1 (Amber) -->
+                  <g transform="translate(278, 92)">
+                    <circle cx="0" cy="0" r="8" fill="#F59E0B" stroke="#FFFFFF" stroke-width="2.5" />
+                    <text id="mapStop1Label" x="0" y="24" text-anchor="middle" font-size="12" font-weight="600" fill="#92400E" font-family="Hanken Grotesk, sans-serif">Ludhiana</text>
+                  </g>
+
+                  <!-- Shared Stop Pin 2 (Amber) -->
+                  <g transform="translate(455, 102)">
+                    <circle cx="0" cy="0" r="8" fill="#F59E0B" stroke="#FFFFFF" stroke-width="2.5" />
+                    <text id="mapStop2Label" x="0" y="24" text-anchor="middle" font-size="12" font-weight="600" fill="#92400E" font-family="Hanken Grotesk, sans-serif">Ambala</text>
+                  </g>
+
+                  <!-- Green Pickup Pin -->
+                  <g transform="translate(85, 138)">
+                    <circle cx="0" cy="0" r="11" fill="#16A34A" stroke="#FFFFFF" stroke-width="3" />
+                    <circle cx="0" cy="0" r="4" fill="#FFFFFF" />
+                    <rect x="-46" y="17" width="92" height="22" rx="6" fill="#FFFFFF" stroke="#16A34A" stroke-width="1.2" />
+                    <text id="mapPickupLabel" x="0" y="32" text-anchor="middle" font-size="12" font-weight="700" fill="#111827" font-family="Hanken Grotesk, sans-serif">Jalandhar</text>
+                  </g>
+
+                  <!-- Red Delivery Pin -->
+                  <g transform="translate(675, 76)">
+                    <path d="M0 -30c-8.3 0-15 6.7-15 15 0 10.5 15 22 15 22s15-11.5 15-22c0-8.3-6.7-15-15-15z" fill="#DC2626" stroke="#FFFFFF" stroke-width="2.5" />
+                    <circle cx="0" cy="-15" r="4.5" fill="#FFFFFF" />
+                    <rect x="-46" y="13" width="92" height="22" rx="6" fill="#FFFFFF" stroke="#DC2626" stroke-width="1.2" />
+                    <text id="mapDeliveryLabel" x="0" y="28" text-anchor="middle" font-size="12" font-weight="700" fill="#111827" font-family="Hanken Grotesk, sans-serif">Delhi</text>
+                  </g>
+                </svg>
+              </div>
+
+              <!-- Route Summary Bar -->
+              <div class="p-4 flex flex-wrap items-center justify-between gap-3 bg-light-surface">
+                <div class="flex flex-col gap-1 min-w-0">
+                  <div class="flex flex-wrap items-center gap-2">
+                    <h3 id="resRouteTitle" class="font-headline text-title-lg text-light-on-surface">Jalandhar → Delhi</h3>
+                    <span id="resDistanceBadge" class="px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container text-label-sm font-label">380 km DEMO</span>
+                    <span id="resDurationBadge" class="px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface text-label-sm font-label">9–10 hours</span>
+                    <span id="resHighwayBadge" class="px-2.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant text-label-sm">via NH-44</span>
+                  </div>
+                  <p id="resTollNote" class="text-body-sm text-light-on-surface-variant">Approx highway toll &amp; loading charges extra (SAMPLE)</p>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2 shrink-0">
+                  <button type="button" onclick="custSwapAndRerunRoute()" class="px-3.5 min-h-[44px] rounded-md border border-light-outline-variant bg-light-surface text-label-md text-light-on-surface hover:border-brand-green inline-flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[17px]" aria-hidden="true">swap_vert</span>
+                    <span>Swap</span>
+                  </button>
+                  <button type="button" onclick="custEditRouteInputs()" class="px-3.5 min-h-[44px] rounded-md border border-light-outline-variant bg-light-surface text-label-md text-light-on-surface hover:border-brand-green inline-flex items-center gap-1">
+                    <span class="material-symbols-outlined text-[17px]" aria-hidden="true">edit</span>
+                    <span>Edit Route</span>
+                  </button>
+                  <button type="button" onclick="custClearRouteResult()" class="px-3.5 min-h-[44px] rounded-md border border-light-outline-variant bg-light-surface-container-low text-label-md text-light-on-surface-variant hover:text-light-on-surface">
+                    Clear
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Available Trucks on This Route -->
+            <div id="routeAvailableTrucksSection" class="p-4 sm:p-5 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-4">
+              <div class="flex flex-wrap items-center justify-between gap-3">
+                <div>
+                  <h3 id="routeTruckCountHeading" class="font-headline text-title-lg text-light-on-surface">Is route par available truck (3)</h3>
+                  <p id="routeTruckQuerySub" class="text-body-sm text-light-on-surface-variant">Auto-calculated SAMPLE freight for 2,000 kg (2 ton) • GST 5% GTA extra</p>
+                </div>
+                <div class="flex flex-wrap items-center gap-1.5" role="group" aria-label="Sort trucks">
+                  <button type="button" data-rsort="best" onclick="custSortRouteTrucks('best')" class="route-sort-btn px-3 min-h-[40px] rounded-full bg-light-primary text-light-on-primary text-label-sm font-label">Best Match</button>
+                  <button type="button" data-rsort="cheapest" onclick="custSortRouteTrucks('cheapest')" class="route-sort-btn px-3 min-h-[40px] rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface text-label-sm font-label hover:border-brand-green">Sabse sasta</button>
+                  <button type="button" data-rsort="fastest" onclick="custSortRouteTrucks('fastest')" class="route-sort-btn px-3 min-h-[40px] rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface text-label-sm font-label hover:border-brand-green">Sabse jaldi</button>
+                  <button type="button" data-rsort="space" onclick="custSortRouteTrucks('space')" class="route-sort-btn px-3 min-h-[40px] rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface text-label-sm font-label hover:border-brand-green">Sabse zyada space</button>
+                </div>
+              </div>
+
+              <div id="routeTruckCardsList" class="grid grid-cols-1 lg:grid-cols-3 gap-4"></div>
+
+              <!-- Empty Truck State for Unlisted Routes -->
+              <div id="routeTruckEmptyState" hidden class="p-5 sm:p-6 rounded-lg bg-light-surface border border-light-outline-variant flex flex-col gap-4">
+                <div class="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                  <div class="flex items-center gap-3 min-w-0">
+                    <span class="w-12 h-12 rounded-full bg-brand-mint border border-brand-green/25 flex items-center justify-center text-light-primary shrink-0">
+                      <span class="material-symbols-outlined text-[26px]" aria-hidden="true">local_shipping</span>
+                    </span>
+                    <div class="min-w-0">
+                      <h4 class="font-headline text-title-lg text-light-on-surface">Is route par abhi koi truck nahi hai</h4>
+                      <p class="text-body-sm text-light-on-surface-variant">Request bhejo — truck milte hi WhatsApp par bata denge (DEMO).</p>
+                    </div>
+                  </div>
+                  <button type="button" id="emptyRequestRouteBtn" onclick="custSubmitEmptyRouteRequest()" class="w-full sm:w-auto px-5 min-h-[48px] rounded-md bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-90 shrink-0">
+                    Request This Route (DEMO)
+                  </button>
+                </div>
+                <div class="flex flex-wrap items-center gap-2 pt-3 border-t border-light-outline-variant">
+                  <span class="text-label-sm text-light-on-surface-variant">Nearby routes with active trucks:</span>
+                  <button type="button" onclick="custSelectAndRunRoute('Jalandhar', 'Delhi')" class="px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-sm text-light-on-surface hover:border-brand-green">Jalandhar → Delhi (3 trucks)</button>
+                  <button type="button" onclick="custSelectAndRunRoute('Ludhiana', 'Delhi')" class="px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-sm text-light-on-surface hover:border-brand-green">Ludhiana → Delhi (3 trucks)</button>
+                  <button type="button" onclick="custSelectAndRunRoute('Delhi', 'Jaipur')" class="px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-sm text-light-on-surface hover:border-brand-green">Delhi → Jaipur (2 trucks)</button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Three Big Booking Cards -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-stretch">
+
+          <!-- Card 1: Buy / Book Material -->
+          <article id="card-book-material" class="u24-card-hover p-4 sm:p-5 rounded-lg bg-light-surface border border-light-outline-variant flex flex-col justify-between gap-4 min-w-0">
+            <div class="flex flex-col gap-3 min-w-0">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="w-10 h-10 rounded-md bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[22px]" aria-hidden="true">inventory_2</span>
+                  </span>
+                  <div class="min-w-0">
+                    <h2 class="font-headline text-title-lg text-light-on-surface">Buy / Book Material</h2>
+                    <p class="text-label-sm text-light-on-surface-variant">10% advance lock • SAMPLE rate</p>
+                  </div>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant text-label-sm shrink-0">SAMPLE</span>
+              </div>
+
+              <label class="flex flex-col gap-1">
+                <span class="text-label-sm text-light-on-surface-variant">Material &amp; Grade</span>
+                <select id="matSelect" class="w-full min-h-[44px] rounded-md border border-light-outline-variant bg-light-surface text-body-md text-light-on-surface"></select>
+              </label>
+
+              <div class="grid grid-cols-2 gap-2">
+                <label class="flex flex-col gap-1">
+                  <span class="text-label-sm text-light-on-surface-variant">Delivery City</span>
+                  <select id="matCitySelect" class="w-full min-h-[44px] rounded-md border border-light-outline-variant bg-light-surface text-body-md text-light-on-surface">
+                    <option value="Delhi NCR">Delhi NCR</option>
+                    <option value="Mumbai">Mumbai</option>
+                    <option value="Ahmedabad">Ahmedabad</option>
+                    <option value="Ludhiana">Ludhiana</option>
+                    <option value="Raipur">Raipur</option>
+                  </select>
+                </label>
+                <label class="flex flex-col gap-1">
+                  <span class="text-label-sm text-light-on-surface-variant">Quantity (kg)</span>
+                  <input id="matQtyInput" type="number" min="100" step="100" value="2000" class="w-full min-h-[44px] rounded-md border border-light-outline-variant bg-light-surface text-body-md text-light-on-surface tabular-nums" />
+                </label>
+              </div>
+
+              <div class="p-3 rounded-md bg-brand-mint border border-brand-green/20 flex flex-col gap-1">
+                <div class="flex items-center justify-between text-body-sm">
+                  <span class="text-light-on-surface-variant">Rate / kg (SAMPLE)</span>
+                  <strong id="matRateLabel" class="font-label text-light-on-surface tabular-nums">₹84.50/kg</strong>
+                </div>
+                <div class="flex items-center justify-between text-body-sm">
+                  <span class="text-light-on-surface-variant">Total Material Value</span>
+                  <span id="matTotalLabel" class="font-label text-light-on-surface tabular-nums">₹1,69,000</span>
+                </div>
+                <div class="flex items-center justify-between text-body-sm pt-1 border-t border-brand-green/20">
+                  <span class="font-label text-light-on-primary-container">10% Advance to Book</span>
+                  <strong id="matAdvLabel" class="font-headline text-title-md text-light-primary tabular-nums">₹16,900</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="flex flex-col sm:flex-row gap-2">
+              <button type="button" onclick="custAddSelectedToBasket()" class="inline-flex items-center justify-center gap-1.5 px-3.5 min-h-[48px] rounded-md bg-light-surface border border-light-outline-variant text-label-md text-light-on-surface hover:border-brand-green u24-btn-press">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">add_shopping_cart</span>
+                <span>Basket</span>
+              </button>
+              <button id="bookMaterialBtn" type="button" onclick="custBookSelectedMaterial()" class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 min-h-[48px] rounded-md bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-90 u24-btn-press">
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">lock</span>
+                <span>Book with 10% Advance</span>
+              </button>
+            </div>
+          </article>
+
+          <!-- Card 2: Shared Truck Book Karo -->
+          <article id="card-book-truck" class="u24-card-hover p-4 sm:p-5 rounded-lg bg-light-surface border border-light-outline-variant flex flex-col justify-between gap-4 min-w-0">
+            <div class="flex flex-col gap-3 min-w-0">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="w-10 h-10 rounded-md bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[22px]" aria-hidden="true">local_shipping</span>
+                  </span>
+                  <div class="min-w-0">
+                    <h2 class="font-headline text-title-lg text-light-on-surface">Shared Truck Book Karo</h2>
+                    <p class="text-label-sm text-light-on-surface-variant">Per-kg bhada • Khali space book karo</p>
+                  </div>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant text-label-sm shrink-0">DEMO</span>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <label class="flex flex-col gap-1">
+                  <span class="text-label-sm text-light-on-surface-variant">From City</span>
+                  <input id="truckFromInput" type="text" value="Jalandhar" placeholder="e.g. Jalandhar" class="w-full min-h-[44px] rounded-md border border-light-outline-variant bg-light-surface text-body-md text-light-on-surface" />
+                </label>
+                <label class="flex flex-col gap-1">
+                  <span class="text-label-sm text-light-on-surface-variant">To City</span>
+                  <input id="truckToInput" type="text" value="Delhi" placeholder="e.g. Delhi" class="w-full min-h-[44px] rounded-md border border-light-outline-variant bg-light-surface text-body-md text-light-on-surface" />
+                </label>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2">
+                <label class="flex flex-col gap-1">
+                  <span class="text-label-sm text-light-on-surface-variant">Pickup Date</span>
+                  <input id="truckDateInput" type="date" class="w-full min-h-[44px] rounded-md border border-light-outline-variant bg-light-surface text-body-md text-light-on-surface" />
+                </label>
+                <label class="flex flex-col gap-1">
+                  <span class="text-label-sm text-light-on-surface-variant">Quantity (kg)</span>
+                  <input id="truckSearchQty" type="number" min="100" step="100" value="2000" class="w-full min-h-[44px] rounded-md border border-light-outline-variant bg-light-surface text-body-md text-light-on-surface tabular-nums" />
+                </label>
+              </div>
+
+              <div class="flex flex-wrap gap-1.5">
+                <button type="button" onclick="custQuickTruckRoute('Jalandhar', 'Delhi')" class="px-2.5 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-sm text-light-on-surface hover:border-brand-green">Jalandhar → Delhi</button>
+                <button type="button" onclick="custQuickTruckRoute('Delhi', 'Jaipur')" class="px-2.5 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-sm text-light-on-surface hover:border-brand-green">Delhi → Jaipur</button>
+                <button type="button" onclick="custQuickTruckRoute('Ahmedabad', 'Mumbai')" class="px-2.5 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-sm text-light-on-surface hover:border-brand-green">Ahmedabad → Mumbai</button>
+              </div>
+            </div>
+
+            <button id="searchTruckSpaceBtn" type="button" onclick="custFilterTrucks(true)" class="w-full inline-flex items-center justify-center gap-1.5 px-4 min-h-[48px] rounded-md bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-90 u24-btn-press">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">search</span>
+              <span>Search Truck Space</span>
+            </button>
+          </article>
+
+          <!-- Card 3: Shared Space (25 Ton Hub) -->
+          <article id="card-book-space" class="u24-card-hover p-4 sm:p-5 rounded-lg bg-light-surface border border-light-outline-variant flex flex-col justify-between gap-4 min-w-0">
+            <div class="flex flex-col gap-3 min-w-0">
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex items-center gap-2.5 min-w-0">
+                  <span class="w-10 h-10 rounded-md bg-light-primary-container text-light-on-primary-container flex items-center justify-center shrink-0">
+                    <span class="material-symbols-outlined text-[22px]" aria-hidden="true">warehouse</span>
+                  </span>
+                  <div class="min-w-0">
+                    <h2 class="font-headline text-title-lg text-light-on-surface">Shared Space Hub</h2>
+                    <p class="text-label-sm text-light-on-surface-variant">25 ton shared godown • DEMO</p>
+                  </div>
+                </div>
+                <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-200 text-label-sm shrink-0">PLAN</span>
+              </div>
+
+              <label class="flex flex-col gap-1">
+                <span class="text-label-sm text-light-on-surface-variant">Hub Location</span>
+                <select id="hubSelect" class="w-full min-h-[44px] rounded-md border border-light-outline-variant bg-light-surface text-body-md text-light-on-surface"></select>
+              </label>
+
+              <div class="grid grid-cols-2 gap-2">
+                <label class="flex flex-col gap-1">
+                  <span class="text-label-sm text-light-on-surface-variant">Months</span>
+                  <input id="hubMonthsInput" type="number" min="1" max="12" value="1" class="w-full min-h-[44px] rounded-md border border-light-outline-variant bg-light-surface text-body-md text-light-on-surface tabular-nums" />
+                </label>
+                <div class="flex flex-col justify-center px-3 py-2 rounded-md bg-light-surface-container-low border border-light-outline-variant">
+                  <span class="text-label-sm text-light-on-surface-variant">Capacity</span>
+                  <strong class="font-headline text-title-md text-light-on-surface">25 Ton Hub</strong>
+                </div>
+              </div>
+
+              <div class="p-3 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-1">
+                <div class="flex items-center justify-between text-body-sm">
+                  <span class="text-light-on-surface-variant">Monthly Plan</span>
+                  <strong class="font-headline text-title-md text-light-primary tabular-nums">₹10,000/month</strong>
+                </div>
+                <p class="text-label-sm text-amber-800 font-label">Plan price, confirm availability • ₹400/ton/month est.</p>
+                <div class="flex items-center justify-between text-body-sm pt-1 border-t border-light-outline-variant">
+                  <span class="text-light-on-surface-variant">Total Plan Est. (<span id="hubMonthsText">1</span> mo)</span>
+                  <strong id="hubTotalEst" class="font-label text-light-on-surface tabular-nums">₹10,000</strong>
+                </div>
+              </div>
+            </div>
+
+            <button id="reserveSpaceBtn" type="button" onclick="custReserveHubSpace()" class="w-full inline-flex items-center justify-center gap-1.5 px-4 min-h-[48px] rounded-md bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-90 u24-btn-press">
+              <span class="material-symbols-outlined text-[18px]" aria-hidden="true">domain_add</span>
+              <span>Reserve Space</span>
+            </button>
+          </article>
+        </div>
+      </section>
+    </div>
+
+    <!-- SECTION B: SHARED TRUCK BOOKING -->
+    <section id="cust-trucks" class="scroll-mt-32 p-5 sm:p-6 rounded-lg bg-light-surface border border-light-outline-variant flex flex-col gap-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="min-w-0">
+          <div class="flex flex-wrap items-center gap-2">
+            <h2 class="font-headline text-headline-md text-light-on-surface">Shared Truck Booking — Available Space</h2>
+            <span class="px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant text-label-sm">DEMO / SAMPLE FREIGHT</span>
+          </div>
+          <p id="truckFilterSubtitle" class="text-body-sm text-light-on-surface-variant">Showing all shared routes • Edit kg inside any card to calculate SAMPLE freight</p>
+        </div>
+        <button type="button" onclick="custResetTruckFilters()" class="px-3.5 min-h-[44px] rounded-md border border-light-outline-variant bg-light-surface text-label-md text-light-on-surface hover:border-brand-green shrink-0">
+          Show All Routes
+        </button>
+      </div>
+
+      <div id="custTruckList" class="grid grid-cols-1 xl:grid-cols-2 gap-4"></div>
+
+      <!-- Empty Route State -->
+      <div id="custTruckEmpty" class="hidden p-6 rounded-lg bg-brand-mint border border-brand-green/25 flex flex-col sm:flex-row items-center justify-between gap-4">
+        <div class="flex items-center gap-3 min-w-0">
+          <span class="w-12 h-12 rounded-full bg-light-surface border border-brand-green/30 flex items-center justify-center text-light-primary shrink-0">
+            <span class="material-symbols-outlined text-[26px]" aria-hidden="true">local_shipping</span>
+          </span>
+          <div class="min-w-0">
+            <h3 class="font-headline text-title-lg text-light-on-surface">Is route par abhi koi truck nahi hai</h3>
+            <p class="text-body-sm text-light-on-surface-variant">Request bhejo — truck milte hi WhatsApp par bata denge (DEMO).</p>
+          </div>
+        </div>
+        <div class="flex items-center gap-2 shrink-0 w-full sm:w-auto">
+          <button type="button" onclick="custOpenRouteRequestFeedback()" class="flex-1 sm:flex-none px-4 min-h-[48px] rounded-md bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-90">
+            Request This Route (DEMO)
+          </button>
+          <button type="button" onclick="custResetTruckFilters()" class="px-4 min-h-[48px] rounded-md bg-light-surface border border-light-outline-variant text-label-md text-light-on-surface">
+            Reset
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION C: MY BOOKINGS + LIVE TRACKING -->
+    <section id="my-bookings" class="scroll-mt-32 flex flex-col gap-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <div class="flex items-center gap-2">
+            <h2 class="font-headline text-headline-md text-light-on-surface">My Bookings &amp; Live Tracking</h2>
+            <span class="px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant text-label-sm">DEMO</span>
+          </div>
+          <p class="text-body-sm text-light-on-surface-variant">6-stage dispatch status, masked driver details, advance/balance summary &amp; GST invoice preview</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <!-- Left Column (Desktop 5 cols): Live Route Map Illustration + Pickup -> Shared Stop -> Drop Timeline -->
+        <article id="cust-live-track" class="lg:col-span-5 p-5 rounded-lg bg-light-surface border border-light-outline-variant flex flex-col gap-4">
+          <div class="flex items-start justify-between gap-2">
+            <div class="min-w-0">
+              <span class="px-2 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container text-label-sm">LIVE TRACKING (DEMO)</span>
+              <h3 id="trackTitle" class="font-headline text-title-lg text-light-on-surface mt-1">PVC Resin SG-5 • 2,000 kg</h3>
+              <p id="trackSubtitle" class="text-body-sm text-light-on-surface-variant">ID: U24-CUST-2041 • Expected Today 04:15 PM (DEMO)</p>
+            </div>
+            <span id="trackStageBadge" class="px-2.5 py-1 rounded-full bg-light-primary text-light-on-primary text-label-sm shrink-0">On the Way</span>
+          </div>
+
+          <!-- Mint Route Map Illustration with Moving Truck Icon -->
+          <div class="rounded-md bg-brand-mint border border-brand-green/20 p-3">
+            <svg viewBox="0 0 360 120" class="w-full h-28" role="img" aria-label="Customer live route map from pickup to shared stop to drop">
+              <defs>
+                <linearGradient id="custRouteBg" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#ECFDF5" />
+                  <stop offset="100%" stop-color="#DCFCE7" />
+                </linearGradient>
+              </defs>
+              <rect x="0" y="0" width="360" height="120" rx="10" fill="url(#custRouteBg)" />
+              <path d="M 38 78 Q 115 32 182 62 T 322 44" fill="none" stroke="#9CA3AF" stroke-width="3" stroke-dasharray="6 6" />
+              <path id="custTrackProgressPath" d="M 38 78 Q 115 32 182 62 T 322 44" fill="none" stroke="#16A34A" stroke-width="3.5" stroke-linecap="round" />
+
+              <!-- Pickup Stop -->
+              <circle cx="38" cy="78" r="7" fill="#16A34A" stroke="#FFFFFF" stroke-width="2" />
+              <text x="20" y="102" font-size="11" font-weight="600" fill="#111827" font-family="Hanken Grotesk, sans-serif">Pickup</text>
+
+              <!-- Shared Stop -->
+              <circle cx="182" cy="62" r="7" fill="#D97706" stroke="#FFFFFF" stroke-width="2" />
+              <text x="148" y="90" font-size="11" font-weight="600" fill="#111827" font-family="Hanken Grotesk, sans-serif">Shared Stop</text>
+
+              <!-- Drop Stop -->
+              <circle cx="322" cy="44" r="7" fill="#15803D" stroke="#FFFFFF" stroke-width="2" />
+              <text x="302" y="28" font-size="11" font-weight="600" fill="#111827" font-family="Hanken Grotesk, sans-serif">Drop</text>
+
+              <!-- Moving Truck Pin -->
+              <g id="custMovingTruckPin" transform="translate(245, 42)">
+                <circle cx="12" cy="12" r="14" fill="#16A34A" />
+                <path d="M5 10h9v6H5zm9 2h3l2 2.5V16h-5z" fill="#FFFFFF" />
+                <circle cx="8" cy="17" r="1.6" fill="#111827" />
+                <circle cx="16" cy="17" r="1.6" fill="#111827" />
+              </g>
+            </svg>
+          </div>
+
+          <!-- Pickup -> Shared Stop -> Drop Vertical Timeline -->
+          <div class="flex flex-col gap-3 pl-2">
+            <div class="flex items-start gap-3">
+              <div class="flex flex-col items-center pt-1">
+                <span class="w-3 h-3 rounded-full bg-brand-green"></span>
+                <span class="w-0.5 h-8 bg-light-outline-variant mt-1"></span>
+              </div>
+              <div class="min-w-0">
+                <p id="trackStop1Title" class="font-title text-title-md text-light-on-surface">1. Pickup — Jalandhar</p>
+                <p id="trackStop1Meta" class="text-body-sm text-light-on-surface-variant">Dispatch verified • GST Invoice &amp; E-Way Bill attached (DEMO)</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="flex flex-col items-center pt-1">
+                <span class="w-3 h-3 rounded-full bg-brand-amber"></span>
+                <span class="w-0.5 h-8 bg-light-outline-variant mt-1"></span>
+              </div>
+              <div class="min-w-0">
+                <p id="trackStop2Title" class="font-title text-title-md text-light-on-surface">2. Shared Transit Hub — Ludhiana</p>
+                <p class="text-body-sm text-light-on-surface-variant">Shared truck consolidated stop • Seal intact (DEMO)</p>
+              </div>
+            </div>
+            <div class="flex items-start gap-3">
+              <div class="flex flex-col items-center pt-1">
+                <span class="w-3 h-3 rounded-full bg-light-primary"></span>
+              </div>
+              <div class="min-w-0">
+                <p id="trackStop3Title" class="font-title text-title-md text-light-on-surface">3. Delivery Drop — Delhi NCR</p>
+                <p id="trackStop3Meta" class="text-body-sm text-light-on-surface-variant">Sharma Pipes &amp; Ind. (DEMO) • Balance payable on unloading</p>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Right Column (Desktop 7 cols): Booking Cards with 6-Stage Tracker -->
+        <div id="custBookingsList" class="lg:col-span-7 flex flex-col gap-4"></div>
+      </div>
+    </section>
+
+    <!-- SECTIONS D, E & F (Customer-only Previews — Full Polish Scheduled in Step 3) -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-5 items-stretch">
+      <!-- D. Basket + Favourites -->
+      <section id="cust-basket" class="scroll-mt-32 p-5 rounded-lg bg-light-surface border border-light-outline-variant flex flex-col justify-between gap-4">
+        <div class="flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="font-headline text-title-lg text-light-on-surface">Basket &amp; Favourites</h2>
+            <span class="px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant text-label-sm">DEMO</span>
+          </div>
+          <p class="text-body-sm text-light-on-surface-variant">Manage multi-material lots, saved baskets, and SAMPLE target price alerts.</p>
+          <div class="grid grid-cols-2 gap-3">
+            <div class="p-3.5 rounded-md bg-light-surface-container-low border border-light-outline-variant">
+              <span class="text-label-sm text-light-on-surface-variant">Items in Basket</span>
+              <p class="font-headline text-headline-md text-light-on-surface mt-0.5"><span id="custBasketItemsNum">0</span> lots</p>
+              <p id="custBasketTotalText" class="text-label-sm text-light-primary mt-0.5">₹0 total est.</p>
+            </div>
+            <div class="p-3.5 rounded-md bg-light-surface-container-low border border-light-outline-variant">
+              <span class="text-label-sm text-light-on-surface-variant">Saved Favourites</span>
+              <p class="font-headline text-headline-md text-light-on-surface mt-0.5"><span id="custFavItemsNum">0</span> materials</p>
+              <p class="text-label-sm text-light-on-surface-variant mt-0.5">Price alerts ready</p>
+            </div>
+          </div>
+        </div>
+        <div class="flex flex-wrap gap-2">
+          <a id="custOpenBasketPage" href="../basket/index.html" class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 min-h-[48px] rounded-md bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-90">
+            <span class="material-symbols-outlined text-[18px]" aria-hidden="true">shopping_basket</span>
+            <span>Open Full Basket</span>
+          </a>
+          <a id="custOpenFavPage" href="../favourites/index.html" class="flex-1 inline-flex items-center justify-center gap-1.5 px-4 min-h-[48px] rounded-md bg-light-surface border border-light-outline-variant font-label text-label-md text-light-on-surface hover:border-brand-green">
+            <span class="material-symbols-outlined text-[18px] text-brand-amber" aria-hidden="true">star</span>
+            <span>Favourites &amp; Alerts</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- E. Customer Payments & Documents Summary -->
+      <section id="cust-payments" class="scroll-mt-32 p-5 rounded-lg bg-light-surface border border-light-outline-variant flex flex-col justify-between gap-4">
+        <div class="flex flex-col gap-3">
+          <div class="flex items-center justify-between gap-2">
+            <h2 class="font-headline text-title-lg text-light-on-surface">Customer Payments &amp; GST Docs</h2>
+            <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-label-sm">SAMPLE ACCOUNT</span>
+          </div>
+          <div class="p-3.5 rounded-md bg-brand-mint border border-brand-green/20 flex items-center justify-between gap-3">
+            <div>
+              <span class="text-label-sm text-light-on-primary-container">Useus24 Escrow Wallet (SAMPLE)</span>
+              <p id="custWalletVal" class="font-headline text-headline-md text-light-primary tabular-nums">₹25,000</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full bg-light-surface text-light-on-surface border border-light-outline-variant text-label-sm">Balance Ready</span>
+          </div>
+          <div class="divide-y divide-light-outline-variant text-body-sm">
+            <div class="py-2 flex items-center justify-between gap-2">
+              <span class="text-light-on-surface">U24-CUST-2041 Advance (10%)</span>
+              <div class="flex items-center gap-2 shrink-0">
+                <strong class="tabular-nums">₹16,900 SAMPLE</strong>
+                <span class="px-2 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container text-label-sm">Paid</span>
+              </div>
+            </div>
+            <div class="py-2 flex items-center justify-between gap-2">
+              <span class="text-light-on-surface">U24-CUST-2041 Balance on Delivery</span>
+              <div class="flex items-center gap-2 shrink-0">
+                <strong class="tabular-nums">₹1,52,100 SAMPLE</strong>
+                <span class="px-2 py-0.5 rounded-full bg-amber-100 text-amber-900 text-label-sm">Pending</span>
+              </div>
+            </div>
+          </div>
+        </div>
+        <button type="button" onclick="custOpenInvoiceModal('U24-CUST-2041')" class="w-full inline-flex items-center justify-center gap-1.5 px-4 min-h-[48px] rounded-md bg-light-surface border border-light-outline-variant font-label text-label-md text-light-on-surface hover:border-brand-green">
+          <span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">receipt_long</span>
+          <span>Download Latest GST Invoice / E-Way Bill (DEMO)</span>
+        </button>
+      </section>
+    </div>
+
+    <!-- F. Services Shortcuts + Sponsored Advertisement Banner -->
+    <section id="cust-services" class="scroll-mt-32 flex flex-col gap-4">
+      <div class="p-5 rounded-lg bg-light-surface border border-light-outline-variant flex flex-col gap-3">
+        <div class="flex items-center justify-between gap-2">
+          <h2 class="font-headline text-title-lg text-light-on-surface">Customer Services Shortcuts</h2>
+          <span class="text-label-sm text-light-on-surface-variant">DEMO HUBS &amp; LABS</span>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+          <a id="custTestingLink" href="../services/index.html#testing" class="p-3.5 rounded-md bg-light-surface-container-low border border-light-outline-variant hover:border-brand-green flex items-center gap-3 min-h-[56px]">
+            <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">science</span>
+            <div><p class="font-title text-title-md text-light-on-surface">Product Testing</p><p class="text-label-sm text-light-on-surface-variant">Grade, purity &amp; moisture check</p></div>
+          </a>
+          <a id="custConsultLink" href="../services/index.html#consultants" class="p-3.5 rounded-md bg-light-surface-container-low border border-light-outline-variant hover:border-brand-green flex items-center gap-3 min-h-[56px]">
+            <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">engineering</span>
+            <div><p class="font-title text-title-md text-light-on-surface">Consultant Support</p><p class="text-label-sm text-light-on-surface-variant">Formulation &amp; grade selection</p></div>
+          </a>
+          <a id="custPodcastLink" href="../services/index.html#podcasts" class="p-3.5 rounded-md bg-light-surface-container-low border border-light-outline-variant hover:border-brand-green flex items-center gap-3 min-h-[56px]">
+            <span class="material-symbols-outlined text-[22px] text-light-primary" aria-hidden="true">podcasts</span>
+            <div><p class="font-title text-title-md text-light-on-surface">Factory Podcast (DEMO)</p><p class="text-label-sm text-light-on-surface-variant">Polymer &amp; steel price insights</p></div>
+          </a>
+        </div>
+      </div>
+
+      <!-- Sponsored Ad Card with Shine Effect -->
+      <div id="custSponsoredAd"></div>
+    </section>
+
+  </main>
+
+  <div id="u24-footer"></div>
+
+  <!-- Separate Customer Mobile 5-Tab Bottom Navigation -->
+  <nav id="cust-mobile-nav" aria-label="Customer mobile navigation" class="lg:hidden fixed bottom-0 inset-x-0 z-40 bg-light-surface border-t border-light-outline-variant">
+    <div class="grid grid-cols-5">
+      <a href="#cust-top" onclick="custSetMobileTab(0)" data-cmtab="0" class="cust-mtab flex flex-col items-center justify-center min-h-[56px] gap-0.5 text-light-primary font-label">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">home</span>
+        <span class="text-[11px]">Home</span>
+      </a>
+      <a href="#book-karo" onclick="custSetMobileTab(1)" data-cmtab="1" class="cust-mtab flex flex-col items-center justify-center min-h-[56px] gap-0.5 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">add_box</span>
+        <span class="text-[11px]">Book</span>
+      </a>
+      <a href="#my-bookings" onclick="custSetMobileTab(2)" data-cmtab="2" class="cust-mtab flex flex-col items-center justify-center min-h-[56px] gap-0.5 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">local_shipping</span>
+        <span class="text-[11px]">Bookings</span>
+      </a>
+      <a href="#cust-basket" onclick="custSetMobileTab(3)" data-cmtab="3" class="cust-mtab flex flex-col items-center justify-center min-h-[56px] gap-0.5 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">shopping_basket</span>
+        <span class="text-[11px]">Basket</span>
+      </a>
+      <a href="#cust-payments" onclick="custSetMobileTab(4)" data-cmtab="4" class="cust-mtab flex flex-col items-center justify-center min-h-[56px] gap-0.5 text-light-on-surface-variant">
+        <span class="material-symbols-outlined text-[20px]" aria-hidden="true">person</span>
+        <span class="text-[11px]">Account</span>
+      </a>
+    </div>
+  </nav>
+
+  <!-- Book Shared Truck Space Modal -->
+  <div id="custTruckBookModal" hidden class="fixed inset-0 z-50 bg-black/50 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="w-full max-w-lg rounded-lg bg-light-surface border border-light-outline-variant shadow-2xl p-5 flex flex-col gap-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-2">
+        <div>
+          <span class="px-2 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container text-label-sm">SHARED TRUCK BOOKING (DEMO)</span>
+          <h3 id="truckModalTitle" class="font-headline text-title-lg text-light-on-surface mt-1">Book Space: Jalandhar → Delhi</h3>
+        </div>
+        <button type="button" onclick="custCloseTruckModal()" class="w-10 h-10 rounded-full hover:bg-light-surface-container-low flex items-center justify-center text-light-on-surface-variant" aria-label="Close booking dialog">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+
+      <form id="custTruckModalForm" class="flex flex-col gap-3">
+        <input type="hidden" id="tmTruckId" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="flex flex-col gap-1">
+            <span class="text-label-sm text-light-on-surface-variant">Material Name</span>
+            <input id="tmMaterial" type="text" required value="PVC Resin SG-5" class="min-h-[44px] rounded-md border border-light-outline-variant text-body-md" />
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="text-label-sm text-light-on-surface-variant">Quantity (kg)</span>
+            <input id="tmQty" type="number" min="100" required value="2000" class="min-h-[44px] rounded-md border border-light-outline-variant text-body-md tabular-nums" />
+          </label>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="flex flex-col gap-1">
+            <span class="text-label-sm text-light-on-surface-variant">Pickup City</span>
+            <input id="tmFrom" type="text" required class="min-h-[44px] rounded-md border border-light-outline-variant text-body-md" />
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="text-label-sm text-light-on-surface-variant">Drop City</span>
+            <input id="tmTo" type="text" required class="min-h-[44px] rounded-md border border-light-outline-variant text-body-md" />
+          </label>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="flex flex-col gap-1">
+            <span class="text-label-sm text-light-on-surface-variant">Dispatch Date</span>
+            <input id="tmDate" type="date" required class="min-h-[44px] rounded-md border border-light-outline-variant text-body-md" />
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="text-label-sm text-light-on-surface-variant">Contact Name (DEMO)</span>
+            <input id="tmName" type="text" required value="Rajesh Sharma (DEMO)" class="min-h-[44px] rounded-md border border-light-outline-variant text-body-md" />
+          </label>
+        </div>
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          <label class="flex flex-col gap-1">
+            <span class="text-label-sm text-light-on-surface-variant">WhatsApp Number (DEMO Masked)</span>
+            <input id="tmPhone" type="text" required value="+91 98XXX XX450" class="min-h-[44px] rounded-md border border-light-outline-variant text-body-md" />
+          </label>
+          <label class="flex flex-col gap-1">
+            <span class="text-label-sm text-light-on-surface-variant">GST Invoice Available?</span>
+            <select id="tmGst" class="min-h-[44px] rounded-md border border-light-outline-variant text-body-md">
+              <option value="Yes">Yes — GST Invoice &amp; E-Way Bill</option>
+              <option value="No">Need Bill Support</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="tmCostSummary" class="p-3 rounded-md bg-brand-mint border border-brand-green/25 text-body-sm flex flex-col gap-1"></div>
+
+        <button id="tmConfirmBtn" type="submit" class="w-full min-h-[48px] rounded-md bg-light-primary text-light-on-primary font-label text-label-lg hover:opacity-90">
+          Confirm Booking Request (DEMO)
+        </button>
+      </form>
+
+      <div id="tmSuccessBox" hidden class="p-4 rounded-md bg-brand-mint border border-brand-green/30 flex flex-col gap-3">
+        <div class="flex items-center gap-2 text-light-primary font-headline text-title-md">
+          <span class="material-symbols-outlined" aria-hidden="true">check_circle</span>
+          <span>Booking request sent (DEMO)</span>
+        </div>
+        <p id="tmSuccessSummary" class="text-body-sm text-light-on-surface"></p>
+        <div class="grid grid-cols-3 gap-1.5 text-[11px] font-label">
+          <div class="p-1.5 rounded bg-light-primary-container text-light-on-primary-container flex items-center gap-1"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">check_circle</span><span>Request Sent</span></div>
+          <div class="p-1.5 rounded bg-light-surface border border-light-outline-variant text-light-on-surface-variant flex items-center gap-1"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">radio_button_unchecked</span><span>Confirmed</span></div>
+          <div class="p-1.5 rounded bg-light-surface border border-light-outline-variant text-light-on-surface-variant flex items-center gap-1"><span class="material-symbols-outlined text-[14px]" aria-hidden="true">radio_button_unchecked</span><span>On the Way</span></div>
+        </div>
+        <p class="text-label-sm text-light-on-surface-variant">Added to your My Bookings tracker below.</p>
+        <button type="button" onclick="custCloseTruckModal(true)" class="mt-1 px-4 min-h-[48px] rounded-md bg-light-primary text-light-on-primary font-label text-label-md">
+          View in My Bookings
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- GST Invoice / E-Way Bill DEMO Preview Modal -->
+  <div id="custInvoiceModal" hidden class="fixed inset-0 z-50 bg-black/50 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-lg bg-light-surface border border-light-outline-variant shadow-2xl p-5 flex flex-col gap-4 relative overflow-hidden">
+      <span class="pointer-events-none select-none absolute -right-4 top-8 rotate-12 text-5xl font-headline font-bold text-light-outline-variant/40">DEMO</span>
+      <div class="flex items-center justify-between gap-2 relative z-10">
+        <h3 class="font-headline text-title-lg text-light-on-surface">Tax Invoice &amp; E-Way Bill (DEMO)</h3>
+        <button type="button" onclick="document.getElementById('custInvoiceModal').hidden = true" class="w-10 h-10 rounded-full hover:bg-light-surface-container-low flex items-center justify-center" aria-label="Close invoice preview">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div id="custInvoiceBody" class="relative z-10 p-4 rounded-md bg-light-surface-container-low border border-light-outline-variant text-body-sm flex flex-col gap-2"></div>
+      <button type="button" onclick="custShowToast('Sample GST Invoice previewed (DEMO only — no file saved)'); document.getElementById('custInvoiceModal').hidden = true;" class="relative z-10 w-full min-h-[48px] rounded-md bg-light-primary text-light-on-primary font-label text-label-md">
+        Close DEMO Document
+      </button>
+    </div>
+  </div>
+
+  <!-- Customer Notification Alerts Modal -->
+  <div id="custNotifModal" hidden class="fixed inset-0 z-50 bg-black/50 backdrop-blur-[2px] flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-lg bg-light-surface border border-light-outline-variant shadow-2xl p-5 flex flex-col gap-4">
+      <div class="flex items-center justify-between">
+        <h3 class="font-headline text-title-lg text-light-on-surface">Customer Price &amp; Dispatch Alerts (DEMO)</h3>
+        <button type="button" onclick="document.getElementById('custNotifModal').hidden = true" class="w-10 h-10 rounded-full hover:bg-light-surface-container-low flex items-center justify-center" aria-label="Close alerts">
+          <span class="material-symbols-outlined" aria-hidden="true">close</span>
+        </button>
+      </div>
+      <div id="custNotifList" class="flex flex-col gap-2.5"></div>
+    </div>
+  </div>
+
+  <!-- Toast Banner -->
+  <div id="custToast" hidden class="fixed bottom-20 lg:bottom-6 right-4 left-4 sm:left-auto z-50 sm:max-w-md px-4 py-3 rounded-lg bg-light-on-surface text-light-surface shadow-xl flex items-center justify-between gap-3">
+    <span id="custToastText" class="text-body-sm font-label"></span>
+    <button type="button" onclick="document.getElementById('custToast').hidden = true" class="text-label-sm underline shrink-0">OK</button>
+  </div>
+
+  <script src="../assets/data.js"></script>
+  <script src="../assets/components.js"></script>
+  <script>
+    (function () {
+      var data = window.USEUS24_DATA;
+      var custData = data.customerDashboard;
+      var state = {
+        bookings: custData.bookings.slice(),
+        selectedBookingId: custData.bookings[0].bookingId,
+        filteredTrucks: data.sharedTrucks.slice(),
+        truckQtyById: {},
+        searchQuery: ""
+      };
+      data.sharedTrucks.forEach(function (t) { state.truckQtyById[t.id] = 2000; });
+
+      // Fix role & nav links with u24Url so clean URLs & file URLs both work
+      function bindLinks() {
+        var b = document.getElementById("custBrandLink");
+        if (b) b.href = window.u24Url("/");
+        var d = document.getElementById("switchToDriverLink");
+        if (d) d.href = window.u24Url("/driver-dashboard");
+        var bk = document.getElementById("custTopBasketLink");
+        if (bk) bk.href = window.u24Url("/basket");
+        var bk2 = document.getElementById("custOpenBasketPage");
+        if (bk2) bk2.href = window.u24Url("/basket");
+        var fv = document.getElementById("custTopFavLink");
+        if (fv) fv.href = window.u24Url("/favourites");
+        var fv2 = document.getElementById("custOpenFavPage");
+        if (fv2) fv2.href = window.u24Url("/favourites");
+        var t1 = document.getElementById("custTestingLink");
+        if (t1) t1.href = window.u24Url("/services#testing");
+        var c1 = document.getElementById("custConsultLink");
+        if (c1) c1.href = window.u24Url("/services#consultants");
+        var p1 = document.getElementById("custPodcastLink");
+        if (p1) p1.href = window.u24Url("/services#podcasts");
+      }
+
+      function initBookKaroForms() {
+        var matSelect = document.getElementById("matSelect");
+        matSelect.innerHTML = data.products.map(function (p) {
+          return '<option value="' + p.id + '">' + p.name + " (" + p.grade + ") — ₹" + p.pricePerKg.toFixed(2) + "/kg</option>";
+        }).join("");
+
+        var hubSelect = document.getElementById("hubSelect");
+        hubSelect.innerHTML = custData.sharedHubs.map(function (h) {
+          return '<option value="' + h.id + '">' + h.city + " — " + h.name + "</option>";
+        }).join("");
+
+        var tomorrow = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
+        document.getElementById("truckDateInput").value = tomorrow;
+
+        matSelect.addEventListener("change", updateMaterialCalc);
+        document.getElementById("matQtyInput").addEventListener("input", updateMaterialCalc);
+        document.getElementById("hubMonthsInput").addEventListener("input", updateHubCalc);
+        document.getElementById("tmQty").addEventListener("input", updateTruckModalCost);
+
+        updateMaterialCalc();
+        updateHubCalc();
+      }
+
+      function updateMaterialCalc() {
+        var prodId = document.getElementById("matSelect").value;
+        var p = window.u24GetProduct(prodId) || data.products[0];
+        var qty = Math.max(100, Number(document.getElementById("matQtyInput").value) || 0);
+        var total = Math.round(qty * p.pricePerKg);
+        var adv = Math.round(total * 0.1);
+        document.getElementById("matRateLabel").textContent = "₹" + p.pricePerKg.toFixed(2) + "/kg (SAMPLE)";
+        document.getElementById("matTotalLabel").textContent = window.u24FormatWholeINR(total);
+        document.getElementById("matAdvLabel").textContent = window.u24FormatWholeINR(adv);
+      }
+
+      function updateHubCalc() {
+        var m = Math.max(1, Math.min(24, parseInt(document.getElementById("hubMonthsInput").value, 10) || 1));
+        document.getElementById("hubMonthsText").textContent = String(m);
+        document.getElementById("hubTotalEst").textContent = window.u24FormatWholeINR(m * 10000);
+      }
+
+      window.custAddSelectedToBasket = function () {
+        var prodId = document.getElementById("matSelect").value;
+        var qty = Math.max(100, Number(document.getElementById("matQtyInput").value) || 1000);
+        window.u24Basket.add(prodId, qty);
+        syncCustomerSummary();
+        custShowToast("Added to Product Basket (DEMO). Total in basket: " + window.u24Basket.count());
+      };
+
+      window.custBookSelectedMaterial = function () {
+        var prodId = document.getElementById("matSelect").value;
+        var p = window.u24GetProduct(prodId) || data.products[0];
+        var city = document.getElementById("matCitySelect").value;
+        var qty = Math.max(100, Number(document.getElementById("matQtyInput").value) || 1000);
+        var total = Math.round(qty * p.pricePerKg);
+        var adv = Math.round(total * 0.1);
+        var bal = total - adv;
+        var newId = "U24-CUST-" + String(2045 + state.bookings.length);
+
+        state.bookings.unshift({
+          bookingId: newId,
+          material: p.name + " " + p.grade,
+          qtyKg: qty,
+          route: p.city + " → " + city,
+          truckNumber: "Pending Truck Assign (DEMO)",
+          driverName: "Assigned Soon (DEMO)",
+          driverRating: "4.8",
+          driverPhoneMasked: "+91 98XXX XX210",
+          advancePaid: adv,
+          balanceDue: bal,
+          freightSample: Math.round(qty * 4.2),
+          stageIdx: 0,
+          etaText: "Dispatch slot tomorrow 09:00 AM (DEMO)",
+          dateLabel: "12 Dec 2026"
+        });
+        state.selectedBookingId = newId;
+        renderBookings();
+        custShowToast("Material booked with 10% advance (DEMO): " + newId);
+        document.getElementById("my-bookings").scrollIntoView({ behavior: window.u24IsReducedMotion() ? "auto" : "smooth" });
+      };
+
+      window.custReserveHubSpace = function () {
+        var hubId = document.getElementById("hubSelect").value;
+        var hub = custData.sharedHubs.filter(function (h) { return h.id === hubId; })[0] || custData.sharedHubs[0];
+        var months = Math.max(1, parseInt(document.getElementById("hubMonthsInput").value, 10) || 1);
+        custShowToast("Space reservation sent for " + hub.city + " (" + months + " mo • ₹10,000/mo Plan price — confirm availability DEMO)");
+      };
+
+      window.custQuickTruckRoute = function (fromCity, toCity) {
+        document.getElementById("truckFromInput").value = fromCity;
+        document.getElementById("truckToInput").value = toCity;
+        custFilterTrucks(true);
+      };
+
+      window.custFilterTrucks = function (shouldScroll) {
+        var fromVal = (document.getElementById("truckFromInput").value || "").trim().toLowerCase();
+        var toVal = (document.getElementById("truckToInput").value || "").trim().toLowerCase();
+        var reqQty = Math.max(100, Number(document.getElementById("truckSearchQty").value) || 2000);
+
+        state.filteredTrucks = data.sharedTrucks.filter(function (t) {
+          var matchFrom = !fromVal || t.fromCity.toLowerCase().indexOf(fromVal) !== -1;
+          var matchTo = !toVal || t.toCity.toLowerCase().indexOf(toVal) !== -1;
+          return matchFrom && matchTo;
+        });
+
+        state.filteredTrucks.forEach(function (t) {
+          state.truckQtyById[t.id] = reqQty;
+        });
+
+        var sub = document.getElementById("truckFilterSubtitle");
+        if (fromVal || toVal) {
+          sub.textContent = "Route filter: " + (fromVal || "Any") + " → " + (toVal || "Any") + " • Qty set to " + reqQty.toLocaleString("en-IN") + " kg (SAMPLE rates)";
+        } else {
+          sub.textContent = "Showing all shared routes • Edit kg inside any card to calculate SAMPLE freight";
+        }
+
+        renderTruckList();
+        if (shouldScroll) {
+          document.getElementById("cust-trucks").scrollIntoView({ behavior: window.u24IsReducedMotion() ? "auto" : "smooth" });
+        }
+      };
+
+      window.custResetTruckFilters = function () {
+        document.getElementById("truckFromInput").value = "";
+        document.getElementById("truckToInput").value = "";
+        state.filteredTrucks = data.sharedTrucks.slice();
+        document.getElementById("truckFilterSubtitle").textContent = "Showing all shared routes • Edit kg inside any card to calculate SAMPLE freight";
+        renderTruckList();
+      };
+
+      window.custOpenRouteRequestFeedback = function () {
+        var f = document.getElementById("truckFromInput").value || "Pickup";
+        var t = document.getElementById("truckToInput").value || "Drop";
+        custShowToast("Route request logged for " + f + " → " + t + ". Truck milte hi WhatsApp par bata denge (DEMO).");
+      };
+
+      function renderTruckList() {
+        var list = document.getElementById("custTruckList");
+        var empty = document.getElementById("custTruckEmpty");
+        if (!state.filteredTrucks.length) {
+          list.innerHTML = "";
+          empty.classList.remove("hidden");
+          return;
+        }
+        empty.classList.add("hidden");
+
+        list.innerHTML = state.filteredTrucks.map(function (t) {
+          var q = state.truckQtyById[t.id] || 2000;
+          var freight = Math.round(q * t.freightPerKg);
+          var loading = t.loadingChargeSample || 500;
+          var gst = Math.round((freight + loading) * 0.05);
+          var grand = freight + loading + gst;
+          var adv = Math.round(grand * 0.1);
+          var bal = grand - adv;
+
+          return (
+            '<article class="p-4 sm:p-5 rounded-lg bg-light-surface border border-light-outline-variant flex flex-col gap-3.5 min-w-0">' +
+              '<div class="flex flex-wrap items-start justify-between gap-2">' +
+                '<div class="min-w-0">' +
+                  '<div class="flex flex-wrap items-center gap-1.5">' +
+                    '<h3 class="font-headline text-title-lg text-light-on-surface">' + t.fromCity + ' → ' + t.toCity + '</h3>' +
+                    '<span class="px-2 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container text-label-sm">Verified DEMO</span>' +
+                  '</div>' +
+                  '<p class="text-body-sm text-light-on-surface-variant">' + t.transporterName + ' • ' + t.vehicleType + ' • Departs: ' + t.departureLabel + '</p>' +
+                '</div>' +
+                '<div class="text-right shrink-0">' +
+                  '<span class="block text-label-sm text-light-on-surface-variant">Available Space</span>' +
+                  '<strong class="font-headline text-headline-md text-light-primary">' + t.availableTon + ' Ton</strong>' +
+                '</div>' +
+              '</div>' +
+
+              '<div class="grid grid-cols-3 gap-2 p-3 rounded-md bg-light-surface-container-low border border-light-outline-variant text-center">' +
+                '<div><span class="block text-label-sm text-light-on-surface-variant">Capacity</span><strong class="font-label text-body-md text-light-on-surface">' + t.capacityTon + ' Ton</strong></div>' +
+                '<div><span class="block text-label-sm text-light-on-surface-variant">Loaded</span><strong class="font-label text-body-md text-light-on-surface">' + t.loadedTon + ' Ton</strong></div>' +
+                '<div><span class="block text-label-sm text-light-on-surface-variant">Rate (SAMPLE)</span><strong class="font-label text-body-md text-light-primary tabular-nums">₹' + t.freightPerKg.toFixed(2) + '/kg</strong></div>' +
+              '</div>' +
+
+              '<div class="p-3.5 rounded-md bg-brand-mint border border-brand-green/20 flex flex-col gap-2">' +
+                '<div class="flex flex-wrap items-center justify-between gap-2">' +
+                  '<label class="flex items-center gap-2 text-body-sm text-light-on-surface">' +
+                    '<span class="font-label">Calc Qty (kg):</span>' +
+                    '<input type="number" min="100" step="100" value="' + q + '" oninput="custUpdateTruckQty(\'' + t.id + '\', this.value)" class="w-28 min-h-[40px] rounded-md border border-light-outline-variant bg-light-surface px-2.5 text-body-md tabular-nums" />' +
+                  '</label>' +
+                  '<div class="text-right">' +
+                    '<span class="block text-label-sm text-light-on-surface-variant">Base Freight (' + q.toLocaleString("en-IN") + ' kg × ₹' + t.freightPerKg.toFixed(2) + ')</span>' +
+                    '<strong id="freightVal-' + t.id + '" class="font-headline text-title-md text-light-primary tabular-nums">' + window.u24FormatWholeINR(freight) + ' SAMPLE</strong>' +
+                  '</div>' +
+                '</div>' +
+                '<div id="freightBreakdown-' + t.id + '" class="flex flex-wrap items-center justify-between gap-2 text-label-sm text-light-on-surface-variant pt-1.5 border-t border-brand-green/20">' +
+                  '<span>Loading: ' + window.u24FormatWholeINR(loading) + ' + GST 5% GTA: ' + window.u24FormatWholeINR(gst) + ' SAMPLE</span>' +
+                  '<span>Total: <strong>' + window.u24FormatWholeINR(grand) + '</strong> • Adv 10%: <strong>' + window.u24FormatWholeINR(adv) + '</strong> • Bal: <strong>' + window.u24FormatWholeINR(bal) + '</strong></span>' +
+                '</div>' +
+              '</div>' +
+
+              '<button type="button" onclick="custOpenTruckModal(\'' + t.id + '\')" class="w-full min-h-[48px] rounded-md bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-90 flex items-center justify-center gap-1.5 u24-btn-press">' +
+                '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">book_online</span>' +
+                '<span>Book Space (' + t.fromCity + ' → ' + t.toCity + ')</span>' +
+              '</button>' +
+            '</article>'
+          );
+        }).join("");
+      }
+
+      window.custUpdateTruckQty = function (truckId, val) {
+        var t = data.sharedTrucks.filter(function (x) { return x.id === truckId; })[0];
+        if (!t) return;
+        var q = Math.max(100, Number(val) || 0);
+        state.truckQtyById[truckId] = q;
+        var freight = Math.round(q * t.freightPerKg);
+        var loading = t.loadingChargeSample || 500;
+        var gst = Math.round((freight + loading) * 0.05);
+        var grand = freight + loading + gst;
+        var adv = Math.round(grand * 0.1);
+        var bal = grand - adv;
+        var fv = document.getElementById("freightVal-" + truckId);
+        var fb = document.getElementById("freightBreakdown-" + truckId);
+        if (fv) fv.textContent = window.u24FormatWholeINR(freight) + " SAMPLE";
+        if (fb) {
+          fb.innerHTML =
+            '<span>Loading: ' + window.u24FormatWholeINR(loading) + ' + GST 5% GTA: ' + window.u24FormatWholeINR(gst) + ' SAMPLE</span>' +
+            '<span>Total: <strong>' + window.u24FormatWholeINR(grand) + '</strong> • Adv 10%: <strong>' + window.u24FormatWholeINR(adv) + '</strong> • Bal: <strong>' + window.u24FormatWholeINR(bal) + '</strong></span>';
+        }
+      };
+
+      function findAnyTruck(tid) {
+        var rList = (data.routeSearchDemo && data.routeSearchDemo.routeTrucks) || [];
+        return (
+          data.sharedTrucks.filter(function (x) { return x.id === tid; })[0] ||
+          rList.filter(function (x) { return x.id === tid; })[0] ||
+          data.sharedTrucks[0]
+        );
+      }
+
+      window.custOpenTruckModal = function (truckId, overrideOpts) {
+        var t = findAnyTruck(truckId);
+        var opts = overrideOpts || {};
+        var q = Math.max(100, Number(opts.qtyKg || state.truckQtyById[t.id] || 2000));
+        var from = opts.fromCity || t.fromCity;
+        var to = opts.toCity || t.toCity;
+        var mat = opts.material || "PVC Resin SG-5";
+        var dt = opts.dateStr || new Date(Date.now() + 86400000).toISOString().slice(0, 10);
+
+        document.getElementById("tmTruckId").value = t.id;
+        document.getElementById("truckModalTitle").textContent = "Book Space: " + from + " → " + to + " (DEMO)";
+        document.getElementById("tmMaterial").value = mat;
+        document.getElementById("tmQty").value = q;
+        document.getElementById("tmFrom").value = from;
+        document.getElementById("tmTo").value = to;
+        document.getElementById("tmDate").value = dt;
+        document.getElementById("custTruckModalForm").hidden = false;
+        document.getElementById("tmSuccessBox").hidden = true;
+        updateTruckModalCost();
+        document.getElementById("custTruckBookModal").hidden = false;
+      };
+
+      function updateTruckModalCost() {
+        var tid = document.getElementById("tmTruckId").value;
+        var t = findAnyTruck(tid);
+        var q = Math.max(100, Number(document.getElementById("tmQty").value) || 0);
+        var freight = Math.round(q * t.freightPerKg);
+        var loading = t.loadingChargeSample || 500;
+        var gst = Math.round((freight + loading) * 0.05);
+        var grand = freight + loading + gst;
+        var adv = Math.round(grand * 0.1);
+        var bal = grand - adv;
+        document.getElementById("tmCostSummary").innerHTML =
+          '<div class="flex justify-between"><span>Freight (' + q.toLocaleString("en-IN") + ' kg × ₹' + t.freightPerKg.toFixed(2) + '):</span><strong>' + window.u24FormatWholeINR(freight) + ' SAMPLE</strong></div>' +
+          '<div class="flex justify-between"><span>Loading + GST 5% GTA (SAMPLE):</span><strong>' + window.u24FormatWholeINR(loading + gst) + '</strong></div>' +
+          '<div class="flex justify-between pt-1 border-t border-brand-green/20 text-light-primary"><span>10% Booking Advance:</span><strong>' + window.u24FormatWholeINR(adv) + ' SAMPLE</strong></div>' +
+          '<div class="flex justify-between text-light-on-surface"><span>Balance on Delivery:</span><strong>' + window.u24FormatWholeINR(bal) + ' SAMPLE</strong></div>';
+      }
+
+      document.getElementById("custTruckModalForm").addEventListener("submit", function (e) {
+        e.preventDefault();
+        var tid = document.getElementById("tmTruckId").value;
+        var t = findAnyTruck(tid);
+        var qty = Math.max(100, Number(document.getElementById("tmQty").value) || 2000);
+        var mat = document.getElementById("tmMaterial").value || "PVC Resin SG-5";
+        var from = document.getElementById("tmFrom").value || t.fromCity;
+        var to = document.getElementById("tmTo").value || t.toCity;
+        var freight = Math.round(qty * t.freightPerKg);
+        var loading = t.loadingChargeSample || 500;
+        var gst = Math.round((freight + loading) * 0.05);
+        var grand = freight + loading + gst;
+        var adv = Math.round(grand * 0.1);
+        var bal = grand - adv;
+        var bookingId = "U24-CUST-" + String(2045 + state.bookings.length);
+
+        state.bookings.unshift({
+          bookingId: bookingId,
+          material: mat + " (Shared Truck)",
+          qtyKg: qty,
+          route: from + " → " + to,
+          truckNumber: "PB-10-DEMO-" + String(10 + state.bookings.length),
+          driverName: "Ramesh Kumar (DEMO)",
+          driverRating: "4.8",
+          driverPhoneMasked: "+91 98XXX XX210",
+          advancePaid: adv,
+          balanceDue: bal,
+          freightSample: freight,
+          stageIdx: 0,
+          etaText: t.departureLabel + " • Assigned Truck (DEMO)",
+          dateLabel: "12 Dec 2026"
+        });
+        state.selectedBookingId = bookingId;
+        renderBookings();
+
+        document.getElementById("custTruckModalForm").hidden = true;
+        document.getElementById("tmSuccessBox").hidden = false;
+        document.getElementById("tmSuccessSummary").textContent =
+          "ID: " + bookingId + " • " + mat + " (" + qty.toLocaleString("en-IN") + " kg) • " + from + " → " + to + " • Freight " + window.u24FormatWholeINR(freight) + " SAMPLE.";
+      });
+
+      window.custCloseTruckModal = function (scrollToBookings) {
+        document.getElementById("custTruckBookModal").hidden = true;
+        if (scrollToBookings) {
+          document.getElementById("my-bookings").scrollIntoView({ behavior: window.u24IsReducedMotion() ? "auto" : "smooth" });
+        }
+      };
+
+      function renderBookings() {
+        var countEl = document.getElementById("custTopBookingCount");
+        if (countEl) countEl.textContent = String(state.bookings.length);
+
+        var active = state.bookings.filter(function (b) { return b.bookingId === state.selectedBookingId; })[0] || state.bookings[0];
+        if (active) updateLiveTrackingPanel(active);
+
+        var wrap = document.getElementById("custBookingsList");
+        wrap.innerHTML = state.bookings.map(function (b) {
+          var stages = custData.bookingStages;
+          var currentStage = b.cancelled ? "Cancelled (DEMO)" : stages[b.stageIdx] || stages[0];
+          var isSel = active && active.bookingId === b.bookingId;
+
+          return (
+            '<article class="p-4 sm:p-5 rounded-lg bg-light-surface border ' + (isSel ? "border-brand-green shadow-sm" : "border-light-outline-variant") + ' flex flex-col gap-3.5 min-w-0">' +
+              '<div class="flex flex-wrap items-start justify-between gap-2">' +
+                '<div class="min-w-0">' +
+                  '<div class="flex flex-wrap items-center gap-2">' +
+                    '<span class="font-mono text-label-sm px-2 py-0.5 rounded bg-light-surface-container text-light-on-surface">' + b.bookingId + ' (DEMO)</span>' +
+                    '<span class="px-2.5 py-0.5 rounded-full ' + (b.cancelled ? "bg-red-100 text-red-800" : "bg-light-primary-container text-light-on-primary-container") + ' text-label-sm font-label">' + currentStage + '</span>' +
+                  '</div>' +
+                  '<h3 class="font-headline text-title-lg text-light-on-surface mt-1.5">' + b.material + ' • ' + b.qtyKg.toLocaleString("en-IN") + ' kg</h3>' +
+                  '<p class="text-body-sm text-light-on-surface-variant">Route: <strong class="text-light-on-surface">' + b.route + '</strong> • ' + b.etaText + '</p>' +
+                '</div>' +
+                '<button type="button" onclick="custSelectTracking(\'' + b.bookingId + '\')" class="px-3 min-h-[40px] rounded-md border border-light-outline-variant text-label-sm font-label text-light-primary hover:bg-light-primary-container shrink-0">' +
+                  (isSel ? "Tracking Active" : "Track Route") +
+                '</button>' +
+              '</div>' +
+
+              '<!-- 6-Stage Tracker -->' +
+              '<div class="grid grid-cols-2 sm:grid-cols-6 gap-1.5 pt-1">' +
+                stages.map(function (st, idx) {
+                  var done = !b.cancelled && idx <= b.stageIdx;
+                  return (
+                    '<div class="p-2 rounded-md border ' + (done ? "bg-light-primary-container/60 border-brand-green/40 text-light-on-primary-container" : "bg-light-surface-container-low border-light-outline-variant text-light-on-surface-variant") + ' flex items-center gap-1 text-[11px] font-label">' +
+                      '<span class="material-symbols-outlined text-[14px] shrink-0" aria-hidden="true">' + (done ? "check_circle" : "radio_button_unchecked") + '</span>' +
+                      '<span class="truncate">' + st + '</span>' +
+                    '</div>'
+                  );
+                }).join("") +
+              '</div>' +
+
+              '<!-- Driver & Advance/Balance Strip -->' +
+              '<div class="grid grid-cols-1 sm:grid-cols-2 gap-3 p-3 rounded-md bg-light-surface-container-low border border-light-outline-variant text-body-sm">' +
+                '<div class="flex flex-col gap-0.5 min-w-0">' +
+                  '<span class="text-label-sm text-light-on-surface-variant">Assigned Truck &amp; Driver (DEMO)</span>' +
+                  '<strong class="text-light-on-surface truncate">' + b.driverName + ' (' + b.driverRating + ' ★)</strong>' +
+                  '<span class="text-label-sm text-light-on-surface-variant">Truck: ' + b.truckNumber + ' • Mob: ' + b.driverPhoneMasked + '</span>' +
+                '</div>' +
+                '<div class="flex flex-col sm:items-end gap-0.5">' +
+                  '<span class="text-label-sm text-light-on-surface-variant">Payment Summary (SAMPLE)</span>' +
+                  '<span>Adv Paid: <strong class="text-light-primary tabular-nums">' + window.u24FormatWholeINR(b.advancePaid) + '</strong></span>' +
+                  '<span>Balance Due: <strong class="text-light-on-surface tabular-nums">' + window.u24FormatWholeINR(b.balanceDue) + '</strong></span>' +
+                '</div>' +
+              '</div>' +
+
+              '<!-- Actions Row (48px mobile-safe) -->' +
+              '<div class="grid grid-cols-2 sm:flex sm:flex-wrap gap-2">' +
+                '<button type="button" onclick="custShowToast(\'Simulated DEMO call to ' + b.driverName + ' (' + b.driverPhoneMasked + ')\')" class="min-h-[48px] px-3.5 rounded-md bg-light-primary text-light-on-primary font-label text-label-md inline-flex items-center justify-center gap-1.5 hover:opacity-90">' +
+                  '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">call</span>' +
+                  '<span>Call Driver (DEMO)</span>' +
+                '</button>' +
+                '<a href="' + window.u24WhatsappUrl("Booking update for " + b.bookingId + " (" + b.route + ")") + '" target="_blank" rel="noopener noreferrer" class="min-h-[48px] px-3.5 rounded-md bg-brand-mint border border-brand-green/30 text-light-on-primary-container font-label text-label-md inline-flex items-center justify-center gap-1.5">' +
+                  '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">chat</span>' +
+                  '<span>WhatsApp</span>' +
+                '</a>' +
+                '<button type="button" onclick="custOpenInvoiceModal(\'' + b.bookingId + '\')" class="min-h-[48px] px-3.5 rounded-md bg-light-surface border border-light-outline-variant text-label-md font-label text-light-on-surface hover:border-brand-green inline-flex items-center justify-center gap-1.5">' +
+                  '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">receipt_long</span>' +
+                  '<span>Invoice (DEMO)</span>' +
+                '</button>' +
+                '<button type="button" onclick="custRescheduleBooking(\'' + b.bookingId + '\')" class="min-h-[48px] px-3 rounded-md bg-light-surface border border-light-outline-variant text-label-md text-light-on-surface hover:border-brand-green">Reschedule</button>' +
+                '<button type="button" onclick="custCancelBooking(\'' + b.bookingId + '\')" class="col-span-2 sm:col-span-1 min-h-[48px] px-3 rounded-md bg-light-surface border border-red-200 text-label-md text-light-error hover:bg-red-50">Cancel</button>' +
+              '</div>' +
+            '</article>'
+          );
+        }).join("");
+      }
+
+      window.custSelectTracking = function (bookingId) {
+        state.selectedBookingId = bookingId;
+        renderBookings();
+      };
+
+      function updateLiveTrackingPanel(b) {
+        var stages = custData.bookingStages;
+        document.getElementById("trackTitle").textContent = b.material + " • " + b.qtyKg.toLocaleString("en-IN") + " kg";
+        document.getElementById("trackSubtitle").textContent = "ID: " + b.bookingId + " • " + b.etaText;
+        document.getElementById("trackStageBadge").textContent = b.cancelled ? "Cancelled" : (stages[b.stageIdx] || stages[0]);
+
+        var parts = b.route.split("→").map(function (s) { return s.trim(); });
+        var first = parts[0] || "Origin";
+        var last = parts[parts.length - 1] || "Destination";
+        document.getElementById("trackStop1Title").textContent = "1. Pickup — " + first;
+        document.getElementById("trackStop2Title").textContent = "2. Shared Transit Hub — " + (parts.length > 2 ? parts[1] : "Ludhiana");
+        document.getElementById("trackStop3Title").textContent = "3. Delivery Drop — " + last;
+
+        var coords = [
+          "translate(38, 66)",
+          "translate(95, 42)",
+          "translate(140, 44)",
+          "translate(182, 50)",
+          "translate(245, 42)",
+          "translate(308, 32)"
+        ];
+        var pin = document.getElementById("custMovingTruckPin");
+        if (pin) pin.setAttribute("transform", coords[b.stageIdx] || coords[0]);
+      }
+
+      window.custRescheduleBooking = function (bookingId) {
+        state.bookings = state.bookings.map(function (b) {
+          if (b.bookingId !== bookingId) return b;
+          b.etaText = "Rescheduled Tomorrow 11:00 AM (DEMO)";
+          return b;
+        });
+        renderBookings();
+        custShowToast("Booking " + bookingId + " slot rescheduled (DEMO).");
+      };
+
+      window.custCancelBooking = function (bookingId) {
+        state.bookings = state.bookings.map(function (b) {
+          if (b.bookingId !== bookingId) return b;
+          b.cancelled = true;
+          b.etaText = "Booking cancelled in DEMO mode";
+          return b;
+        });
+        renderBookings();
+        custShowToast("Booking " + bookingId + " marked cancelled (DEMO).");
+      };
+
+      window.custOpenInvoiceModal = function (bookingId) {
+        var b = state.bookings.filter(function (x) { return x.bookingId === bookingId; })[0] || state.bookings[0];
+        document.getElementById("custInvoiceBody").innerHTML =
+          '<p><strong>Booking ID:</strong> ' + b.bookingId + ' (DEMO)</p>' +
+          '<p><strong>Buyer:</strong> ' + custData.customer.company + '</p>' +
+          '<p><strong>Material:</strong> ' + b.material + ' (' + b.qtyKg.toLocaleString("en-IN") + ' kg)</p>' +
+          '<p><strong>Route &amp; Vehicle:</strong> ' + b.route + ' • ' + b.truckNumber + '</p>' +
+          '<p><strong>Advance Paid:</strong> ' + window.u24FormatWholeINR(b.advancePaid) + ' SAMPLE</p>' +
+          '<p><strong>Balance Due:</strong> ' + window.u24FormatWholeINR(b.balanceDue) + ' SAMPLE</p>' +
+          '<p class="text-label-sm text-light-on-surface-variant pt-2 border-t border-light-outline-variant">Sample tax document only — not a real GST invoice or payment receipt.</p>';
+        document.getElementById("custInvoiceModal").hidden = false;
+      };
+
+      window.custOpenNotifModal = function () {
+        var list = document.getElementById("custNotifList");
+        list.innerHTML = data.sampleNotifications.slice(0, 3).map(function (n) {
+          return (
+            '<div class="p-3 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-1">' +
+              '<div class="flex items-center justify-between gap-2">' +
+                '<strong class="text-body-sm text-light-on-surface">' + n.title + '</strong>' +
+                '<span class="px-2 py-0.5 rounded-full bg-light-surface text-label-sm text-light-on-surface-variant">DEMO</span>' +
+              '</div>' +
+              '<p class="text-body-sm text-light-on-surface-variant">' + n.body + '</p>' +
+            '</div>'
+          );
+        }).join("");
+        document.getElementById("custNotifModal").hidden = false;
+      };
+
+      // Google-Maps Type Route Search + Autocomplete + Map Result + Sorted Trucks
+      var routeDemo = data.routeSearchDemo || { places: [], recentSearches: [], routeMeta: {}, routeTrucks: [] };
+      var routeState = {
+        qtyUnit: "kg",
+        activeSort: "best",
+        swapped: false,
+        resultOpen: false,
+        currentFrom: "",
+        currentTo: "",
+        reqKg: 2000,
+        matchedTrucks: [],
+        skelTimer: null
+      };
+
+      function escapeHtml(str) {
+        return String(str || "").replace(/[&<>"']/g, function (m) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", "\"": "&quot;", "'": "&#39;" }[m];
+        });
+      }
+
+      function highlightMatch(text, query) {
+        var safeText = escapeHtml(text);
+        if (!query) return safeText;
+        var idx = text.toLowerCase().indexOf(query.toLowerCase());
+        if (idx === -1) return safeText;
+        var before = escapeHtml(text.slice(0, idx));
+        var mid = escapeHtml(text.slice(idx, idx + query.length));
+        var after = escapeHtml(text.slice(idx + query.length));
+        return before + '<mark class="bg-light-primary-container text-light-on-primary-container font-semibold rounded-sm">' + mid + "</mark>" + after;
+      }
+
+      function normalizeCityKey(raw) {
+        var s = String(raw || "").trim().toLowerCase();
+        if (s.indexOf("delhi") !== -1) return "delhi";
+        if (s.indexOf("jalandhar") !== -1) return "jalandhar";
+        if (s.indexOf("ludhiana") !== -1) return "ludhiana";
+        if (s.indexOf("jaipur") !== -1) return "jaipur";
+        if (s.indexOf("ahmedabad") !== -1) return "ahmedabad";
+        if (s.indexOf("mumbai") !== -1) return "mumbai";
+        if (s.indexOf("raipur") !== -1) return "raipur";
+        return s.split(",")[0].trim();
+      }
+
+      function setupRouteAutocomplete(inputId, dropdownId, clearId) {
+        var input = document.getElementById(inputId);
+        var dropdown = document.getElementById(dropdownId);
+        var clearBtn = document.getElementById(clearId);
+        if (!input || !dropdown) return;
+
+        var activeIndex = -1;
+        var currentOptions = [];
+
+        function syncClear() {
+          if (clearBtn) clearBtn.hidden = !input.value.trim();
+        }
+
+        function closeDropdown() {
+          dropdown.hidden = true;
+          input.setAttribute("aria-expanded", "false");
+          activeIndex = -1;
+        }
+
+        function pickValue(val, pairedToVal) {
+          input.value = val;
+          syncClear();
+          closeDropdown();
+          if (pairedToVal && inputId === "routePickupInput") {
+            var delIn = document.getElementById("routeDeliveryInput");
+            var delClr = document.getElementById("routeDeliveryClearBtn");
+            if (delIn) delIn.value = pairedToVal;
+            if (delClr) delClr.hidden = false;
+          }
+        }
+
+        function renderOptions() {
+          var q = (input.value || "").trim();
+          var qLower = q.toLowerCase();
+          syncClear();
+          activeIndex = -1;
+
+          if (!q) {
+            var html = '<div class="p-2.5 border-b border-light-outline-variant bg-light-surface-container-low text-label-sm font-label text-light-on-surface-variant">Recent &amp; Popular Cities (DEMO)</div>';
+            currentOptions = [];
+            routeDemo.recentSearches.forEach(function (r, idx) {
+              currentOptions.push({ kind: "recent", name: r.from, to: r.to });
+              html +=
+                '<button type="button" data-opt-idx="' + idx + '" class="route-dd-opt w-full text-left px-3.5 min-h-[48px] flex items-center justify-between gap-2 hover:bg-brand-mint border-b border-light-outline-variant/60 text-body-md">' +
+                  '<span class="flex items-center gap-2 min-w-0"><span class="material-symbols-outlined text-[18px] text-light-on-surface-variant" aria-hidden="true">history</span><strong class="truncate text-light-on-surface">' + escapeHtml(r.label) + '</strong></span>' +
+                  '<span class="text-label-sm text-light-primary shrink-0">Recent</span>' +
+                "</button>";
+            });
+            var pop = routeDemo.places.filter(function (p) { return p.popular; }).slice(0, 4);
+            pop.forEach(function (p) {
+              var idx = currentOptions.length;
+              currentOptions.push({ kind: "place", name: p.name });
+              html +=
+                '<button type="button" data-opt-idx="' + idx + '" class="route-dd-opt w-full text-left px-3.5 min-h-[48px] flex items-center justify-between gap-2 hover:bg-brand-mint border-b border-light-outline-variant/60 text-body-md">' +
+                  '<span class="flex items-center gap-2 min-w-0"><span class="material-symbols-outlined text-[18px] text-light-primary" aria-hidden="true">location_on</span><span class="truncate text-light-on-surface font-medium">' + escapeHtml(p.name) + '</span></span>' +
+                  '<span class="text-label-sm text-light-on-surface-variant shrink-0">' + escapeHtml(p.state) + "</span>" +
+                "</button>";
+            });
+            dropdown.innerHTML = html;
+          } else {
+            var starts = [];
+            var contains = [];
+            routeDemo.places.forEach(function (p) {
+              var nL = p.name.toLowerCase();
+              var hay = (p.name + " " + p.state + " " + p.area).toLowerCase();
+              if (nL.indexOf(qLower) === 0) starts.push(p);
+              else if (hay.indexOf(qLower) !== -1) contains.push(p);
+            });
+            var matches = starts.concat(contains);
+            currentOptions = matches.map(function (p) { return { kind: "place", name: p.name }; });
+
+            if (!matches.length) {
+              var popList = ["Delhi", "Jalandhar", "Ludhiana", "Jaipur", "Ahmedabad", "Mumbai"];
+              dropdown.innerHTML =
+                '<div class="p-4 flex flex-col gap-3">' +
+                  '<p class="text-body-md font-label text-light-on-surface">Ye jagah nahi mili, dusra naam try karo</p>' +
+                  '<div class="flex flex-wrap gap-1.5">' +
+                    popList.map(function (city) {
+                      return '<button type="button" data-pop-city="' + city + '" class="px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-sm text-light-on-surface hover:border-brand-green min-h-[38px]">' + city + "</button>";
+                    }).join("") +
+                  "</div>" +
+                "</div>";
+            } else {
+              dropdown.innerHTML = matches.map(function (p, idx) {
+                return (
+                  '<button type="button" data-opt-idx="' + idx + '" class="route-dd-opt w-full text-left px-3.5 min-h-[52px] py-2 flex items-center justify-between gap-2 hover:bg-brand-mint border-b border-light-outline-variant/60">' +
+                    '<span class="flex items-start gap-2.5 min-w-0">' +
+                      '<span class="material-symbols-outlined text-[18px] text-light-primary mt-0.5 shrink-0" aria-hidden="true">location_on</span>' +
+                      '<span class="flex flex-col min-w-0">' +
+                        '<span class="text-body-md font-medium text-light-on-surface truncate">' + highlightMatch(p.name, q) + "</span>" +
+                        '<span class="text-label-sm text-light-on-surface-variant truncate">' + highlightMatch(p.area, q) + "</span>" +
+                      "</span>" +
+                    "</span>" +
+                    '<span class="text-label-sm text-light-on-surface-variant shrink-0">' + highlightMatch(p.state, q) + "</span>" +
+                  "</button>"
+                );
+              }).join("");
+            }
+          }
+
+          dropdown.querySelectorAll("[data-opt-idx]").forEach(function (btn) {
+            btn.addEventListener("mousedown", function (e) {
+              e.preventDefault();
+              var opt = currentOptions[Number(btn.getAttribute("data-opt-idx"))];
+              if (opt) pickValue(opt.name, opt.to);
+            });
+          });
+          dropdown.querySelectorAll("[data-pop-city]").forEach(function (btn) {
+            btn.addEventListener("mousedown", function (e) {
+              e.preventDefault();
+              pickValue(btn.getAttribute("data-pop-city"));
+            });
+          });
+
+          dropdown.hidden = false;
+          input.setAttribute("aria-expanded", "true");
+        }
+
+        function highlightActiveRow() {
+          var rows = dropdown.querySelectorAll(".route-dd-opt");
+          rows.forEach(function (r, idx) {
+            r.classList.toggle("bg-brand-mint", idx === activeIndex);
+          });
+          if (rows[activeIndex]) rows[activeIndex].scrollIntoView({ block: "nearest" });
+        }
+
+        input.addEventListener("focus", renderOptions);
+        input.addEventListener("input", renderOptions);
+        input.addEventListener("blur", function () {
+          setTimeout(closeDropdown, 150);
+        });
+
+        input.addEventListener("keydown", function (e) {
+          if (dropdown.hidden && (e.key === "ArrowDown" || e.key === "ArrowUp")) {
+            renderOptions();
+            return;
+          }
+          if (e.key === "Escape") {
+            closeDropdown();
+            return;
+          }
+          if (e.key === "ArrowDown" && currentOptions.length) {
+            e.preventDefault();
+            activeIndex = (activeIndex + 1) % currentOptions.length;
+            highlightActiveRow();
+          } else if (e.key === "ArrowUp" && currentOptions.length) {
+            e.preventDefault();
+            activeIndex = activeIndex <= 0 ? currentOptions.length - 1 : activeIndex - 1;
+            highlightActiveRow();
+          } else if (e.key === "Enter" && !dropdown.hidden && currentOptions.length) {
+            var chosenIdx = activeIndex >= 0 ? activeIndex : 0;
+            var opt = currentOptions[chosenIdx];
+            if (opt) {
+              e.preventDefault();
+              pickValue(opt.name, opt.to);
+            }
+          }
+        });
+      }
+
+      window.custClearPoint = function (role) {
+        var inEl = document.getElementById(role === "pickup" ? "routePickupInput" : "routeDeliveryInput");
+        var clrEl = document.getElementById(role === "pickup" ? "routePickupClearBtn" : "routeDeliveryClearBtn");
+        if (inEl) {
+          inEl.value = "";
+          inEl.focus();
+        }
+        if (clrEl) clrEl.hidden = true;
+      };
+
+      function closeAllRouteDropdowns() {
+        var d1 = document.getElementById("routePickupDropdown");
+        var d2 = document.getElementById("routeDeliveryDropdown");
+        var i1 = document.getElementById("routePickupInput");
+        var i2 = document.getElementById("routeDeliveryInput");
+        if (d1) d1.hidden = true;
+        if (d2) d2.hidden = true;
+        if (i1) i1.setAttribute("aria-expanded", "false");
+        if (i2) i2.setAttribute("aria-expanded", "false");
+      }
+
+      window.custUseCurrentLocation = function () {
+        closeAllRouteDropdowns();
+        var pk = document.getElementById("routePickupInput");
+        var clr = document.getElementById("routePickupClearBtn");
+        if (pk) {
+          pk.value = "Jalandhar";
+          pk.classList.remove("u24-swap-flash");
+          void pk.offsetWidth;
+          pk.classList.add("u24-swap-flash");
+        }
+        if (clr) clr.hidden = false;
+        custShowToast("Current location set to Jalandhar (DEMO — real GPS in live product).");
+      };
+
+      window.custSwapRoutePoints = function () {
+        closeAllRouteDropdowns();
+        var pk = document.getElementById("routePickupInput");
+        var dl = document.getElementById("routeDeliveryInput");
+        var btn = document.getElementById("routeSwapBtn");
+        if (!pk || !dl) return;
+        var tmp = pk.value;
+        pk.value = dl.value;
+        dl.value = tmp;
+
+        document.getElementById("routePickupClearBtn").hidden = !pk.value.trim();
+        document.getElementById("routeDeliveryClearBtn").hidden = !dl.value.trim();
+
+        routeState.swapped = !routeState.swapped;
+        if (btn) btn.classList.toggle("is-swapped", routeState.swapped);
+
+        [pk, dl].forEach(function (el) {
+          el.classList.remove("u24-swap-flash");
+          void el.offsetWidth;
+          el.classList.add("u24-swap-flash");
+        });
+      };
+
+      window.custSwapAndRerunRoute = function () {
+        custSwapRoutePoints();
+        custRunRouteSearch(false);
+      };
+
+      window.custEditRouteInputs = function () {
+        var pk = document.getElementById("routePickupInput");
+        document.getElementById("custRouteSearchCard").scrollIntoView({ behavior: window.u24IsReducedMotion() ? "auto" : "smooth" });
+        if (pk) pk.focus();
+      };
+
+      window.custClearRouteResult = function () {
+        routeState.resultOpen = false;
+        document.getElementById("custRouteResultWrap").hidden = true;
+        document.getElementById("routePickupInput").value = "";
+        document.getElementById("routeDeliveryInput").value = "";
+        document.getElementById("routePickupClearBtn").hidden = true;
+        document.getElementById("routeDeliveryClearBtn").hidden = true;
+        document.getElementById("routePickupInput").focus();
+      };
+
+      window.custSetQtyUnit = function (unit) {
+        var qtyInput = document.getElementById("routeQtyInput");
+        var kgBtn = document.getElementById("unitKgBtn");
+        var tonBtn = document.getElementById("unitTonBtn");
+        var val = Number(qtyInput.value) || 0;
+        if (routeState.qtyUnit !== unit) {
+          if (unit === "tonne" && val >= 100) {
+            qtyInput.value = String(Number((val / 1000).toFixed(2)));
+          } else if (unit === "kg" && val > 0 && val < 100) {
+            qtyInput.value = String(Math.round(val * 1000));
+          }
+          routeState.qtyUnit = unit;
+        }
+        kgBtn.className = unit === "kg"
+          ? "px-3 min-h-[38px] rounded bg-light-primary text-light-on-primary text-label-md font-label"
+          : "px-3 min-h-[38px] rounded text-light-on-surface-variant text-label-md font-label hover:text-light-on-surface";
+        tonBtn.className = unit === "tonne"
+          ? "px-2.5 min-h-[38px] rounded bg-light-primary text-light-on-primary text-label-md font-label"
+          : "px-2.5 min-h-[38px] rounded text-light-on-surface-variant text-label-md font-label hover:text-light-on-surface";
+        if (routeState.resultOpen) {
+          routeState.reqKg = getEnteredWeightKg();
+          custRenderRouteTrucks();
+        }
+      };
+
+      function getEnteredWeightKg() {
+        var raw = Math.max(0.1, Number(document.getElementById("routeQtyInput").value) || 2000);
+        return routeState.qtyUnit === "tonne" ? Math.round(raw * 1000) : Math.round(raw);
+      }
+
+      window.custSelectTrendingRoute = function (fromCity, toCity) {
+        closeAllRouteDropdowns();
+        var pk = document.getElementById("routePickupInput");
+        var dl = document.getElementById("routeDeliveryInput");
+        pk.value = fromCity;
+        dl.value = toCity;
+        document.getElementById("routePickupClearBtn").hidden = false;
+        document.getElementById("routeDeliveryClearBtn").hidden = false;
+        [pk, dl].forEach(function (el) {
+          el.classList.remove("u24-swap-flash");
+          void el.offsetWidth;
+          el.classList.add("u24-swap-flash");
+        });
+      };
+
+      window.custSelectAndRunRoute = function (fromCity, toCity) {
+        custSelectTrendingRoute(fromCity, toCity);
+        custRunRouteSearch(true);
+      };
+
+      window.custSortRouteTrucks = function (sortKey) {
+        routeState.activeSort = sortKey;
+        document.querySelectorAll(".route-sort-btn").forEach(function (btn) {
+          var isAct = btn.getAttribute("data-rsort") === sortKey;
+          btn.className = isAct
+            ? "route-sort-btn px-3 min-h-[40px] rounded-full bg-light-primary text-light-on-primary text-label-sm font-label"
+            : "route-sort-btn px-3 min-h-[40px] rounded-full bg-light-surface border border-light-outline-variant text-light-on-surface text-label-sm font-label hover:border-brand-green";
+        });
+        custRenderRouteTrucks();
+      };
+
+      window.custRunRouteSearch = function (instantFlag) {
+        closeAllRouteDropdowns();
+        var fromRaw = (document.getElementById("routePickupInput").value || "").trim();
+        var toRaw = (document.getElementById("routeDeliveryInput").value || "").trim();
+        if (!fromRaw || !toRaw) {
+          custShowToast("Pickup aur Delivery dono cities likho.");
+          document.getElementById(!fromRaw ? "routePickupInput" : "routeDeliveryInput").focus();
+          return;
+        }
+
+        routeState.currentFrom = fromRaw;
+        routeState.currentTo = toRaw;
+        routeState.reqKg = getEnteredWeightKg();
+        routeState.resultOpen = true;
+
+        var fromKey = normalizeCityKey(fromRaw);
+        var toKey = normalizeCityKey(toRaw);
+        var meta = (routeDemo.routeMeta && routeDemo.routeMeta[fromKey + "|" + toKey]) || {
+          distanceKm: 410,
+          durationText: "9–11 hours",
+          viaHighway: "NH Corridor",
+          tollNote: "Approx highway toll & loading charges extra (SAMPLE)",
+          stops: ["Mid-Hub 1", "Mid-Hub 2"]
+        };
+
+        routeState.matchedTrucks = (routeDemo.routeTrucks || []).filter(function (t) {
+          return normalizeCityKey(t.fromCity) === fromKey && normalizeCityKey(t.toCity) === toKey;
+        });
+
+        // Sync SVG Map Pins & Summary Bar
+        document.getElementById("mapPickupLabel").textContent = fromRaw;
+        document.getElementById("mapDeliveryLabel").textContent = toRaw;
+        document.getElementById("mapStop1Label").textContent = (meta.stops && meta.stops[0]) || "Transit 1";
+        document.getElementById("mapStop2Label").textContent = (meta.stops && meta.stops[1]) || "Transit 2";
+        document.getElementById("mapCorridorBadge").textContent = fromRaw + " → " + toRaw + " (" + meta.viaHighway + ")";
+
+        document.getElementById("resRouteTitle").textContent = fromRaw + " → " + toRaw;
+        document.getElementById("resDistanceBadge").textContent = meta.distanceKm + " km DEMO";
+        document.getElementById("resDurationBadge").textContent = meta.durationText;
+        document.getElementById("resHighwayBadge").textContent = "via " + meta.viaHighway;
+        document.getElementById("resTollNote").textContent = meta.tollNote;
+
+        var wrap = document.getElementById("custRouteResultWrap");
+        var skel = document.getElementById("custRouteResultSkel");
+        var content = document.getElementById("custRouteResultContent");
+        wrap.hidden = false;
+
+        clearTimeout(routeState.skelTimer);
+        if (instantFlag || (window.u24IsReducedMotion && window.u24IsReducedMotion())) {
+          skel.hidden = true;
+          content.hidden = false;
+          custRenderRouteTrucks();
+        } else {
+          skel.hidden = false;
+          content.hidden = true;
+          routeState.skelTimer = setTimeout(function () {
+            skel.hidden = true;
+            content.hidden = false;
+            var animPath = document.getElementById("routeAnimPath");
+            if (animPath) {
+              animPath.classList.remove("u24-route-line-anim");
+              void animPath.offsetWidth;
+              animPath.classList.add("u24-route-line-anim");
+            }
+            custRenderRouteTrucks();
+          }, 600);
+        }
+      };
+
+      function getSortedRouteTrucks() {
+        var arr = routeState.matchedTrucks.slice();
+        if (routeState.activeSort === "cheapest") {
+          arr.sort(function (a, b) { return a.freightPerKg - b.freightPerKg; });
+        } else if (routeState.activeSort === "fastest") {
+          arr.sort(function (a, b) { return a.depSortHours - b.depSortHours; });
+        } else if (routeState.activeSort === "space") {
+          arr.sort(function (a, b) { return b.availableTon - a.availableTon; });
+        } else {
+          arr.sort(function (a, b) { return (b.bestMatchDefault ? 1 : 0) - (a.bestMatchDefault ? 1 : 0); });
+        }
+        return arr;
+      }
+
+      window.custRenderRouteTrucks = function () {
+        var reqKg = routeState.reqKg || getEnteredWeightKg();
+        var reqTon = Number((reqKg / 1000).toFixed(2));
+        var matName = document.getElementById("routeMaterialSelect").value || "PVC Resin";
+        var sorted = getSortedRouteTrucks();
+
+        document.getElementById("routeTruckCountHeading").textContent =
+          "Is route par available truck (" + sorted.length + ")";
+        document.getElementById("routeTruckQuerySub").textContent =
+          "Auto-calculated SAMPLE freight for " + reqKg.toLocaleString("en-IN") + " kg (" + reqTon + " ton) • Material: " + matName;
+
+        var listEl = document.getElementById("routeTruckCardsList");
+        var emptyEl = document.getElementById("routeTruckEmptyState");
+        if (!sorted.length) {
+          listEl.innerHTML = "";
+          emptyEl.hidden = false;
+          return;
+        }
+        emptyEl.hidden = true;
+
+        listEl.innerHTML = sorted.map(function (t, idx) {
+          var isBest = idx === 0;
+          var freight = Math.round(reqKg * t.freightPerKg);
+          var tooHeavy = reqTon > t.availableTon;
+          var nextFit = sorted.filter(function (x) { return x.id !== t.id && x.availableTon >= reqTon; })[0];
+
+          return (
+            '<article style="--stagger:' + idx + '" class="u24-route-card-enter p-4 rounded-lg bg-light-surface ' + (isBest ? "border-2 border-brand-green shadow-sm" : "border border-light-outline-variant") + ' flex flex-col justify-between gap-3.5 min-w-0">' +
+              '<div class="flex flex-col gap-3 min-w-0">' +
+                '<div class="flex items-start justify-between gap-2">' +
+                  '<div class="min-w-0 flex-1">' +
+                    '<div class="flex flex-wrap items-center gap-1.5">' +
+                      '<h4 class="font-headline text-title-md text-light-on-surface">' + t.fromCity + " → " + t.toCity + "</h4>" +
+                      (isBest ? '<span class="px-2 py-0.5 rounded-full bg-light-primary text-light-on-primary text-[11px] font-label">Best Match</span>' : "") +
+                      '<span class="px-2 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container text-[11px] font-label">DEMO Verified</span>' +
+                    "</div>" +
+                    '<p class="text-label-sm text-light-on-surface-variant mt-0.5">' + t.transporterName + " • " + t.departureLabel + "</p>" +
+                  "</div>" +
+                  '<div class="text-right shrink-0">' +
+                    '<span class="block text-[11px] text-light-on-surface-variant">Available</span>' +
+                    '<strong class="font-headline text-headline-md text-light-primary leading-none whitespace-nowrap">' + t.availableTon + " ton</strong>" +
+                  "</div>" +
+                "</div>" +
+
+                '<div class="grid grid-cols-3 gap-1.5 p-2.5 rounded-md bg-light-surface-container-low border border-light-outline-variant text-center">' +
+                  '<div><span class="block text-[11px] text-light-on-surface-variant">Capacity</span><strong class="font-label text-body-sm">' + t.capacityTon + " ton</strong></div>" +
+                  '<div><span class="block text-[11px] text-light-on-surface-variant">Loaded</span><strong class="font-label text-body-sm">' + t.loadedTon + " ton</strong></div>" +
+                  '<div><span class="block text-[11px] text-light-on-surface-variant">Rate SAMPLE</span><strong class="font-label text-body-sm text-light-primary tabular-nums">₹' + t.freightPerKg.toFixed(2) + "/kg</strong></div>" +
+                "</div>" +
+
+                '<div class="p-3 rounded-md bg-brand-mint border border-brand-green/25 flex items-center justify-between gap-2">' +
+                  '<span class="text-label-sm text-light-on-surface">' + reqKg.toLocaleString("en-IN") + " kg × ₹" + t.freightPerKg.toFixed(2) + "</span>" +
+                  '<strong class="font-headline text-title-md text-light-primary tabular-nums">' + window.u24FormatWholeINR(freight) + " SAMPLE</strong>" +
+                "</div>" +
+
+                '<p class="text-label-sm text-light-on-surface-variant flex items-start gap-1.5">' +
+                  '<span class="material-symbols-outlined text-[16px] text-brand-amber shrink-0 mt-0.5" aria-hidden="true">pin_drop</span>' +
+                  '<span>Shared stops (load/unload): <strong class="text-light-on-surface">' + (t.sharedStops || []).join(", ") + "</strong></span>" +
+                "</p>" +
+
+                (tooHeavy
+                  ? '<div class="p-2.5 rounded-md bg-amber-50 border border-amber-300 text-amber-950 text-label-sm flex flex-col gap-1">' +
+                      "<span>Is truck mein sirf <strong>" + t.availableTon + " ton</strong> jagah hai, aapka material <strong>" + reqTon + " ton</strong> hai</span>" +
+                      (nextFit ? '<span class="text-amber-800">Suggested: <strong>' + nextFit.transporterName + " (" + nextFit.availableTon + " ton available)</strong></span>" : "") +
+                    "</div>"
+                  : "") +
+              "</div>" +
+
+              '<button type="button" onclick="custBookFromRouteResult(\'' + t.id + '\')" class="w-full min-h-[48px] rounded-md bg-light-primary text-light-on-primary font-label text-label-md hover:opacity-90 flex items-center justify-center gap-1.5 u24-btn-press">' +
+                '<span class="material-symbols-outlined text-[18px]" aria-hidden="true">book_online</span>' +
+                "<span>Book Space</span>" +
+              "</button>" +
+            "</article>"
+          );
+        }).join("");
+      };
+
+      window.custBookFromRouteResult = function (truckId) {
+        var reqKg = routeState.reqKg || getEnteredWeightKg();
+        var matName = document.getElementById("routeMaterialSelect").value || "PVC Resin";
+        var dtVal = document.getElementById("routeDateInput").value;
+        window.custOpenTruckModal(truckId, {
+          qtyKg: reqKg,
+          material: matName,
+          fromCity: routeState.currentFrom || undefined,
+          toCity: routeState.currentTo || undefined,
+          dateStr: dtVal
+        });
+      };
+
+      window.custSubmitEmptyRouteRequest = function () {
+        var f = routeState.currentFrom || "Pickup";
+        var t = routeState.currentTo || "Delivery";
+        custShowToast("Request submitted for " + f + " → " + t + ". Truck milte hi WhatsApp par bata denge (DEMO).");
+      };
+
+      document.getElementById("routeQtyInput").addEventListener("input", function () {
+        if (routeState.resultOpen) {
+          routeState.reqKg = getEnteredWeightKg();
+          custRenderRouteTrucks();
+        }
+      });
+
+      document.getElementById("routeMaterialSelect").addEventListener("change", function () {
+        if (routeState.resultOpen) {
+          custRenderRouteTrucks();
+        }
+      });
+
+      document.getElementById("custRouteSearchCard").addEventListener("submit", function (e) {
+        e.preventDefault();
+        custRunRouteSearch(false);
+      });
+
+      setupRouteAutocomplete("routePickupInput", "routePickupDropdown", "routePickupClearBtn");
+      setupRouteAutocomplete("routeDeliveryInput", "routeDeliveryDropdown", "routeDeliveryClearBtn");
+      var tomorrowDate = new Date(Date.now() + 86400000).toISOString().slice(0, 10);
+      var rDateEl = document.getElementById("routeDateInput");
+      if (rDateEl) rDateEl.value = tomorrowDate;
+
+      // Desktop 250ms Sliding Pill & Mobile Bottom Tab Helpers
+      window.custSlideNav = function (idx, el) {
+        var pill = document.getElementById("cust-nav-pill");
+        var nav = document.getElementById("cust-desktop-nav");
+        if (pill && nav && el) {
+          var navRect = nav.getBoundingClientRect();
+          var elRect = el.getBoundingClientRect();
+          pill.style.width = Math.round(elRect.width) + "px";
+          pill.style.transform = "translateX(" + Math.round(elRect.left - navRect.left - 4) + "px)";
+        }
+        document.querySelectorAll(".cust-nav-item").forEach(function (item, i) {
+          item.classList.toggle("text-light-on-primary-container", i === idx);
+          item.classList.toggle("text-light-on-surface-variant", i !== idx);
+        });
+      };
+
+      window.custSetMobileTab = function (idx) {
+        document.querySelectorAll(".cust-mtab").forEach(function (tab, i) {
+          tab.classList.toggle("text-light-primary", i === idx);
+          tab.classList.toggle("font-label", i === idx);
+          tab.classList.toggle("text-light-on-surface-variant", i !== idx);
+        });
+      };
+
+      var toastTimer = null;
+      window.custShowToast = function (msg) {
+        var el = document.getElementById("custToast");
+        document.getElementById("custToastText").textContent = msg;
+        el.hidden = false;
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () { el.hidden = true; }, 4200);
+      };
+
+      function syncCustomerSummary() {
+        window.u24SyncBadges();
+        var sum = window.u24Basket.calcSummary();
+        document.getElementById("custBasketItemsNum").textContent = String(window.u24Basket.get().length);
+        document.getElementById("custBasketTotalText").textContent = window.u24FormatWholeINR(sum.grandTotal) + " total est. (SAMPLE)";
+        document.getElementById("custFavItemsNum").textContent = String(window.u24Favs.getIds().length);
+      }
+
+      function init() {
+        bindLinks();
+        initBookKaroForms();
+        renderTruckList();
+        renderBookings();
+        syncCustomerSummary();
+        if (window.u24RenderSponsoredBanner) {
+          window.u24RenderSponsoredBanner("custSponsoredAd", "home");
+        }
+        // Align desktop pill to Home item initially
+        var firstItem = document.querySelector(".cust-nav-item");
+        if (firstItem) window.custSlideNav(0, firstItem);
+
+        // Dismiss skeleton smoothly
+        var skel = document.getElementById("custSkeleton");
+        if (skel) {
+          if (window.u24IsReducedMotion && window.u24IsReducedMotion()) {
+            skel.hidden = true;
+          } else {
+            setTimeout(function () {
+              skel.classList.add("is-fading-out");
+              setTimeout(function () { skel.hidden = true; }, 210);
+            }, 180);
+          }
+        }
+      }
+
+      if (document.readyState === "loading") {
+        document.addEventListener("DOMContentLoaded", init);
+      } else {
+        init();
+      }
+    })();
+  </script>
+</body>
+</html>

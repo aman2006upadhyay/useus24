@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en" data-root=".">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Useus24 — Raw Material Exchange (Desktop)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="assets/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body data-nav="home" class="min-h-screen bg-light-surface text-light-on-surface font-body antialiased selection:bg-light-primary-container selection:text-light-on-primary-container">
+  <script>
+    if (!window.matchMedia || !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+      document.body.classList.add("u24-anim-ready");
+    }
+  </script>
+
+  <div id="u24-header"></div>
+
+  <main class="max-w-7xl mx-auto px-4 lg:px-6 py-6 lg:py-8 flex flex-col gap-10 lg:gap-12">
+
+    <!-- 1. Hero (12-column split on desktop, stacked on mobile) with matching zero-CLS Skeleton Overlay -->
+    <section id="hero-section" class="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
+      <div class="lg:col-span-7 relative">
+        <div class="flex flex-col gap-4">
+          <div class="u24-hero-seq u24-hero-head flex flex-col gap-4">
+            <div class="inline-flex items-center gap-2 self-start px-3 py-1 rounded-full bg-light-surface-container-low border border-light-outline-variant">
+              <span class="w-2 h-2 rounded-full bg-brand-green"></span>
+              <span class="text-label-md text-light-on-surface-variant">Physical Raw Materials Only • India B2B</span>
+            </div>
+            <h1 class="font-headline text-display-lg-mobile lg:text-display-lg text-light-on-surface">
+              Raw material kharido, becho, book karo
+            </h1>
+          </div>
+
+          <div class="u24-hero-seq u24-hero-ctas flex flex-col gap-3 pt-1">
+            <div class="flex flex-wrap items-center gap-3">
+              <a id="heroGetStarted" href="/market" class="u24-pressable inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-light-primary text-light-on-primary font-label hover:opacity-90">
+                <span class="text-label-lg">Get Started</span>
+              </a>
+              <a href="#market-watch" class="u24-pressable inline-flex items-center justify-center gap-2 px-6 py-3 rounded-md bg-light-surface text-light-on-surface border border-light-outline-variant font-label hover:bg-light-surface-container-low">
+                <span class="text-label-lg">See rates</span>
+              </a>
+            </div>
+            <p class="text-label-sm text-light-on-surface-variant">
+              All displayed rates are marked <span class="font-label text-light-on-surface">SAMPLE</span> for demonstration • Updated 10:42 AM IST
+            </p>
+          </div>
+        </div>
+
+        <div id="heroTextSkeleton" class="u24-skel-layer absolute inset-0 z-10 bg-light-surface flex flex-col justify-center gap-4 pointer-events-none" aria-hidden="true">
+          <div class="w-60 h-7 rounded-full u24-skel-bar"></div>
+          <div class="flex flex-col gap-2.5">
+            <div class="w-11/12 h-9 lg:h-12 rounded-md u24-skel-bar"></div>
+            <div class="w-7/12 h-9 lg:h-12 rounded-md u24-skel-bar"></div>
+          </div>
+          <div class="flex items-center gap-3 pt-1">
+            <div class="w-32 h-11 rounded-md u24-skel-bar"></div>
+            <div class="w-28 h-11 rounded-md u24-skel-bar"></div>
+          </div>
+          <div class="w-72 h-4 rounded u24-skel-bar"></div>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5 relative">
+        <div class="u24-hero-img-seq rounded-lg bg-white border border-light-outline-variant overflow-hidden h-64 lg:h-80">
+          <img src="assets/images/hero-exchange.jpg" alt="Indian factory owner checking live Useus24 prices beside steel coils, TMT bars, and stacked sacks" class="w-full h-full object-cover object-center" />
+        </div>
+        <div id="heroImgSkeleton" class="u24-skel-layer absolute inset-0 z-10 rounded-lg bg-light-surface border border-light-outline-variant p-2 pointer-events-none" aria-hidden="true">
+          <div class="w-full h-full rounded-md u24-skel-bar"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Single Sponsored / Advertisement Wide Banner (DEMO) above Today's Reference Rates -->
+    <div id="sponsoredHomeAd" class="u24-reveal"></div>
+
+    <!-- 2. Ticker Pill Cards (7-column desktop row) -->
+    <section id="today-rates-section" aria-label="Material rate ticker" class="flex flex-col gap-3">
+      <div class="flex items-center justify-between">
+        <h2 class="font-headline text-title-lg text-light-on-surface">Today's Reference Rates</h2>
+        <span class="px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant border border-light-outline-variant text-label-sm">SAMPLE</span>
+      </div>
+      <div class="relative">
+        <div id="referenceTickerGrid" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-3 items-stretch"></div>
+        <div id="tickerSkeletonGrid" class="u24-skel-layer absolute inset-0 z-10 bg-light-surface grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-7 gap-3 items-stretch pointer-events-none" aria-hidden="true">
+          <div class="p-3 rounded-md bg-light-surface border border-light-outline-variant flex flex-col justify-between gap-2"><div class="flex justify-between"><div class="w-8 h-8 rounded-sm u24-skel-bar"></div><div class="w-12 h-4 rounded-full u24-skel-bar"></div></div><div class="flex flex-col gap-1.5"><div class="w-20 h-4 rounded u24-skel-bar"></div><div class="w-24 h-3 rounded u24-skel-bar"></div></div><div class="w-full h-6 rounded u24-skel-bar"></div></div>
+          <div class="p-3 rounded-md bg-light-surface border border-light-outline-variant flex flex-col justify-between gap-2"><div class="flex justify-between"><div class="w-8 h-8 rounded-sm u24-skel-bar"></div><div class="w-12 h-4 rounded-full u24-skel-bar"></div></div><div class="flex flex-col gap-1.5"><div class="w-20 h-4 rounded u24-skel-bar"></div><div class="w-24 h-3 rounded u24-skel-bar"></div></div><div class="w-full h-6 rounded u24-skel-bar"></div></div>
+          <div class="p-3 rounded-md bg-light-surface border border-light-outline-variant flex flex-col justify-between gap-2"><div class="flex justify-between"><div class="w-8 h-8 rounded-sm u24-skel-bar"></div><div class="w-12 h-4 rounded-full u24-skel-bar"></div></div><div class="flex flex-col gap-1.5"><div class="w-20 h-4 rounded u24-skel-bar"></div><div class="w-24 h-3 rounded u24-skel-bar"></div></div><div class="w-full h-6 rounded u24-skel-bar"></div></div>
+          <div class="p-3 rounded-md bg-light-surface border border-light-outline-variant flex flex-col justify-between gap-2"><div class="flex justify-between"><div class="w-8 h-8 rounded-sm u24-skel-bar"></div><div class="w-12 h-4 rounded-full u24-skel-bar"></div></div><div class="flex flex-col gap-1.5"><div class="w-20 h-4 rounded u24-skel-bar"></div><div class="w-24 h-3 rounded u24-skel-bar"></div></div><div class="w-full h-6 rounded u24-skel-bar"></div></div>
+          <div class="p-3 rounded-md bg-light-surface border border-light-outline-variant flex flex-col justify-between gap-2"><div class="flex justify-between"><div class="w-8 h-8 rounded-sm u24-skel-bar"></div><div class="w-12 h-4 rounded-full u24-skel-bar"></div></div><div class="flex flex-col gap-1.5"><div class="w-20 h-4 rounded u24-skel-bar"></div><div class="w-24 h-3 rounded u24-skel-bar"></div></div><div class="w-full h-6 rounded u24-skel-bar"></div></div>
+          <div class="p-3 rounded-md bg-light-surface border border-light-outline-variant flex flex-col justify-between gap-2"><div class="flex justify-between"><div class="w-8 h-8 rounded-sm u24-skel-bar"></div><div class="w-12 h-4 rounded-full u24-skel-bar"></div></div><div class="flex flex-col gap-1.5"><div class="w-20 h-4 rounded u24-skel-bar"></div><div class="w-24 h-3 rounded u24-skel-bar"></div></div><div class="w-full h-6 rounded u24-skel-bar"></div></div>
+          <div class="p-3 rounded-md bg-light-surface border border-light-outline-variant flex flex-col justify-between gap-2"><div class="flex justify-between"><div class="w-8 h-8 rounded-sm u24-skel-bar"></div><div class="w-12 h-4 rounded-full u24-skel-bar"></div></div><div class="flex flex-col gap-1.5"><div class="w-20 h-4 rounded u24-skel-bar"></div><div class="w-24 h-3 rounded u24-skel-bar"></div></div><div class="w-full h-6 rounded u24-skel-bar"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Details Section: 3 Light-Grey Rounded Panels -->
+    <section id="details" class="u24-reveal grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
+      <article class="u24-card-hover p-5 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-4">
+        <div class="flex flex-col gap-1.5">
+          <h3 class="font-headline text-title-lg text-light-on-surface">Buy, Book, Sell</h3>
+          <p class="text-body-sm text-light-on-surface-variant">Spot dispatch, 10% advance rate booking, or list surplus factory stock.</p>
+        </div>
+        <div class="w-24 h-24 shrink-0 rounded-md bg-white border border-light-outline-variant overflow-hidden flex items-center justify-center">
+          <img src="assets/images/buy-book-sell.jpg" alt="Buy, book, or sell physical raw materials on Useus24" class="w-full h-full object-contain scale-125" />
+        </div>
+      </article>
+
+      <article class="u24-card-hover p-5 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-4">
+        <div class="flex flex-col gap-1.5">
+          <h3 class="font-headline text-title-lg text-light-on-surface">Verified Suppliers &amp; GST</h3>
+          <p class="text-body-sm text-light-on-surface-variant">Every mill and trader is GSTIN-checked with proper tax invoices.</p>
+        </div>
+        <div class="w-24 h-24 shrink-0 rounded-md bg-white border border-light-outline-variant overflow-hidden flex items-center justify-center">
+          <img src="assets/images/verified-gst.jpg" alt="Verified supplier GST tax invoice and compliance shield" class="w-full h-full object-contain scale-125" />
+        </div>
+      </article>
+
+      <article class="u24-card-hover p-5 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex items-center justify-between gap-4">
+        <div class="flex flex-col gap-1.5">
+          <h3 class="font-headline text-title-lg text-light-on-surface">Track Delivery Safely</h3>
+          <p class="text-body-sm text-light-on-surface-variant">Escrow-protected payments with live dispatch and e-way bill tracking.</p>
+        </div>
+        <div class="w-24 h-24 shrink-0 rounded-md bg-white border border-light-outline-variant overflow-hidden flex items-center justify-center">
+          <img src="assets/images/track-delivery.jpg" alt="Escrow-protected delivery truck carrying steel coils and sacks" class="w-full h-full object-contain scale-125" />
+        </div>
+      </article>
+    </section>
+
+    <!-- 3b. Services Grid (Shared Truck live + Services hub) -->
+    <section id="services-section" class="u24-reveal flex flex-col gap-3">
+      <div class="flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2">
+          <h2 class="font-headline text-title-lg text-light-on-surface">Services</h2>
+          <span class="px-2 py-0.5 rounded-full bg-light-surface-container text-label-sm text-light-on-surface-variant">DEMO</span>
+        </div>
+        <a data-route href="/services" class="text-label-md text-light-primary hover:underline">All Services →</a>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 items-stretch">
+        <article id="homeSharedTruckCard" class="u24-card-hover md:col-span-2 p-5 rounded-lg bg-light-surface border border-brand-green flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div class="flex items-center gap-4 min-w-0">
+            <div class="w-16 h-16 sm:w-20 sm:h-20 shrink-0 rounded-md bg-white border border-light-outline-variant overflow-hidden flex items-center justify-center">
+              <img src="assets/images/track-delivery.jpg" alt="Logistics Shared Truck space booking" class="w-full h-full object-contain scale-110" />
+            </div>
+            <div class="min-w-0">
+              <div class="flex flex-wrap items-center gap-1.5 mb-1">
+                <span class="px-2 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container text-label-sm font-label">LOGISTICS</span>
+                <span class="px-2 py-0.5 rounded-full bg-light-surface-container text-label-sm text-light-on-surface-variant">SAMPLE FREIGHT</span>
+              </div>
+              <h3 class="font-headline text-title-lg text-light-on-surface">Logistics — Shared Truck</h3>
+              <p class="text-body-sm text-light-on-surface-variant">Khali truck space book karo, per-kg bhada</p>
+            </div>
+          </div>
+          <a data-route href="/shared-truck" class="u24-pressable w-full sm:w-auto shrink-0 px-5 py-2.5 rounded-md bg-light-primary text-light-on-primary text-center text-label-lg hover:opacity-90">Find Truck Space</a>
+        </article>
+
+        <article class="u24-card-hover p-5 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col justify-between gap-3">
+          <div>
+            <span class="inline-block px-2 py-0.5 rounded-full bg-light-surface border border-light-outline-variant text-label-sm text-light-on-surface-variant mb-1.5">TRADE SUPPORT</span>
+            <h3 class="font-headline text-title-md text-light-on-surface">Quality, Storage &amp; Trade Desk</h3>
+            <p class="text-body-sm text-light-on-surface-variant mt-0.5">Lab testing, hub space &amp; sales tools opening in next steps.</p>
+          </div>
+          <a data-route href="/services" class="text-label-md text-light-primary hover:underline">Explore Services Hub →</a>
+        </article>
+      </div>
+    </section>
+
+    <!-- 3c. Separate Role Entry Cards (Customer Dashboard vs Driver Dashboard DEMO) -->
+    <section id="roleEntrySection" class="u24-reveal grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
+      <article class="u24-card-hover p-5 lg:p-6 rounded-lg bg-light-surface border border-brand-green flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="flex flex-col gap-1">
+          <span class="self-start px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container text-label-sm font-label">FOR FACTORY BUYERS • DEMO</span>
+          <h2 class="font-headline text-title-lg text-light-on-surface">Customer Dashboard — material book karo</h2>
+          <p class="text-body-sm text-light-on-surface-variant">Book materials, shared truck space &amp; hub storage, and track your live dispatch.</p>
+        </div>
+        <a data-route href="/customer-dashboard" class="u24-pressable w-full sm:w-auto shrink-0 px-5 py-3 rounded-md bg-light-primary text-light-on-primary text-center text-label-lg hover:opacity-90">Customer Dashboard</a>
+      </article>
+
+      <article class="u24-card-hover p-5 lg:p-6 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="flex flex-col gap-1">
+          <span class="self-start px-2.5 py-0.5 rounded-full bg-light-surface border border-light-outline-variant text-label-sm text-light-on-surface-variant font-label">FOR TRANSPORT PARTNERS • DEMO</span>
+          <h2 class="font-headline text-title-lg text-light-on-surface">Driver Dashboard — ride accept karo</h2>
+          <p class="text-body-sm text-light-on-surface-variant">Manage pickup/shared stops, post khali truck space &amp; accept nearby loads.</p>
+        </div>
+        <a data-route href="/driver-dashboard" class="u24-pressable w-full sm:w-auto shrink-0 px-5 py-3 rounded-md bg-light-inverse-surface text-light-inverse-on-surface text-center text-label-lg hover:opacity-90">Driver Dashboard</a>
+      </article>
+    </section>
+
+    <!-- 4. Graph + Top Suppliers Side by Side -->
+    <section class="u24-reveal grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+      <article class="lg:col-span-7 p-5 lg:p-6 rounded-lg bg-light-surface border border-light-outline-variant flex flex-col justify-between gap-4">
+        <div class="flex items-start justify-between gap-2">
+          <div>
+            <div class="flex items-center gap-2">
+              <h2 class="font-headline text-title-lg text-light-on-surface">PVC Resin SG-5</h2>
+              <span class="px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant text-label-sm">SAMPLE</span>
+            </div>
+            <p class="text-body-sm text-light-on-surface-variant">Ex-Works Mumbai • Updated 10:42 AM</p>
+          </div>
+          <div class="text-right">
+            <p id="home-chart-price" class="font-headline text-headline-md text-light-on-surface tabular-nums">₹84.50/kg</p>
+            <p id="home-chart-date" class="text-label-md text-light-primary tabular-nums">+1.20% (7D)</p>
+          </div>
+        </div>
+
+        <div class="relative w-full h-44 lg:h-48 py-2">
+          <svg id="home-chart-svg" viewBox="0 0 600 160" class="w-full h-full overflow-visible" aria-label="PVC Resin SG-5 sample price chart">
+            <path id="home-chart-path" d="M 0 120 L 75 110 L 150 118 L 225 92 L 300 96 L 375 70 L 450 76 L 525 48 L 600 36" fill="none" stroke="#16A34A" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path>
+            <circle id="home-chart-dot" cx="600" cy="36" r="5" fill="#16A34A" stroke="#FFFFFF" stroke-width="2"></circle>
+          </svg>
+        </div>
+
+        <div class="flex items-center justify-between gap-2 pt-2 border-t border-light-outline-variant flex-wrap">
+          <div class="flex items-center gap-2" role="group" aria-label="Chart time range">
+            <button type="button" onclick="setHomeChart('7D', this)" class="home-range-btn px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container text-label-md tabular-nums">7D</button>
+            <button type="button" onclick="setHomeChart('30D', this)" class="home-range-btn px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant text-label-md tabular-nums">30D</button>
+            <button type="button" onclick="setHomeChart('90D', this)" class="home-range-btn px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant text-label-md tabular-nums">90D</button>
+          </div>
+          <a id="fullChartLink" href="/product?id=pvc-resin-sg5" class="text-label-md text-light-primary hover:underline">Full chart &amp; calculator →</a>
+        </div>
+      </article>
+
+      <article id="topSuppliersCard" class="lg:col-span-5 p-5 lg:p-6 rounded-lg bg-light-surface border border-light-outline-variant flex flex-col gap-4">
+        <div class="flex items-center justify-between">
+          <h2 class="font-headline text-title-lg text-light-on-surface">Top Suppliers</h2>
+          <span class="px-2 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant text-label-sm">DEMO</span>
+        </div>
+        <div id="homeTopSuppliersList" class="divide-y divide-light-outline-variant"></div>
+      </article>
+    </section>
+
+    <!-- 5. Market Watch Card (Hidden automatically when empty) -->
+    <section id="market-watch" class="u24-reveal p-5 lg:p-6 rounded-lg bg-light-surface border border-light-outline-variant flex flex-col gap-4">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div>
+          <h2 class="font-headline text-headline-md text-light-on-surface">Market Watch</h2>
+          <p class="text-body-sm text-light-on-surface-variant">Physical raw material rates • All prices SAMPLE • Updated 10:42 AM</p>
+        </div>
+        <button type="button" onclick="toggleWatchSkeleton()" class="px-3.5 py-1.5 rounded-md border border-light-outline-variant text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low">
+          Preview Skeleton Loading
+        </button>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Material categories">
+        <button type="button" onclick="filterMarketWatch('All', this)" class="mw-chip px-3.5 py-1.5 rounded-full bg-light-primary-container text-light-on-primary-container border border-brand-green text-label-md">All</button>
+        <button type="button" onclick="filterMarketWatch('Polymers', this)" class="mw-chip px-3.5 py-1.5 rounded-full bg-light-surface text-light-on-surface-variant border border-light-outline-variant text-label-md">Polymers</button>
+        <button type="button" onclick="filterMarketWatch('Additives', this)" class="mw-chip px-3.5 py-1.5 rounded-full bg-light-surface text-light-on-surface-variant border border-light-outline-variant text-label-md">Additives</button>
+        <button type="button" onclick="filterMarketWatch('Chemicals', this)" class="mw-chip px-3.5 py-1.5 rounded-full bg-light-surface text-light-on-surface-variant border border-light-outline-variant text-label-md">Chemicals</button>
+        <button type="button" onclick="filterMarketWatch('Minerals', this)" class="mw-chip px-3.5 py-1.5 rounded-full bg-light-surface text-light-on-surface-variant border border-light-outline-variant text-label-md">Minerals</button>
+        <button type="button" onclick="filterMarketWatch('Natural Rubber', this)" class="mw-chip px-3.5 py-1.5 rounded-full bg-light-surface text-light-on-surface-variant border border-light-outline-variant text-label-md">Natural Rubber</button>
+        <button type="button" onclick="filterMarketWatch('PVC Scrap', this)" class="mw-chip px-3.5 py-1.5 rounded-full bg-light-surface text-light-on-surface-variant border border-light-outline-variant text-label-md">PVC Scrap</button>
+      </div>
+
+      <div id="mw-rows" class="divide-y divide-light-outline-variant"></div>
+
+      <div id="mw-skeleton" hidden class="divide-y divide-light-outline-variant animate-pulse">
+        <div class="py-3.5 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3"><div class="w-10 h-10 rounded-md bg-light-surface-container"></div><div class="flex flex-col gap-1.5"><div class="w-40 h-4 rounded bg-light-surface-container"></div><div class="w-28 h-3 rounded bg-light-surface-container"></div></div></div>
+          <div class="flex items-center gap-6"><div class="flex flex-col items-end gap-1.5"><div class="w-20 h-4 rounded bg-light-surface-container"></div><div class="w-12 h-3 rounded bg-light-surface-container"></div></div><div class="w-14 h-8 rounded-md bg-light-surface-container"></div></div>
+        </div>
+        <div class="py-3.5 flex items-center justify-between gap-4">
+          <div class="flex items-center gap-3"><div class="w-10 h-10 rounded-md bg-light-surface-container"></div><div class="flex flex-col gap-1.5"><div class="w-44 h-4 rounded bg-light-surface-container"></div><div class="w-32 h-3 rounded bg-light-surface-container"></div></div></div>
+          <div class="flex items-center gap-6"><div class="flex flex-col items-end gap-1.5"><div class="w-20 h-4 rounded bg-light-surface-container"></div><div class="w-12 h-3 rounded bg-light-surface-container"></div></div><div class="w-14 h-8 rounded-md bg-light-surface-container"></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Empty Market Fallback Notice -->
+    <section id="emptyMarketFallback" hidden class="p-6 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-4">
+      <div class="flex flex-wrap items-center justify-between gap-4">
+        <div class="flex items-center gap-4 min-w-0">
+          <img src="assets/images/search-empty.jpg" alt="Inspecting warehouse raw material inventory" class="w-20 h-20 object-contain bg-white rounded-md border border-light-outline-variant p-1 shrink-0" />
+          <div>
+            <h2 class="font-headline text-title-lg text-light-on-surface">Market Watch is empty — Verified Top Suppliers</h2>
+            <p class="text-body-sm text-light-on-surface-variant">Empty market sections are hidden automatically. Contact verified suppliers below for live quotes.</p>
+          </div>
+        </div>
+        <button type="button" onclick="window.u24ToggleEmptyMarketDemo()" class="px-4 py-2 rounded-md bg-light-primary text-light-on-primary text-label-md">Restore Sample Rates</button>
+      </div>
+      <div id="emptyFallbackSuppliersGrid" class="grid grid-cols-1 md:grid-cols-3 gap-4"></div>
+    </section>
+
+    <!-- 6. Quick Action Cards (6-col desktop row) -->
+    <section class="u24-reveal flex flex-col gap-3">
+      <h2 class="font-headline text-title-lg text-light-on-surface">Quick Actions</h2>
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3 items-stretch">
+        <a data-route href="/buy" class="u24-card-hover p-4 rounded-md bg-light-surface border border-light-outline-variant hover:border-brand-green flex flex-col gap-2"><span class="material-symbols-outlined text-headline-md text-light-on-surface-variant" aria-hidden="true">shopping_bag</span><span class="font-title text-title-md text-light-on-surface">Buy Now</span></a>
+        <a data-route href="/book" class="u24-card-hover p-4 rounded-md bg-light-surface border border-light-outline-variant hover:border-brand-green flex flex-col gap-2"><span class="material-symbols-outlined text-headline-md text-light-on-surface-variant" aria-hidden="true">event_available</span><span class="font-title text-title-md text-light-on-surface">Book (10% Adv)</span></a>
+        <a data-route href="/buy?mode=trade" class="u24-card-hover p-4 rounded-md bg-light-surface border border-light-outline-variant hover:border-brand-green flex flex-col gap-2"><span class="material-symbols-outlined text-headline-md text-light-on-surface-variant" aria-hidden="true">sync_alt</span><span class="font-title text-title-md text-light-on-surface">Trade</span></a>
+        <a data-route href="/profile" class="u24-card-hover p-4 rounded-md bg-light-surface border border-light-outline-variant hover:border-brand-green flex flex-col gap-2"><span class="material-symbols-outlined text-headline-md text-light-on-surface-variant" aria-hidden="true">notifications_active</span><span class="font-title text-title-md text-light-on-surface">Price Alert</span></a>
+        <a data-route href="/supplier?id=bharat-metal" class="u24-card-hover p-4 rounded-md bg-light-surface border border-light-outline-variant hover:border-brand-green flex flex-col gap-2"><span class="material-symbols-outlined text-headline-md text-light-on-surface-variant" aria-hidden="true">verified</span><span class="font-title text-title-md text-light-on-surface">Verified Suppliers</span></a>
+        <a data-route href="/bookings" class="u24-card-hover p-4 rounded-md bg-light-surface border border-light-outline-variant hover:border-brand-green flex flex-col gap-2"><span class="material-symbols-outlined text-headline-md text-light-on-surface-variant" aria-hidden="true">local_shipping</span><span class="font-title text-title-md text-light-on-surface">Track Delivery</span></a>
+      </div>
+    </section>
+
+    <!-- 7. Top Gainers & Top Losers -->
+    <section id="gainersLosersSection" class="u24-reveal grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
+      <article class="p-6 rounded-lg bg-light-surface border border-light-outline-variant flex flex-col gap-3">
+        <div class="flex items-center justify-between"><h3 class="font-headline text-title-lg text-light-on-surface">Top Gainers</h3><span class="text-label-sm text-light-on-surface-variant">SAMPLE</span></div>
+        <div class="flex flex-col gap-3">
+          <div class="flex flex-col gap-1"><div class="flex justify-between text-body-md"><span class="font-title text-light-on-surface">PP Granules H110MA</span><span class="text-light-primary font-label tabular-nums">+2.10%</span></div><div class="w-full h-1.5 rounded-full bg-light-surface-container"><div class="h-1.5 rounded-full bg-brand-green" style="width: 78%;"></div></div></div>
+          <div class="flex flex-col gap-1"><div class="flex justify-between text-body-md"><span class="font-title text-light-on-surface">Steel TMT Fe500D</span><span class="text-light-primary font-label tabular-nums">+1.85%</span></div><div class="w-full h-1.5 rounded-full bg-light-surface-container"><div class="h-1.5 rounded-full bg-brand-green" style="width: 65%;"></div></div></div>
+          <div class="flex flex-col gap-1"><div class="flex justify-between text-body-md"><span class="font-title text-light-on-surface">PVC Resin SG-5</span><span class="text-light-primary font-label tabular-nums">+1.20%</span></div><div class="w-full h-1.5 rounded-full bg-light-surface-container"><div class="h-1.5 rounded-full bg-brand-green" style="width: 48%;"></div></div></div>
+        </div>
+      </article>
+
+      <article class="p-6 rounded-lg bg-light-surface border border-light-outline-variant flex flex-col gap-3">
+        <div class="flex items-center justify-between"><h3 class="font-headline text-title-lg text-light-on-surface">Top Losers</h3><span class="text-label-sm text-light-on-surface-variant">SAMPLE</span></div>
+        <div class="flex flex-col gap-3">
+          <div class="flex flex-col gap-1"><div class="flex justify-between text-body-md"><span class="font-title text-light-on-surface">PE Wax Flakes</span><span class="text-light-error font-label tabular-nums">-1.10%</span></div><div class="w-full h-1.5 rounded-full bg-light-surface-container"><div class="h-1.5 rounded-full bg-brand-red" style="width: 62%;"></div></div></div>
+          <div class="flex flex-col gap-1"><div class="flex justify-between text-body-md"><span class="font-title text-light-on-surface">HDPE Blow Moulding</span><span class="text-light-error font-label tabular-nums">-0.60%</span></div><div class="w-full h-1.5 rounded-full bg-light-surface-container"><div class="h-1.5 rounded-full bg-brand-red" style="width: 38%;"></div></div></div>
+          <div class="flex flex-col gap-1"><div class="flex justify-between text-body-md"><span class="font-title text-light-on-surface">PVC Scrap Regrind</span><span class="text-light-error font-label tabular-nums">-0.35%</span></div><div class="w-full h-1.5 rounded-full bg-light-surface-container"><div class="h-1.5 rounded-full bg-brand-red" style="width: 24%;"></div></div></div>
+        </div>
+      </article>
+    </section>
+
+    <!-- 8. Best Supplier Offers + Recently Added & Popular Products -->
+    <section class="u24-reveal grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+      <article class="lg:col-span-7 p-6 rounded-lg bg-light-surface border border-light-outline-variant flex flex-col gap-3">
+        <div class="flex items-center justify-between"><h3 class="font-headline text-title-lg text-light-on-surface">Best Supplier Offers</h3><span class="text-label-sm text-light-on-surface-variant">DEMO</span></div>
+        <div class="divide-y divide-light-outline-variant">
+          <a data-route href="/product?id=steel-tmt-fe500d" class="py-2.5 flex items-center justify-between gap-2 hover:bg-light-surface-container-low rounded px-1">
+            <div><p class="font-title text-title-md text-light-on-surface">Steel TMT Fe500D • 10 Tonne Lot</p><p class="text-body-sm text-light-on-surface-variant">Bharat Metal Works, Raipur • Ready Dispatch</p></div>
+            <span class="font-headline text-title-md text-light-primary tabular-nums shrink-0">₹55.90/kg</span>
+          </a>
+          <a data-route href="/product?id=pvc-resin-sg5" class="py-2.5 flex items-center justify-between gap-2 hover:bg-light-surface-container-low rounded px-1">
+            <div><p class="font-title text-title-md text-light-on-surface">PVC Resin SG-5 • 5 Tonne Lot</p><p class="text-body-sm text-light-on-surface-variant">Gujarat Polychem LLP, Ahmedabad • GST extra</p></div>
+            <span class="font-headline text-title-md text-light-primary tabular-nums shrink-0">₹83.80/kg</span>
+          </a>
+        </div>
+      </article>
+
+      <article class="lg:col-span-5 p-6 rounded-lg bg-light-surface border border-light-outline-variant flex flex-col gap-3">
+        <h3 class="font-headline text-title-lg text-light-on-surface">Recently Added &amp; Popular</h3>
+        <div class="flex flex-wrap gap-2">
+          <a data-route href="/product?id=natural-rubber-rss4" class="px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-md text-light-on-surface hover:border-brand-green">Natural Rubber RSS-4</a>
+          <a data-route href="/product?id=pvc-scrap-white" class="px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-md text-light-on-surface hover:border-brand-green">PVC Scrap White</a>
+          <a data-route href="/product?id=titanium-dioxide-r902" class="px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-md text-light-on-surface hover:border-brand-green">Titanium Dioxide R902</a>
+          <a data-route href="/product?id=cpw-paraffin" class="px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-md text-light-on-surface hover:border-brand-green">CPW Chlorinated Paraffin</a>
+          <a data-route href="/product?id=stearic-acid" class="px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-md text-light-on-surface hover:border-brand-green">Stearic Acid</a>
+        </div>
+      </article>
+    </section>
+
+    <!-- 9. Premium Trader Membership + Sell Material Card -->
+    <section class="u24-reveal grid grid-cols-1 md:grid-cols-2 gap-4 items-stretch">
+      <article class="u24-card-hover p-6 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col justify-between gap-4">
+        <div class="flex flex-col gap-2">
+          <span class="self-start px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container text-label-sm">PREMIUM TRADER</span>
+          <h3 class="font-headline text-headline-md text-light-on-surface">Premium Trader Membership</h3>
+          <p class="text-body-md text-light-on-surface-variant">Zero platform fee on direct factory RFQs, priority 10% advance booking slots, and unlimited price alerts.</p>
+        </div>
+        <div class="flex items-center justify-between pt-2 border-t border-light-outline-variant">
+          <p class="font-headline text-title-lg text-light-on-surface tabular-nums">₹1,000<span class="text-body-sm text-light-on-surface-variant">/month</span></p>
+          <a data-route href="/profile?tab=premium" class="px-4 py-2 rounded-md border border-light-outline-variant bg-light-surface text-label-lg text-light-on-surface hover:bg-light-surface-container">View Plan</a>
+        </div>
+      </article>
+
+      <article class="u24-card-hover p-6 rounded-lg bg-light-surface border border-light-outline-variant flex items-center justify-between gap-4">
+        <div class="flex flex-col gap-2">
+          <h3 class="font-headline text-headline-md text-light-on-surface">Sell Raw Material</h3>
+          <p class="text-body-sm text-light-on-surface-variant">List surplus stock or mill output and receive verified factory bids.</p>
+          <a data-route href="/sell" class="u24-pressable self-start px-4 py-2 rounded-md border border-light-outline-variant text-label-lg text-light-primary hover:bg-light-primary-container">List Material</a>
+        </div>
+        <div class="w-32 h-24 sm:w-40 sm:h-28 rounded-md bg-white border border-light-outline-variant overflow-hidden shrink-0">
+          <img src="assets/images/sell-material.jpg" alt="Supplier verifying palletized raw material bags for sale on Useus24" class="w-full h-full object-cover object-center" />
+        </div>
+      </article>
+    </section>
+
+  </main>
+
+  <div id="u24-footer"></div>
+  <div id="u24-bottom-nav"></div>
+
+  <script src="assets/data.js"></script>
+  <script src="assets/components.js"></script>
+  <script>
+    (function () {
+      const CHART_PRESETS = {
+        "7D": {
+          price: "₹84.50/kg",
+          delta: "+1.20% (7D)",
+          color: "#16A34A",
+          path: "M 0 120 L 75 110 L 150 118 L 225 92 L 300 96 L 375 70 L 450 76 L 525 48 L 600 36",
+          dotY: 36
+        },
+        "30D": {
+          price: "₹84.50/kg",
+          delta: "+3.40% (30D)",
+          color: "#16A34A",
+          path: "M 0 135 L 75 128 L 150 112 L 225 118 L 300 94 L 375 88 L 450 64 L 525 56 L 600 32",
+          dotY: 32
+        },
+        "90D": {
+          price: "₹84.50/kg",
+          delta: "-0.85% (90D)",
+          color: "#DC2626",
+          path: "M 0 42 L 75 56 L 150 48 L 225 78 L 300 68 L 375 94 L 450 86 L 525 102 L 600 96",
+          dotY: 96
+        }
+      };
+
+      window.setHomeChart = function (range, btn) {
+        const cfg = CHART_PRESETS[range] || CHART_PRESETS["7D"];
+        const svgEl = document.getElementById("home-chart-svg");
+        const pathEl = document.getElementById("home-chart-path");
+        const dotEl = document.getElementById("home-chart-dot");
+        const deltaEl = document.getElementById("home-chart-date");
+        const priceEl = document.getElementById("home-chart-price");
+        const reduced = window.u24IsReducedMotion && window.u24IsReducedMotion();
+
+        if (!reduced && svgEl) {
+          svgEl.style.transition = "none";
+          svgEl.style.opacity = "0.25";
+        }
+
+        priceEl.textContent = cfg.price;
+        deltaEl.textContent = cfg.delta;
+        deltaEl.className = "text-label-md tabular-nums " + (cfg.color === "#16A34A" ? "text-light-primary" : "text-light-error");
+
+        pathEl.style.transition = "none";
+        pathEl.style.strokeDasharray = "";
+        pathEl.style.strokeDashoffset = "";
+        pathEl.setAttribute("d", cfg.path);
+        pathEl.setAttribute("stroke", cfg.color);
+        dotEl.style.opacity = "1";
+        dotEl.setAttribute("cy", String(cfg.dotY));
+        dotEl.setAttribute("fill", cfg.color);
+
+        if (!reduced && svgEl) {
+          requestAnimationFrame(() => {
+            svgEl.style.transition = "opacity 220ms ease-out";
+            svgEl.style.opacity = "1";
+          });
+        }
+
+        document.querySelectorAll(".home-range-btn").forEach((b) => {
+          b.className = "home-range-btn px-3 py-1 rounded-full bg-light-surface-container text-light-on-surface-variant text-label-md tabular-nums";
+        });
+        if (btn) {
+          btn.className = "home-range-btn px-3 py-1 rounded-full bg-light-primary-container text-light-on-primary-container text-label-md tabular-nums";
+        }
+      };
+
+      function animateChartInitialDraw() {
+        const pathEl = document.getElementById("home-chart-path");
+        const dotEl = document.getElementById("home-chart-dot");
+        if (!pathEl || !dotEl || pathEl.dataset.drawn === "1") return;
+        pathEl.dataset.drawn = "1";
+
+        if (window.u24IsReducedMotion && window.u24IsReducedMotion()) {
+          pathEl.style.strokeDasharray = "";
+          pathEl.style.strokeDashoffset = "0";
+          dotEl.style.opacity = "1";
+          return;
+        }
+
+        const len = Math.ceil(pathEl.getTotalLength());
+        pathEl.style.transition = "none";
+        pathEl.style.strokeDasharray = String(len);
+        pathEl.style.strokeDashoffset = String(len);
+        dotEl.style.transition = "none";
+        dotEl.style.opacity = "0";
+        pathEl.getBoundingClientRect();
+
+        pathEl.style.transition = "stroke-dashoffset 800ms cubic-bezier(0.22, 1, 0.36, 1)";
+        pathEl.style.strokeDashoffset = "0";
+        dotEl.style.transition = "opacity 220ms ease-out 620ms";
+        dotEl.style.opacity = "1";
+      }
+
+      window.toggleWatchSkeleton = function () {
+        const rows = document.getElementById("mw-rows");
+        const skel = document.getElementById("mw-skeleton");
+        if (!rows || !skel) return;
+        const showingSkel = !skel.hidden;
+        skel.hidden = showingSkel;
+        rows.hidden = !showingSkel;
+      };
+
+      window.filterMarketWatch = function (category, btn) {
+        document.querySelectorAll(".mw-chip").forEach((c) => {
+          c.className = "mw-chip px-3.5 py-1.5 rounded-full bg-light-surface text-light-on-surface-variant border border-light-outline-variant text-label-md";
+        });
+        if (btn) {
+          btn.className = "mw-chip px-3.5 py-1.5 rounded-full bg-light-primary-container text-light-on-primary-container border border-brand-green text-label-md";
+        }
+        renderMarketWatchRows(category);
+      };
+
+      function renderMarketWatchRows(categoryFilter) {
+        const DATA = window.USEUS24_DATA;
+        const rowsEl = document.getElementById("mw-rows");
+        if (!rowsEl) return;
+        const list = (categoryFilter && categoryFilter !== "All")
+          ? DATA.products.filter((p) => p.category === categoryFilter)
+          : DATA.products.slice(0, 6);
+
+        if (list.length === 0) {
+          rowsEl.innerHTML = `
+            <div class="py-6 flex flex-col items-center text-center gap-3">
+              <div class="w-16 h-16 rounded-md bg-white border border-light-outline-variant overflow-hidden flex items-center justify-center">
+                <img src="assets/images/search-empty.jpg" alt="No materials in selected category" class="w-full h-full object-contain scale-110" />
+              </div>
+              <p class="text-body-sm text-light-on-surface-variant">No sample rates found in this category.</p>
+              <button type="button" onclick="filterMarketWatch('All', document.querySelector('.mw-chip'))" class="px-4 py-2 rounded-md bg-light-primary text-light-on-primary text-label-md hover:opacity-90">Show All Materials</button>
+            </div>
+          `;
+          return;
+        }
+
+        rowsEl.innerHTML = list.map((p) => {
+          const isUp = p.changePct >= 0;
+          const sign = p.changePct > 0 ? "+" : "";
+          const prodUrl = window.u24Url("/product?id=" + encodeURIComponent(p.id));
+          return `
+            <div data-cat="${p.category}" class="mw-row py-3.5 flex flex-wrap sm:flex-nowrap items-center justify-between gap-3 lg:gap-4">
+              <div class="flex items-center gap-3 min-w-0 flex-1 sm:flex-none sm:w-72">
+                <span class="w-10 h-10 rounded-md bg-light-surface-container-low border border-light-outline-variant flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-lg text-light-on-surface" aria-hidden="true">${p.icon}</span>
+                </span>
+                <div class="min-w-0">
+                  <a href="${prodUrl}" class="font-title text-title-md text-light-on-surface hover:text-light-primary block truncate">${p.name}</a>
+                  <p class="text-body-sm text-light-on-surface-variant truncate">${p.city} • SAMPLE • 10:42 AM</p>
+                </div>
+              </div>
+              <div class="hidden md:block">${window.u24SparklineSvg(p.sparkline, p.changePct)}</div>
+              <div class="flex items-center gap-2 lg:gap-4 ml-auto">
+                <div class="text-right mr-1">
+                  <p class="font-title text-title-md text-light-on-surface tabular-nums">${window.u24FormatINR(p.pricePerKg)}/kg</p>
+                  <p class="text-label-md ${isUp ? "text-light-primary" : "text-light-error"} tabular-nums">${sign}${p.changePct.toFixed(2)}%</p>
+                </div>
+                <button type="button" data-fav-btn="${p.id}" onclick="window.u24Favs.toggle('${p.id}')" aria-label="Save to favourites" class="w-8 h-8 rounded-md border flex items-center justify-center shrink-0">
+                  <span class="material-symbols-outlined text-title-md" aria-hidden="true">favorite</span>
+                </button>
+                <button type="button" onclick="window.u24Basket.add('${p.id}')" class="px-2.5 py-1.5 rounded-md border border-light-outline-variant text-label-sm text-light-on-surface hover:border-brand-green">+ Basket</button>
+                <a href="${prodUrl}" class="px-3.5 py-1.5 rounded-md border border-light-outline-variant text-label-md text-light-primary hover:bg-light-primary-container transition-colors">Buy</a>
+              </div>
+            </div>
+          `;
+        }).join("");
+        if (window.u24SyncBadges) window.u24SyncBadges();
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        const DATA = window.USEUS24_DATA;
+
+        // Resolve file:// routes
+        document.querySelectorAll("a[data-route]").forEach((a) => {
+          a.href = window.u24Url(a.getAttribute("href"));
+        });
+        document.getElementById("heroGetStarted").href = window.u24Url("/market");
+        document.getElementById("fullChartLink").href = window.u24Url("/product?id=pvc-resin-sg5");
+
+        // Render single wide Sponsored banner below Today's Reference Rates
+        window.u24RenderSponsoredBanner("sponsoredHomeAd", "homepage");
+
+        // 7-column Ticker Pill Cards (with 40ms stagger entrance + Basket & Fav quick controls)
+        const tickerGrid = document.getElementById("referenceTickerGrid");
+        const reduced = window.u24IsReducedMotion && window.u24IsReducedMotion();
+        if (tickerGrid) {
+          tickerGrid.innerHTML = DATA.products.slice(0, 7).map((p, idx) => {
+            const isUp = p.changePct >= 0;
+            const sign = p.changePct > 0 ? "+" : "";
+            const prodUrl = window.u24Url("/product?id=" + encodeURIComponent(p.id));
+            return `
+              <div style="--u24-delay: ${idx * 40}ms;" class="u24-card-hover u24-price-card-enter ${reduced ? "is-visible" : ""} p-3 rounded-md bg-light-surface border border-light-outline-variant hover:border-brand-green flex flex-col justify-between gap-2 min-w-0">
+                <div class="flex items-center justify-between gap-1">
+                  <span class="w-8 h-8 rounded-sm bg-light-surface-container flex items-center justify-center text-light-on-surface shrink-0">
+                    <span class="material-symbols-outlined text-title-md" aria-hidden="true">${p.icon}</span>
+                  </span>
+                  <div class="flex items-center gap-1">
+                    <span class="text-label-sm px-1.5 py-0.5 rounded-full bg-light-surface-container text-light-on-surface-variant">SAMPLE</span>
+                    <button type="button" data-fav-btn="${p.id}" onclick="window.u24Favs.toggle('${p.id}')" aria-label="Save ${p.name} to favourites" class="w-6 h-6 rounded-full border flex items-center justify-center shrink-0">
+                      <span class="material-symbols-outlined text-body-sm" aria-hidden="true">favorite</span>
+                    </button>
+                  </div>
+                </div>
+                <a href="${prodUrl}" class="block min-w-0">
+                  <p class="font-title text-title-md text-light-on-surface truncate hover:text-light-primary">${p.name.replace(" Blow Moulding", "").replace(" White Seal", "").replace(" Flakes", "").replace(" H110MA", "").replace(" SG-5", "").replace(" Fe500D", "").replace(" Carbonate", " Carb.")}</p>
+                  <p class="text-body-sm text-light-on-surface-variant truncate">${p.shortLabel}</p>
+                  <div class="flex items-baseline justify-between gap-1 pt-1">
+                    <span class="font-headline text-body-md font-label text-light-on-surface tabular-nums">${window.u24FormatINR(p.pricePerKg)}/kg</span>
+                    <span class="text-label-sm ${isUp ? "text-light-primary" : "text-light-error"} tabular-nums">${sign}${p.changePct.toFixed(1)}%</span>
+                  </div>
+                </a>
+                <button type="button" onclick="window.u24Basket.add('${p.id}')" class="w-full py-1 rounded bg-light-surface-container-low hover:bg-light-primary-container text-label-sm text-light-primary border border-light-outline-variant hover:border-brand-green">+ Add to Basket</button>
+              </div>
+            `;
+          }).join("");
+          window.u24SyncBadges();
+        }
+
+        // Cross-fade skeleton -> hero + 7 staggered price cards (0ms instant if reduced motion)
+        const skelIds = ["heroTextSkeleton", "heroImgSkeleton", "tickerSkeletonGrid"];
+        function revealHeroAndCards() {
+          document.body.classList.add("u24-hero-entered");
+          document.querySelectorAll(".u24-price-card-enter").forEach((c) => c.classList.add("is-visible"));
+        }
+
+        if (reduced) {
+          skelIds.forEach((id) => {
+            const el = document.getElementById(id);
+            if (el) el.hidden = true;
+          });
+          revealHeroAndCards();
+          document.querySelectorAll(".u24-reveal").forEach((sec) => sec.classList.add("is-revealed"));
+          animateChartInitialDraw();
+        } else {
+          setTimeout(() => {
+            skelIds.forEach((id) => {
+              const el = document.getElementById(id);
+              if (el) el.classList.add("is-fading-out");
+            });
+            revealHeroAndCards();
+            setTimeout(() => {
+              skelIds.forEach((id) => {
+                const el = document.getElementById(id);
+                if (el) el.hidden = true;
+              });
+            }, 200);
+          }, 260);
+
+          // Section scroll-reveal once & initial graph draw on first view (also catches fast jumps/hash links)
+          function revealPassedOrVisible() {
+            const thresholdY = window.innerHeight + 120;
+            document.querySelectorAll(".u24-reveal:not(.is-revealed)").forEach((sec) => {
+              const r = sec.getBoundingClientRect();
+              if (r.top <= thresholdY) {
+                sec.classList.add("is-revealed");
+              }
+            });
+            const chartSvg = document.getElementById("home-chart-svg");
+            if (chartSvg) {
+              const cr = chartSvg.getBoundingClientRect();
+              if (cr.top <= thresholdY) {
+                animateChartInitialDraw();
+              }
+            }
+          }
+
+          if ("IntersectionObserver" in window) {
+            const secObserver = new IntersectionObserver((entries, obs) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add("is-revealed");
+                  obs.unobserve(entry.target);
+                }
+              });
+            }, { threshold: 0.05, rootMargin: "0px 0px -16px 0px" });
+            document.querySelectorAll(".u24-reveal").forEach((sec) => secObserver.observe(sec));
+
+            const chartSvg = document.getElementById("home-chart-svg");
+            if (chartSvg) {
+              const chartObs = new IntersectionObserver((entries, obs) => {
+                entries.forEach((entry) => {
+                  if (entry.isIntersecting) {
+                    animateChartInitialDraw();
+                    obs.unobserve(entry.target);
+                  }
+                });
+              }, { threshold: 0.05 });
+              chartObs.observe(chartSvg);
+            }
+
+            let scrollRaf = false;
+            window.addEventListener("scroll", () => {
+              if (scrollRaf) return;
+              scrollRaf = true;
+              requestAnimationFrame(() => {
+                scrollRaf = false;
+                revealPassedOrVisible();
+              });
+            }, { passive: true });
+            revealPassedOrVisible();
+          } else {
+            document.querySelectorAll(".u24-reveal").forEach((sec) => sec.classList.add("is-revealed"));
+            animateChartInitialDraw();
+          }
+        }
+
+        // Top Suppliers Card
+        const supList = document.getElementById("homeTopSuppliersList");
+        if (supList) {
+          supList.innerHTML = DATA.suppliers.map((sup, idx) => `
+            <a href="${window.u24Url("/supplier?id=" + encodeURIComponent(sup.id))}" class="py-3.5 flex items-center justify-between gap-3 hover:bg-light-surface-container-low rounded px-1">
+              <div class="flex items-center gap-3 min-w-0">
+                <span class="w-10 h-10 rounded-full ${idx === 0 ? "bg-light-primary-container text-light-on-primary-container" : "bg-light-surface-container text-light-on-surface"} flex items-center justify-center font-label text-label-lg shrink-0">${sup.initials}</span>
+                <div class="min-w-0">
+                  <p class="font-title text-title-md text-light-on-surface truncate">${sup.name}</p>
+                  <p class="text-body-sm text-light-on-surface-variant truncate">${sup.city} • ${sup.tradesLabel}</p>
+                </div>
+              </div>
+              <span class="px-2 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container text-label-sm shrink-0">Verified GST</span>
+            </a>
+          `).join("");
+        }
+
+        // Empty-data rule handling
+        if (window.u24IsEmptyMarketDemo()) {
+          document.getElementById("today-rates-section").hidden = true;
+          document.getElementById("market-watch").hidden = true;
+          document.getElementById("gainersLosersSection").hidden = true;
+          document.getElementById("emptyMarketFallback").hidden = false;
+          window.u24RenderSuppliersGrid("emptyFallbackSuppliersGrid");
+        } else {
+          renderMarketWatchRows("All");
+        }
+      });
+    })();
+  </script>
+</body>
+</html>

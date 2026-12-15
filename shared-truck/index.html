@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en" data-root="..">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Shared Truck Logistics — Useus24 Raw Material Exchange</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script src="../assets/tailwind-config.js"></script>
+  <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&family=Outfit:wght@500;600;700&family=Source+Code+Pro:wght@500&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet" />
+  <link rel="stylesheet" href="../assets/styles.css" />
+</head>
+<body data-nav="shared-truck" class="min-h-screen bg-light-surface text-light-on-surface font-body antialiased">
+  <div id="u24-header"></div>
+
+  <main class="max-w-7xl mx-auto px-4 lg:px-6 py-6 lg:py-8 pb-32 lg:pb-12 flex flex-col gap-7">
+    <nav class="flex items-center gap-2 text-body-sm text-light-on-surface-variant">
+      <a id="bcHome" href="/" class="text-light-primary hover:underline font-label">Home</a>
+      <span>/</span>
+      <a id="bcServices" href="/services" class="text-light-primary hover:underline font-label">Services</a>
+      <span>/</span>
+      <span>Shared Truck</span>
+    </nav>
+
+    <!-- 1. Hero Section + Custom Dashed-Road Mint Truck Illustration -->
+    <section class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+      <div class="lg:col-span-7 flex flex-col gap-3.5">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="px-2.5 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container text-label-sm font-label">LOGISTICS • PARTIAL LOAD</span>
+          <span class="px-2.5 py-0.5 rounded-full bg-light-surface-container text-label-sm text-light-on-surface-variant">DEMO • SAMPLE FREIGHT</span>
+        </div>
+        <h1 class="font-headline text-headline-lg-mobile lg:text-display-lg text-light-on-surface">
+          Shared Truck — khali jagah, kam bhada
+        </h1>
+        <p class="text-body-lg text-light-on-surface-variant max-w-2xl">
+          Truck mein khali space book karo. Poora truck lene ki zaroorat nahi, sirf apne material ka per-kg bhada do.
+        </p>
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <a href="#truckSearchSection" class="u24-pressable px-5 py-3 rounded-md bg-light-primary text-light-on-primary text-label-lg hover:opacity-90">Find Truck Space</a>
+          <button type="button" id="openPostTruckBtn" class="px-5 py-3 rounded-md bg-light-surface border border-light-outline-variant text-label-lg text-light-on-surface hover:border-brand-green">+ Post Your Truck Space</button>
+        </div>
+      </div>
+
+      <div class="lg:col-span-5">
+        <div class="rounded-lg bg-brand-mint border border-light-outline-variant p-4 overflow-hidden">
+          <!-- Original Mint/Green Truck on Dashed Inter-City Road SVG Illustration -->
+          <svg viewBox="0 0 420 220" class="w-full h-auto" role="img" aria-label="Shared truck travelling along a dashed inter-city road from origin pin to destination pin">
+            <path d="M24 115 C18 42, 110 18, 210 26 C315 34, 392 52, 396 118 C400 176, 336 196, 214 196 C100 196, 28 180, 24 115 Z" fill="#FFFFFF" />
+            <!-- Dashed road & city route -->
+            <path d="M54 166 Q 210 140 366 166" fill="none" stroke="#94A3B8" stroke-width="18" stroke-linecap="round" opacity="0.25" />
+            <path d="M54 166 Q 210 140 366 166" fill="none" stroke="#16A34A" stroke-width="3" stroke-dasharray="10 8" stroke-linecap="round" />
+            <!-- Origin City Pin (From) -->
+            <g transform="translate(52,118)">
+              <path d="M0 0 C-11 -16 -14 -28 0 -36 C14 -28 11 -16 0 0 Z" fill="#16A34A" stroke="#1E293B" stroke-width="2" />
+              <circle cx="0" cy="-24" r="4" fill="#FFFFFF" />
+              <text x="0" y="64" text-anchor="middle" font-size="11" font-family="Outfit, sans-serif" font-weight="600" fill="#111827">Origin</text>
+            </g>
+            <!-- Destination City Pin (To) -->
+            <g transform="translate(368,118)">
+              <path d="M0 0 C-11 -16 -14 -28 0 -36 C14 -28 11 -16 0 0 Z" fill="#F59E0B" stroke="#1E293B" stroke-width="2" />
+              <circle cx="0" cy="-24" r="4" fill="#FFFFFF" />
+              <text x="0" y="64" text-anchor="middle" font-size="11" font-family="Outfit, sans-serif" font-weight="600" fill="#111827">Drop City</text>
+            </g>
+            <!-- Loaded Truck Illustration -->
+            <g transform="translate(120,62)">
+              <!-- Trailer container -->
+              <rect x="0" y="16" width="116" height="62" rx="6" fill="#DCFCE7" stroke="#1E293B" stroke-width="2.5" />
+              <!-- Occupied capacity bar vs empty green space highlight -->
+              <rect x="6" y="22" width="70" height="50" rx="4" fill="#334155" opacity="0.9" />
+              <rect x="80" y="22" width="30" height="50" rx="4" fill="#16A34A" />
+              <text x="41" y="50" text-anchor="middle" font-size="9" font-family="sans-serif" fill="#FFFFFF" font-weight="700">8 TON</text>
+              <text x="95" y="47" text-anchor="middle" font-size="8" font-family="sans-serif" fill="#FFFFFF" font-weight="700">2 TON</text>
+              <text x="95" y="57" text-anchor="middle" font-size="7" font-family="sans-serif" fill="#ECFDF5">FREE</text>
+              <!-- Cab -->
+              <path d="M118 30 L152 30 Q162 30 166 42 L172 60 L172 78 L118 78 Z" fill="#475569" stroke="#1E293B" stroke-width="2.5" />
+              <path d="M126 36 L149 36 L157 54 L126 54 Z" fill="#BAE6FD" stroke="#1E293B" stroke-width="2" />
+              <rect x="165" y="64" width="6" height="7" rx="1" fill="#F59E0B" />
+              <!-- Chassis & wheels -->
+              <rect x="4" y="78" width="164" height="7" rx="2" fill="#1E293B" />
+              <circle cx="34" cy="88" r="12" fill="#D97706" stroke="#1E293B" stroke-width="2.5" />
+              <circle cx="34" cy="88" r="5" fill="#1E293B" />
+              <circle cx="90" cy="88" r="12" fill="#D97706" stroke="#1E293B" stroke-width="2.5" />
+              <circle cx="90" cy="88" r="5" fill="#1E293B" />
+              <circle cx="146" cy="88" r="12" fill="#D97706" stroke="#1E293B" stroke-width="2.5" />
+              <circle cx="146" cy="88" r="5" fill="#1E293B" />
+            </g>
+          </svg>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. Search Bar + Popular Route Chips -->
+    <section id="truckSearchSection" class="p-5 rounded-lg bg-light-surface border border-light-outline-variant flex flex-col gap-4">
+      <form id="truckSearchForm" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-3 items-end">
+        <div class="lg:col-span-2">
+          <label for="stFrom" class="block text-label-md mb-1">From City</label>
+          <select id="stFrom" class="w-full rounded-md border-light-outline-variant text-body-md">
+            <option value="All">All Origin Cities</option>
+          </select>
+        </div>
+        <div class="lg:col-span-2">
+          <label for="stTo" class="block text-label-md mb-1">To City</label>
+          <select id="stTo" class="w-full rounded-md border-light-outline-variant text-body-md">
+            <option value="All">All Drop Cities</option>
+          </select>
+        </div>
+        <div class="lg:col-span-2">
+          <label for="stDate" class="block text-label-md mb-1">Date</label>
+          <input id="stDate" type="date" class="w-full rounded-md border-light-outline-variant text-body-md" />
+        </div>
+        <div class="lg:col-span-2">
+          <label for="stMaterial" class="block text-label-md mb-1">Material</label>
+          <input id="stMaterial" type="text" placeholder="Steel, PVC, HDPE..." class="w-full rounded-md border-light-outline-variant text-body-md" />
+        </div>
+        <div class="lg:col-span-2">
+          <label for="stQty" class="block text-label-md mb-1">Quantity</label>
+          <div class="flex gap-1.5">
+            <input id="stQty" type="number" min="1" value="2000" class="w-full min-w-0 rounded-md border-light-outline-variant text-body-md tabular-nums" />
+            <select id="stQtyUnit" aria-label="Weight unit" class="rounded-md border-light-outline-variant text-body-sm shrink-0">
+              <option value="kg">kg</option>
+              <option value="tonne">ton</option>
+            </select>
+          </div>
+        </div>
+        <div class="lg:col-span-2 flex gap-2">
+          <button type="submit" id="truckSearchBtn" class="u24-pressable flex-1 py-2.5 px-4 rounded-md bg-light-primary text-light-on-primary text-label-lg hover:opacity-90">Search</button>
+          <button type="button" id="truckResetBtn" class="px-3 py-2.5 rounded-md border border-light-outline-variant text-label-md text-light-on-surface-variant hover:bg-light-surface-container-low">Reset</button>
+        </div>
+      </form>
+
+      <div class="flex flex-wrap items-center gap-2 pt-1">
+        <span class="text-label-sm text-light-on-surface-variant">Popular routes:</span>
+        <button type="button" class="route-chip px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-md text-light-on-surface hover:border-brand-green hover:bg-light-primary-container" data-from="Jalandhar" data-to="Delhi">Jalandhar → Delhi</button>
+        <button type="button" class="route-chip px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-md text-light-on-surface hover:border-brand-green hover:bg-light-primary-container" data-from="Delhi" data-to="Jaipur">Delhi → Jaipur</button>
+        <button type="button" class="route-chip px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-md text-light-on-surface hover:border-brand-green hover:bg-light-primary-container" data-from="Ahmedabad" data-to="Mumbai">Ahmedabad → Mumbai</button>
+        <button type="button" class="route-chip px-3 py-1.5 rounded-full bg-light-surface-container-low border border-light-outline-variant text-label-md text-light-on-surface hover:border-brand-green hover:bg-light-primary-container" data-from="Ludhiana" data-to="Delhi">Ludhiana → Delhi</button>
+        <button type="button" id="testEmptyRouteChip" class="px-3 py-1.5 rounded-full bg-light-surface border border-light-outline-variant text-label-sm text-light-on-surface-variant hover:border-brand-green">Test No-Truck Route</button>
+      </div>
+    </section>
+
+    <!-- 3. Available Shared Trucks Listing + Freight Calculator -->
+    <section class="flex flex-col gap-4">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div>
+          <h2 class="font-headline text-headline-md text-light-on-surface">Available Truck Space</h2>
+          <p class="text-body-sm text-light-on-surface-variant">All freight rates &amp; transporters shown below are SAMPLE / DEMO entries.</p>
+        </div>
+        <button type="button" id="openPostTruckBtn2" class="px-4 py-2 rounded-md border border-light-outline-variant text-label-md text-light-primary hover:bg-light-primary-container">+ Post Truck Space</button>
+      </div>
+
+      <div class="relative min-h-[240px]">
+        <div id="truckCardsList" class="grid grid-cols-1 lg:grid-cols-2 gap-4"></div>
+
+        <!-- Skeleton Loading Grid -->
+        <div id="truckSkeletonGrid" class="u24-skel-layer absolute inset-0 z-10 bg-light-surface grid grid-cols-1 lg:grid-cols-2 gap-4 pointer-events-none" aria-hidden="true">
+          <div class="p-5 rounded-lg border border-light-outline-variant flex flex-col gap-4"><div class="w-48 h-6 rounded u24-skel-bar"></div><div class="w-full h-16 rounded-md u24-skel-bar"></div><div class="w-full h-28 rounded-md u24-skel-bar"></div></div>
+          <div class="p-5 rounded-lg border border-light-outline-variant flex flex-col gap-4"><div class="w-48 h-6 rounded u24-skel-bar"></div><div class="w-full h-16 rounded-md u24-skel-bar"></div><div class="w-full h-28 rounded-md u24-skel-bar"></div></div>
+        </div>
+      </div>
+
+      <!-- Empty Search State ("Request This Route") -->
+      <div id="truckEmptyState" hidden class="p-6 lg:p-8 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col items-center text-center gap-4">
+        <div class="w-28 h-24 rounded-md bg-white border border-light-outline-variant overflow-hidden flex items-center justify-center">
+          <img src="../assets/images/track-delivery.jpg" alt="No truck available on selected route" class="w-full h-full object-contain scale-110" />
+        </div>
+        <div>
+          <h3 class="font-headline text-title-lg text-light-on-surface">Is route par abhi koi truck nahi hai</h3>
+          <p class="text-body-sm text-light-on-surface-variant mt-1">Submit route requirements below to notify transporters on WhatsApp (DEMO preview).</p>
+        </div>
+        <button type="button" id="toggleRouteReqFormBtn" class="px-5 py-2.5 rounded-md bg-light-primary text-light-on-primary text-label-lg hover:opacity-90">Request This Route</button>
+
+        <form id="routeReqForm" hidden class="w-full max-w-xl p-5 rounded-lg bg-light-surface border border-light-outline-variant text-left grid grid-cols-1 sm:grid-cols-2 gap-3 mt-1">
+          <div>
+            <label for="rrFrom" class="block text-label-md mb-1">From City</label>
+            <input id="rrFrom" type="text" required placeholder="e.g. Chennai" class="w-full rounded-md border-light-outline-variant text-body-md" />
+          </div>
+          <div>
+            <label for="rrTo" class="block text-label-md mb-1">To City</label>
+            <input id="rrTo" type="text" required placeholder="e.g. Delhi" class="w-full rounded-md border-light-outline-variant text-body-md" />
+          </div>
+          <div>
+            <label for="rrDate" class="block text-label-md mb-1">Target Date</label>
+            <input id="rrDate" type="date" required class="w-full rounded-md border-light-outline-variant text-body-md" />
+          </div>
+          <div>
+            <label for="rrQty" class="block text-label-md mb-1">Quantity (kg)</label>
+            <input id="rrQty" type="number" min="100" value="2000" required class="w-full rounded-md border-light-outline-variant text-body-md tabular-nums" />
+          </div>
+          <div class="sm:col-span-2">
+            <label for="rrWhatsapp" class="block text-label-md mb-1">Your WhatsApp Number</label>
+            <input id="rrWhatsapp" type="tel" required placeholder="+91 98XXXXXXXX" class="w-full rounded-md border-light-outline-variant text-body-md" />
+          </div>
+          <div class="sm:col-span-2 flex flex-wrap items-center justify-between gap-2 pt-1">
+            <span class="text-label-sm text-light-on-surface-variant">Truck milte hi WhatsApp par bata denge (DEMO)</span>
+            <button type="submit" class="px-5 py-2.5 rounded-md bg-light-primary text-light-on-primary text-label-md hover:opacity-90">Submit Route Request (Demo)</button>
+          </div>
+        </form>
+        <div id="rrSuccessMsg" hidden class="p-3.5 rounded-md bg-light-primary-container text-light-on-primary-container text-body-md font-label"></div>
+      </div>
+    </section>
+
+    <!-- 4. Clear Logistics Rules Section (Hindi + English) -->
+    <section class="p-5 lg:p-6 rounded-lg bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-3">
+      <div class="flex items-center justify-between gap-2">
+        <h2 class="font-headline text-title-lg text-light-on-surface">Shared Truck Rules &amp; Compliance</h2>
+        <span class="px-2 py-0.5 rounded-full bg-light-surface border border-light-outline-variant text-label-sm">IMPORTANT</span>
+      </div>
+      <ul class="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-body-md text-light-on-surface-variant">
+        <li class="p-3 rounded-md bg-light-surface border border-light-outline-variant flex items-start gap-2">
+          <span class="material-symbols-outlined text-title-md text-light-primary shrink-0 mt-0.5" aria-hidden="true">verified_user</span>
+          <span>Material legal hona chahiye, GST invoice aur e-way bill zaroori hai</span>
+        </li>
+        <li class="p-3 rounded-md bg-light-surface border border-light-outline-variant flex items-start gap-2">
+          <span class="material-symbols-outlined text-title-md text-light-primary shrink-0 mt-0.5" aria-hidden="true">inventory</span>
+          <span>Loading/unloading kiski zimmedari hai, booking se pehle confirm hoga</span>
+        </li>
+        <li class="p-3 rounded-md bg-light-surface border border-light-outline-variant flex items-start gap-2">
+          <span class="material-symbols-outlined text-title-md text-light-primary shrink-0 mt-0.5" aria-hidden="true">payments</span>
+          <span>Freight rate final booking par confirm hoga, website rate SAMPLE hai</span>
+        </li>
+        <li class="p-3 rounded-md bg-light-surface border border-light-outline-variant flex items-start gap-2">
+          <span class="material-symbols-outlined text-title-md text-light-primary shrink-0 mt-0.5" aria-hidden="true">handshake</span>
+          <span>Payment terms transporter ke saath confirm honge</span>
+        </li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- Mobile 390px Sticky Quick Bar cleanly ABOVE Bottom Navigation (never covering content/nav) -->
+  <div class="lg:hidden fixed bottom-[57px] left-0 right-0 z-30 bg-light-surface border-t border-light-outline-variant px-3 py-2 grid grid-cols-2 gap-2">
+    <a href="#truckSearchSection" class="py-2 rounded-md border border-light-outline-variant text-center text-label-md text-light-on-surface bg-light-surface-container-low">Search Route</a>
+    <button type="button" id="mobQuickBookBtn" class="py-2 rounded-md bg-light-primary text-light-on-primary text-center text-label-md">Book Space (Demo)</button>
+  </div>
+
+  <!-- Book Space Modal (UI Flow + 5-Step Status Tracker) -->
+  <div id="bookSpaceModal" hidden class="fixed inset-0 z-50 bg-black/50 backdrop-blur-[2px] flex items-center justify-center p-4 overflow-y-auto">
+    <div role="dialog" aria-modal="true" aria-labelledby="bsModalTitle" class="bg-light-surface rounded-xl border border-light-outline-variant w-full max-w-lg p-5 lg:p-6 flex flex-col gap-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-2 pb-2 border-b border-light-outline-variant">
+        <div>
+          <span class="px-2 py-0.5 rounded-full bg-light-surface-container text-label-sm">DEMO BOOKING • SAMPLE RATE</span>
+          <h3 id="bsModalTitle" class="font-headline text-title-lg text-light-on-surface mt-1">Book Shared Truck Space</h3>
+          <p id="bsModalSub" class="text-body-sm text-light-on-surface-variant"></p>
+        </div>
+        <button type="button" id="bsModalClose" aria-label="Close modal" class="w-10 h-10 rounded-full hover:bg-light-surface-container flex items-center justify-center">✕</button>
+      </div>
+
+      <form id="bookSpaceForm" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div class="sm:col-span-2">
+          <label for="bsMaterial" class="block text-label-md mb-1">Material Name</label>
+          <input id="bsMaterial" type="text" required placeholder="e.g. Steel TMT Fe500D or PVC Resin" class="w-full rounded-md border-light-outline-variant text-body-md" />
+        </div>
+        <div>
+          <label for="bsQty" class="block text-label-md mb-1">Quantity (kg)</label>
+          <input id="bsQty" type="number" min="100" step="100" required class="w-full rounded-md border-light-outline-variant text-body-md tabular-nums" />
+        </div>
+        <div>
+          <label for="bsDate" class="block text-label-md mb-1">Pickup Date</label>
+          <input id="bsDate" type="date" required class="w-full rounded-md border-light-outline-variant text-body-md" />
+        </div>
+        <div>
+          <label for="bsFrom" class="block text-label-md mb-1">Pickup City</label>
+          <input id="bsFrom" type="text" required class="w-full rounded-md border-light-outline-variant text-body-md bg-light-surface-container-low" />
+        </div>
+        <div>
+          <label for="bsTo" class="block text-label-md mb-1">Drop City</label>
+          <input id="bsTo" type="text" required class="w-full rounded-md border-light-outline-variant text-body-md bg-light-surface-container-low" />
+        </div>
+        <div>
+          <label for="bsName" class="block text-label-md mb-1">Your Name</label>
+          <input id="bsName" type="text" required placeholder="Factory contact name" class="w-full rounded-md border-light-outline-variant text-body-md" />
+        </div>
+        <div>
+          <label for="bsWhatsapp" class="block text-label-md mb-1">WhatsApp Number</label>
+          <input id="bsWhatsapp" type="tel" required placeholder="+91 98XXXXXXXX" class="w-full rounded-md border-light-outline-variant text-body-md" />
+        </div>
+        <div class="sm:col-span-2">
+          <label for="bsGst" class="block text-label-md mb-1">GST Invoice Available?</label>
+          <select id="bsGst" required class="w-full rounded-md border-light-outline-variant text-body-md">
+            <option value="Yes">Yes — Tax Invoice &amp; E-Way Bill ready</option>
+            <option value="No">No — Will confirm with transporter</option>
+          </select>
+        </div>
+
+        <div class="sm:col-span-2 p-3.5 rounded-md bg-brand-mint border border-brand-green text-body-sm flex flex-col gap-1">
+          <div class="flex justify-between"><span>Base Freight (SAMPLE)</span><strong id="bsCalcBase" class="tabular-nums"></strong></div>
+          <div class="flex justify-between"><span>Loading + 5% GTA GST (SAMPLE)</span><strong id="bsCalcExtras" class="tabular-nums"></strong></div>
+          <div class="flex justify-between border-t border-brand-green/30 pt-1 text-body-md"><strong>Final Total Estimate</strong><strong id="bsCalcFinal" class="text-light-primary tabular-nums"></strong></div>
+          <div class="flex justify-between text-label-sm"><span>Advance (10%): <strong id="bsCalcAdv"></strong></span><span>Balance: <strong id="bsCalcBal"></strong></span></div>
+        </div>
+
+        <div class="sm:col-span-2 pt-1">
+          <button type="submit" class="w-full py-3 rounded-md bg-light-primary text-light-on-primary text-label-lg hover:opacity-90">Confirm Booking Request (Demo)</button>
+        </div>
+      </form>
+
+      <div id="bsSuccessView" hidden class="flex flex-col gap-4">
+        <div class="p-4 rounded-md bg-light-primary-container text-light-on-primary-container">
+          <h4 class="font-headline text-title-lg">Booking request sent (DEMO)</h4>
+          <p id="bsSuccessSummary" class="text-body-sm mt-1"></p>
+        </div>
+        <div class="p-4 rounded-md bg-light-surface-container-low border border-light-outline-variant">
+          <p class="text-label-sm uppercase text-light-on-surface-variant mb-3">Status Tracker (DEMO)</p>
+          <div class="grid grid-cols-5 gap-1 text-center text-[11px] leading-tight">
+            <div class="flex flex-col items-center gap-1 text-light-primary font-label"><span class="w-6 h-6 rounded-full bg-light-primary text-white flex items-center justify-center">✓</span><span>Request Sent</span></div>
+            <div class="flex flex-col items-center gap-1 text-light-on-surface-variant"><span class="w-6 h-6 rounded-full bg-light-surface border border-light-outline-variant flex items-center justify-center">2</span><span>Transporter Confirmed</span></div>
+            <div class="flex flex-col items-center gap-1 text-light-on-surface-variant"><span class="w-6 h-6 rounded-full bg-light-surface border border-light-outline-variant flex items-center justify-center">3</span><span>Truck Arrived</span></div>
+            <div class="flex flex-col items-center gap-1 text-light-on-surface-variant"><span class="w-6 h-6 rounded-full bg-light-surface border border-light-outline-variant flex items-center justify-center">4</span><span>Loaded</span></div>
+            <div class="flex flex-col items-center gap-1 text-light-on-surface-variant"><span class="w-6 h-6 rounded-full bg-light-surface border border-light-outline-variant flex items-center justify-center">5</span><span>Delivered</span></div>
+          </div>
+        </div>
+        <button type="button" id="bsDoneCloseBtn" class="w-full py-2.5 rounded-md border border-light-outline-variant text-label-lg">Done</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Post Your Truck Space Modal -->
+  <div id="postTruckModal" hidden class="fixed inset-0 z-50 bg-black/50 backdrop-blur-[2px] flex items-center justify-center p-4 overflow-y-auto">
+    <div role="dialog" aria-modal="true" aria-labelledby="ptModalTitle" class="bg-light-surface rounded-xl border border-light-outline-variant w-full max-w-lg p-5 lg:p-6 flex flex-col gap-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-start justify-between gap-2 pb-2 border-b border-light-outline-variant">
+        <div>
+          <span class="px-2 py-0.5 rounded-full bg-light-surface-container text-label-sm">TRANSPORTER / SELLER DEMO</span>
+          <h3 id="ptModalTitle" class="font-headline text-title-lg text-light-on-surface mt-1">Post Your Truck Space</h3>
+        </div>
+        <button type="button" id="ptModalClose" aria-label="Close post truck modal" class="w-10 h-10 rounded-full hover:bg-light-surface-container flex items-center justify-center">✕</button>
+      </div>
+
+      <form id="postTruckForm" class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <div>
+          <label for="ptFrom" class="block text-label-md mb-1">From City</label>
+          <input id="ptFrom" type="text" required placeholder="e.g. Jalandhar" class="w-full rounded-md border-light-outline-variant text-body-md" />
+        </div>
+        <div>
+          <label for="ptTo" class="block text-label-md mb-1">To City</label>
+          <input id="ptTo" type="text" required placeholder="e.g. Delhi" class="w-full rounded-md border-light-outline-variant text-body-md" />
+        </div>
+        <div>
+          <label for="ptDate" class="block text-label-md mb-1">Departure Date</label>
+          <input id="ptDate" type="date" required class="w-full rounded-md border-light-outline-variant text-body-md" />
+        </div>
+        <div>
+          <label for="ptTime" class="block text-label-md mb-1">Departure Time</label>
+          <input id="ptTime" type="text" required value="09:00 AM" class="w-full rounded-md border-light-outline-variant text-body-md" />
+        </div>
+        <div>
+          <label for="ptCapTon" class="block text-label-md mb-1">Truck Capacity (ton)</label>
+          <input id="ptCapTon" type="number" step="0.5" min="1" value="10" required class="w-full rounded-md border-light-outline-variant text-body-md tabular-nums" />
+        </div>
+        <div>
+          <label for="ptLoadedTon" class="block text-label-md mb-1">Already Loaded (ton)</label>
+          <input id="ptLoadedTon" type="number" step="0.5" min="0" value="6" required class="w-full rounded-md border-light-outline-variant text-body-md tabular-nums" />
+        </div>
+        <div class="sm:col-span-2 p-3 rounded-md bg-brand-mint border border-brand-green flex items-center justify-between">
+          <span class="text-label-md text-light-on-primary-container">Auto-Calculated Available Space:</span>
+          <strong id="ptAvailDisp" class="font-headline text-title-md text-light-primary tabular-nums">4 ton (4,000 kg)</strong>
+        </div>
+        <div>
+          <label for="ptFreight" class="block text-label-md mb-1">Freight Rate (₹/kg SAMPLE)</label>
+          <input id="ptFreight" type="number" step="0.10" min="1" value="4.50" required class="w-full rounded-md border-light-outline-variant text-body-md tabular-nums" />
+        </div>
+        <div>
+          <label for="ptVehicle" class="block text-label-md mb-1">Vehicle Type</label>
+          <input id="ptVehicle" type="text" required value="10-Ton Closed Container" class="w-full rounded-md border-light-outline-variant text-body-md" />
+        </div>
+        <div class="sm:col-span-2">
+          <label for="ptWhatsapp" class="block text-label-md mb-1">Transporter WhatsApp</label>
+          <input id="ptWhatsapp" type="tel" required placeholder="+91 98XXXXXXXX" class="w-full rounded-md border-light-outline-variant text-body-md" />
+        </div>
+        <div class="sm:col-span-2 pt-1">
+          <button type="submit" class="w-full py-3 rounded-md bg-light-primary text-light-on-primary text-label-lg hover:opacity-90">Add DEMO Truck Space Card</button>
+        </div>
+      </form>
+      <div id="ptSuccessBox" hidden class="p-3.5 rounded-md bg-light-primary-container text-light-on-primary-container text-body-sm font-label"></div>
+    </div>
+  </div>
+
+  <div id="u24-footer"></div>
+  <div id="u24-bottom-nav"></div>
+
+  <script src="../assets/data.js"></script>
+  <script src="../assets/components.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      const DATA = window.USEUS24_DATA;
+      document.getElementById("bcHome").href = window.u24Url("/");
+      document.getElementById("bcServices").href = window.u24Url("/services");
+
+      const fromSel = document.getElementById("stFrom");
+      const toSel = document.getElementById("stTo");
+      const dateIn = document.getElementById("stDate");
+      const matIn = document.getElementById("stMaterial");
+      const qtyIn = document.getElementById("stQty");
+      const unitSel = document.getElementById("stQtyUnit");
+
+      (DATA.logisticsCities || []).concat(["Chennai", "Patna"]).forEach((c) => {
+        fromSel.innerHTML += `<option value="${c}">${c}</option>`;
+        toSel.innerHTML += `<option value="${c}">${c}</option>`;
+      });
+
+      function getAllTrucks() {
+        const extra = JSON.parse(sessionStorage.getItem("u24_posted_trucks") || "[]");
+        return extra.concat(DATA.sharedTrucks || []);
+      }
+
+      function calcFreight(truck, qtyKg) {
+        const q = Math.max(100, Number(qtyKg) || 1000);
+        const base = q * truck.freightPerKg;
+        const loading = Number(truck.loadingChargeSample || 500);
+        const gst = Math.round((base + loading) * 0.05);
+        const total = Math.round(base + loading + gst);
+        const advance = Math.round(total * 0.10);
+        const balance = total - advance;
+        return { q, base, loading, gst, total, advance, balance };
+      }
+
+      let selectedTruck = null;
+
+      function openBookModal(truck, presetQtyKg) {
+        selectedTruck = truck;
+        document.getElementById("bsModalSub").textContent = `${truck.fromCity} → ${truck.toCity} • ${truck.departureLabel} • ${truck.transporterName}`;
+        document.getElementById("bsMaterial").value = matIn.value.trim() || "PVC Resin SG-5";
+        document.getElementById("bsQty").value = presetQtyKg || 2000;
+        document.getElementById("bsDate").value = truck.dateIso || new Date(Date.now() + 86400000).toISOString().split("T")[0];
+        document.getElementById("bsFrom").value = truck.fromCity;
+        document.getElementById("bsTo").value = truck.toCity;
+        document.getElementById("bookSpaceForm").hidden = false;
+        document.getElementById("bsSuccessView").hidden = true;
+
+        function syncModalCalc() {
+          const c = calcFreight(truck, document.getElementById("bsQty").value);
+          document.getElementById("bsCalcBase").textContent = `${c.q.toLocaleString("en-IN")} kg × ${window.u24FormatINR(truck.freightPerKg)} = ${window.u24FormatWholeINR(c.base)}`;
+          document.getElementById("bsCalcExtras").textContent = `${window.u24FormatWholeINR(c.loading)} + ${window.u24FormatWholeINR(c.gst)}`;
+          document.getElementById("bsCalcFinal").textContent = window.u24FormatWholeINR(c.total);
+          document.getElementById("bsCalcAdv").textContent = window.u24FormatWholeINR(c.advance);
+          document.getElementById("bsCalcBal").textContent = window.u24FormatWholeINR(c.balance);
+        }
+        syncModalCalc();
+        document.getElementById("bsQty").oninput = syncModalCalc;
+        document.getElementById("bookSpaceModal").hidden = false;
+      }
+
+      function renderTrucks() {
+        const skel = document.getElementById("truckSkeletonGrid");
+        const listEl = document.getElementById("truckCardsList");
+        const emptyEl = document.getElementById("truckEmptyState");
+
+        const fFrom = fromSel.value;
+        const fTo = toSel.value;
+        const fDate = dateIn.value;
+        const rawQty = Number(qtyIn.value) || 0;
+        const minNeedKg = unitSel.value === "tonne" ? rawQty * 1000 : rawQty;
+
+        let trucks = getAllTrucks();
+        if (fFrom !== "All") trucks = trucks.filter((t) => t.fromCity.toLowerCase() === fFrom.toLowerCase());
+        if (fTo !== "All") trucks = trucks.filter((t) => t.toCity.toLowerCase() === fTo.toLowerCase());
+        if (fDate) trucks = trucks.filter((t) => !t.dateIso || t.dateIso === fDate);
+
+        if (trucks.length === 0) {
+          listEl.innerHTML = "";
+          listEl.hidden = true;
+          emptyEl.hidden = false;
+          document.getElementById("rrFrom").value = fFrom !== "All" ? fFrom : "";
+          document.getElementById("rrTo").value = fTo !== "All" ? fTo : "";
+          document.getElementById("rrDate").value = fDate || new Date(Date.now() + 86400000).toISOString().split("T")[0];
+          if (skel) skel.hidden = true;
+          return;
+        }
+
+        emptyEl.hidden = true;
+        listEl.hidden = false;
+
+        listEl.innerHTML = trucks.map((t) => {
+          const availKg = Math.round(t.availableTon * 1000);
+          const initQty = minNeedKg > 0 && minNeedKg <= availKg ? minNeedKg : Math.min(2000, availKg);
+          const c = calcFreight(t, initQty);
+          return `
+            <article data-truck-id="${t.id}" class="u24-card-hover p-5 rounded-lg bg-light-surface border border-light-outline-variant flex flex-col gap-4">
+              <div class="flex flex-wrap items-start justify-between gap-2">
+                <div>
+                  <div class="flex items-center gap-2 flex-wrap">
+                    <h3 class="font-headline text-title-lg text-light-on-surface">${t.fromCity} → ${t.toCity}</h3>
+                    <span class="px-2 py-0.5 rounded-full bg-light-surface-container text-label-sm">DEMO</span>
+                  </div>
+                  <p class="text-body-sm text-light-on-surface-variant mt-0.5">${t.departureLabel} • ${t.vehicleType}</p>
+                </div>
+                <div class="text-right">
+                  <span class="font-headline text-title-lg text-light-on-surface tabular-nums">${window.u24FormatINR(t.freightPerKg)}/kg</span>
+                  <span class="block text-label-sm text-light-on-surface-variant">SAMPLE freight</span>
+                </div>
+              </div>
+
+              <!-- Highlighted Available Space + Capacity / Loaded Grid -->
+              <div class="grid grid-cols-3 gap-2.5 items-stretch">
+                <div class="p-3 rounded-md bg-light-surface-container-low border border-light-outline-variant text-center">
+                  <span class="text-label-sm text-light-on-surface-variant block">Capacity</span>
+                  <strong class="font-headline text-title-md text-light-on-surface tabular-nums">${t.capacityTon} ton</strong>
+                </div>
+                <div class="p-3 rounded-md bg-light-surface-container-low border border-light-outline-variant text-center">
+                  <span class="text-label-sm text-light-on-surface-variant block">Loaded</span>
+                  <strong class="font-headline text-title-md text-light-on-surface tabular-nums">${t.loadedTon} ton</strong>
+                </div>
+                <div class="p-3 rounded-md bg-brand-mint border border-brand-green text-center">
+                  <span class="text-label-sm text-light-on-primary-container block font-label">Available Space</span>
+                  <strong class="font-headline text-headline-md text-light-primary tabular-nums">${t.availableTon} ton</strong>
+                  <span class="block text-[11px] text-light-on-primary-container tabular-nums">(${availKg.toLocaleString("en-IN")} kg)</span>
+                </div>
+              </div>
+
+              <!-- Transporter Identity -->
+              <div class="flex flex-wrap items-center justify-between gap-2 text-body-sm py-2 border-y border-light-outline-variant">
+                <span class="font-label text-light-on-surface">${t.transporterName}</span>
+                <span class="px-2 py-0.5 rounded-full bg-light-primary-container text-light-on-primary-container text-label-sm">Verified GST</span>
+              </div>
+
+              <!-- Inline Freight Calculator -->
+              <div class="p-3.5 rounded-md bg-light-surface-container-low border border-light-outline-variant flex flex-col gap-2">
+                <div class="flex items-center justify-between gap-2">
+                  <label for="calc-qty-${t.id}" class="text-label-md text-light-on-surface">Freight Calculator (kg)</label>
+                  <input id="calc-qty-${t.id}" type="number" min="100" max="${availKg}" step="100" value="${initQty}" data-trk-calc="${t.id}" class="w-28 rounded-md border-light-outline-variant text-body-md text-right tabular-nums" />
+                </div>
+                <div class="text-body-sm flex flex-col gap-1" id="calc-out-${t.id}">
+                  <div class="flex justify-between gap-2"><span class="text-light-on-surface-variant">Base Freight (${c.q.toLocaleString("en-IN")} × ${window.u24FormatINR(t.freightPerKg)} SAMPLE)</span><strong class="tabular-nums">${window.u24FormatWholeINR(c.base)}</strong></div>
+                  <div class="flex justify-between gap-2"><span class="text-light-on-surface-variant">Loading Charge (SAMPLE)</span><span class="tabular-nums">${window.u24FormatWholeINR(c.loading)}</span></div>
+                  <div class="flex justify-between gap-2"><span class="text-light-on-surface-variant">GST 5% GTA (SAMPLE)</span><span class="tabular-nums">${window.u24FormatWholeINR(c.gst)}</span></div>
+                  <div class="flex justify-between gap-2 pt-1 border-t border-light-outline-variant text-body-md font-label"><span>Final Estimated Total</span><strong class="text-light-primary tabular-nums">${window.u24FormatWholeINR(c.total)}</strong></div>
+                  <div class="flex justify-between gap-2 text-label-sm text-light-on-surface-variant"><span>Advance (10% SAMPLE): <strong class="text-light-on-surface">${window.u24FormatWholeINR(c.advance)}</strong></span><span>Balance: <strong class="text-light-on-surface">${window.u24FormatWholeINR(c.balance)}</strong></span></div>
+                </div>
+              </div>
+
+              <button type="button" data-book-truck="${t.id}" class="u24-pressable w-full py-2.5 rounded-md bg-light-primary text-light-on-primary text-label-lg hover:opacity-90">Book Space</button>
+            </article>
+          `;
+        }).join("");
+
+        listEl.querySelectorAll("[data-trk-calc]").forEach((inp) => {
+          inp.addEventListener("input", () => {
+            const tid = inp.getAttribute("data-trk-calc");
+            const truck = trucks.find((x) => x.id === tid);
+            if (!truck) return;
+            const c = calcFreight(truck, inp.value);
+            const out = document.getElementById("calc-out-" + tid);
+            if (out) {
+              out.innerHTML = `
+                <div class="flex justify-between gap-2"><span class="text-light-on-surface-variant">Base Freight (${c.q.toLocaleString("en-IN")} × ${window.u24FormatINR(truck.freightPerKg)} SAMPLE)</span><strong class="tabular-nums">${window.u24FormatWholeINR(c.base)}</strong></div>
+                <div class="flex justify-between gap-2"><span class="text-light-on-surface-variant">Loading Charge (SAMPLE)</span><span class="tabular-nums">${window.u24FormatWholeINR(c.loading)}</span></div>
+                <div class="flex justify-between gap-2"><span class="text-light-on-surface-variant">GST 5% GTA (SAMPLE)</span><span class="tabular-nums">${window.u24FormatWholeINR(c.gst)}</span></div>
+                <div class="flex justify-between gap-2 pt-1 border-t border-light-outline-variant text-body-md font-label"><span>Final Estimated Total</span><strong class="text-light-primary tabular-nums">${window.u24FormatWholeINR(c.total)}</strong></div>
+                <div class="flex justify-between gap-2 text-label-sm text-light-on-surface-variant"><span>Advance (10% SAMPLE): <strong class="text-light-on-surface">${window.u24FormatWholeINR(c.advance)}</strong></span><span>Balance: <strong class="text-light-on-surface">${window.u24FormatWholeINR(c.balance)}</strong></span></div>
+              `;
+            }
+          });
+        });
+
+        listEl.querySelectorAll("[data-book-truck]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const tid = btn.getAttribute("data-book-truck");
+            const truck = trucks.find((x) => x.id === tid);
+            const qInp = document.getElementById("calc-qty-" + tid);
+            if (truck) openBookModal(truck, qInp ? Number(qInp.value) : 2000);
+          });
+        });
+
+        if (skel && !skel.hidden) {
+          if (window.u24IsReducedMotion && window.u24IsReducedMotion()) {
+            skel.hidden = true;
+          } else {
+            setTimeout(() => {
+              skel.classList.add("is-fading-out");
+              setTimeout(() => { skel.hidden = true; }, 200);
+            }, 220);
+          }
+        }
+      }
+
+      document.getElementById("truckSearchForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        renderTrucks();
+      });
+      document.getElementById("truckResetBtn").addEventListener("click", () => {
+        fromSel.value = "All";
+        toSel.value = "All";
+        dateIn.value = "";
+        matIn.value = "";
+        qtyIn.value = "2000";
+        unitSel.value = "kg";
+        renderTrucks();
+      });
+
+      document.querySelectorAll(".route-chip").forEach((chip) => {
+        chip.addEventListener("click", () => {
+          fromSel.value = chip.getAttribute("data-from") || "All";
+          toSel.value = chip.getAttribute("data-to") || "All";
+          dateIn.value = "";
+          renderTrucks();
+        });
+      });
+
+      document.getElementById("testEmptyRouteChip").addEventListener("click", () => {
+        fromSel.value = "Chennai";
+        toSel.value = "Patna";
+        dateIn.value = "";
+        renderTrucks();
+      });
+
+      document.getElementById("toggleRouteReqFormBtn").addEventListener("click", () => {
+        document.getElementById("routeReqForm").hidden = !document.getElementById("routeReqForm").hidden;
+      });
+      document.getElementById("routeReqForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const box = document.getElementById("rrSuccessMsg");
+        box.hidden = false;
+        box.textContent = `Truck milte hi WhatsApp par bata denge (DEMO) — Request logged for ${document.getElementById("rrFrom").value} → ${document.getElementById("rrTo").value} (${document.getElementById("rrQty").value} kg).`;
+      });
+
+      // Book Modal Close & Submit
+      const bsModal = document.getElementById("bookSpaceModal");
+      document.getElementById("bsModalClose").addEventListener("click", () => { bsModal.hidden = true; });
+      document.getElementById("bsDoneCloseBtn").addEventListener("click", () => { bsModal.hidden = true; });
+      bsModal.addEventListener("click", (e) => { if (e.target === bsModal) bsModal.hidden = true; });
+      document.getElementById("bookSpaceForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        if (!selectedTruck) return;
+        const c = calcFreight(selectedTruck, document.getElementById("bsQty").value);
+        document.getElementById("bookSpaceForm").hidden = true;
+        document.getElementById("bsSuccessView").hidden = false;
+        document.getElementById("bsSuccessSummary").textContent =
+          `${document.getElementById("bsMaterial").value} (${c.q.toLocaleString("en-IN")} kg) • ${document.getElementById("bsFrom").value} → ${document.getElementById("bsTo").value} • GST Invoice: ${document.getElementById("bsGst").value} • Total Estimate ${window.u24FormatWholeINR(c.total)} (SAMPLE).`;
+      });
+
+      // Post Truck Modal & Auto-Calculate Available Space
+      const ptModal = document.getElementById("postTruckModal");
+      const openPostModal = () => {
+        document.getElementById("ptDate").value = new Date(Date.now() + 86400000).toISOString().split("T")[0];
+        document.getElementById("ptSuccessBox").hidden = true;
+        ptModal.hidden = false;
+      };
+      document.getElementById("openPostTruckBtn").addEventListener("click", openPostModal);
+      document.getElementById("openPostTruckBtn2").addEventListener("click", openPostModal);
+      document.getElementById("ptModalClose").addEventListener("click", () => { ptModal.hidden = true; });
+      ptModal.addEventListener("click", (e) => { if (e.target === ptModal) ptModal.hidden = true; });
+
+      function updatePtAvail() {
+        const cap = Number(document.getElementById("ptCapTon").value) || 0;
+        const loaded = Number(document.getElementById("ptLoadedTon").value) || 0;
+        const avail = Math.max(0, Math.round((cap - loaded) * 10) / 10);
+        document.getElementById("ptAvailDisp").textContent = `${avail} ton (${Math.round(avail * 1000).toLocaleString("en-IN")} kg)`;
+      }
+      document.getElementById("ptCapTon").addEventListener("input", updatePtAvail);
+      document.getElementById("ptLoadedTon").addEventListener("input", updatePtAvail);
+
+      document.getElementById("postTruckForm").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const cap = Number(document.getElementById("ptCapTon").value) || 10;
+        const loaded = Number(document.getElementById("ptLoadedTon").value) || 6;
+        const avail = Math.max(0.5, Math.round((cap - loaded) * 10) / 10);
+        const fCity = document.getElementById("ptFrom").value.trim();
+        const tCity = document.getElementById("ptTo").value.trim();
+        const dt = document.getElementById("ptDate").value;
+        const tm = document.getElementById("ptTime").value.trim();
+        const newTruck = {
+          id: "trk-demo-" + Date.now(),
+          fromCity: fCity,
+          toCity: tCity,
+          departureLabel: `${dt}, ${tm}`,
+          dateIso: dt,
+          capacityTon: cap,
+          loadedTon: loaded,
+          availableTon: avail,
+          freightPerKg: Number(document.getElementById("ptFreight").value) || 4.5,
+          loadingChargeSample: 500,
+          transporterName: "Partner Transporter (DEMO)",
+          verified: true,
+          vehicleType: document.getElementById("ptVehicle").value.trim()
+        };
+        const list = JSON.parse(sessionStorage.getItem("u24_posted_trucks") || "[]");
+        list.unshift(newTruck);
+        sessionStorage.setItem("u24_posted_trucks", JSON.stringify(list));
+
+        const box = document.getElementById("ptSuccessBox");
+        box.hidden = false;
+        box.textContent = `DEMO Truck Added: ${fCity} → ${tCity} (${avail} ton available @ ₹${newTruck.freightPerKg}/kg SAMPLE).`;
+        fromSel.value = "All";
+        toSel.value = "All";
+        dateIn.value = "";
+        renderTrucks();
+      });
+
+      document.getElementById("mobQuickBookBtn").addEventListener("click", () => {
+        const first = getAllTrucks()[0];
+        if (first) openBookModal(first, 2000);
+      });
+
+      renderTrucks();
+      if (new URLSearchParams(window.location.search).get("post") === "1") {
+        openPostModal();
+      }
+    });
+  </script>
+</body>
+</html>

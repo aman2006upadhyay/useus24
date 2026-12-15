@@ -1,0 +1,440 @@
+/* ==========================================================================
+   Useus24 Base Utilities, Scrollbar Stability & Motion System
+   NOTE: Transform and opacity only for animations (zero CLS).
+   ========================================================================== */
+html {
+  overflow-x: clip;
+  scrollbar-gutter: stable;
+}
+
+body {
+  overflow-x: clip;
+}
+
+body.u24-scroll-locked {
+  overflow: hidden;
+  touch-action: none;
+}
+
+.material-symbols-outlined {
+  display: inline-block;
+  width: 1em;
+  height: 1em;
+  line-height: 1 !important;
+  box-sizing: content-box;
+  overflow: hidden;
+  white-space: nowrap;
+  direction: ltr;
+  vertical-align: middle;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+@media (max-width: 1023px) {
+  body {
+    padding-bottom: 64px;
+  }
+}
+
+/* ==========================================================================
+   GPU-Only Skeleton Shimmer (transform + opacity only)
+   ========================================================================== */
+.u24-skel-bar {
+  position: relative;
+  overflow: hidden;
+  background-color: #F3F4F6;
+}
+
+.u24-skel-bar::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.72) 50%, rgba(255, 255, 255, 0) 100%);
+  animation: u24-shimmer 1.15s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+}
+
+@keyframes u24-shimmer {
+  100% {
+    transform: translateX(100%);
+  }
+}
+
+.u24-skel-layer {
+  opacity: 1;
+  transition: opacity 200ms ease-out;
+}
+
+.u24-skel-layer.is-fading-out {
+  opacity: 0;
+  pointer-events: none;
+}
+
+/* ==========================================================================
+   Hero & Staggered Entrance Animations (200-350ms ease-out, once)
+   ========================================================================== */
+.u24-anim-ready .u24-hero-seq {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.u24-anim-ready .u24-hero-img-seq {
+  opacity: 0;
+  transform: scale(0.98);
+}
+
+.u24-anim-ready.u24-hero-entered .u24-hero-head {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 260ms cubic-bezier(0.22, 1, 0.36, 1), transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.u24-anim-ready.u24-hero-entered .u24-hero-ctas {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 260ms cubic-bezier(0.22, 1, 0.36, 1) 80ms, transform 260ms cubic-bezier(0.22, 1, 0.36, 1) 80ms;
+}
+
+.u24-anim-ready.u24-hero-entered .u24-hero-img-seq {
+  opacity: 1;
+  transform: scale(1);
+  transition: opacity 300ms cubic-bezier(0.22, 1, 0.36, 1) 60ms, transform 300ms cubic-bezier(0.22, 1, 0.36, 1) 60ms;
+}
+
+/* Staggered price cards: 40ms stagger, move up 10px */
+.u24-price-card-enter {
+  opacity: 0;
+  transform: translateY(10px);
+}
+
+.u24-price-card-enter.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 240ms cubic-bezier(0.22, 1, 0.36, 1) var(--u24-delay, 0ms),
+    transform 240ms cubic-bezier(0.22, 1, 0.36, 1) var(--u24-delay, 0ms),
+    border-color 150ms ease-out;
+}
+
+/* Scroll-triggered section reveal (once) */
+.u24-reveal {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+.u24-reveal.is-revealed {
+  opacity: 1;
+  transform: translateY(0);
+  transition: opacity 280ms cubic-bezier(0.22, 1, 0.36, 1), transform 280ms cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==========================================================================
+   Tactile Buttons & Desktop-Only Hover Lift
+   ========================================================================== */
+button:not([disabled]),
+.u24-pressable {
+  transition: transform 150ms ease-out, opacity 150ms ease-out, background-color 150ms ease-out, border-color 150ms ease-out;
+}
+
+button:not([disabled]):active,
+.u24-pressable:active {
+  transform: scale(0.98);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .u24-card-hover {
+    transition: transform 200ms ease-out, border-color 150ms ease-out, opacity 240ms ease-out;
+  }
+
+  .u24-card-hover:hover {
+    transform: translateY(-2px);
+  }
+
+  .u24-card-hover:active {
+    transform: scale(0.985);
+  }
+}
+
+/* ==========================================================================
+   Chart Cross-Fade
+   ========================================================================== */
+#home-chart-svg {
+  transition: opacity 220ms ease-out;
+}
+
+#home-chart-svg.is-switching {
+  opacity: 0.25;
+}
+
+/* ==========================================================================
+   Search Overlay Pop-to-Centre (Desktop 250ms / Close 180ms / Mobile Sheet)
+   ========================================================================== */
+.u24-search-backdrop {
+  opacity: 0;
+  transition: opacity 250ms ease-out;
+}
+
+.u24-search-overlay.is-open .u24-search-backdrop {
+  opacity: 1;
+}
+
+.u24-search-overlay.is-closing .u24-search-backdrop {
+  opacity: 0;
+  transition: opacity 180ms ease-out;
+}
+
+.u24-search-dialog {
+  opacity: 0;
+  transform: translateY(12px) scale(0.96);
+  transition: opacity 250ms cubic-bezier(0.22, 1, 0.36, 1), transform 250ms cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform, opacity;
+}
+
+.u24-search-overlay.is-open .u24-search-dialog {
+  opacity: 1;
+  transform: translateY(0) scale(1);
+}
+
+.u24-search-overlay.is-closing .u24-search-dialog {
+  opacity: 0;
+  transform: translateY(6px) scale(0.97);
+  transition: opacity 180ms ease-out, transform 180ms ease-out;
+}
+
+@media (max-width: 639px) {
+  .u24-search-dialog {
+    opacity: 0;
+    transform: translateY(-20px);
+    transition: opacity 240ms cubic-bezier(0.22, 1, 0.36, 1), transform 240ms cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  .u24-search-overlay.is-open .u24-search-dialog {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .u24-search-overlay.is-closing .u24-search-dialog {
+    opacity: 0;
+    transform: translateY(-16px);
+    transition: opacity 180ms ease-out, transform 180ms ease-out;
+  }
+}
+
+/* ==========================================================================
+   Sponsored Advertisement Highlight & Diagonal Shine Sweep (Transform/Opacity)
+   ========================================================================== */
+.u24-ad-shell {
+  position: relative;
+  padding: 2px;
+  border-radius: 14px;
+  overflow: hidden;
+  box-shadow: 0 8px 24px -6px rgba(22, 163, 74, 0.16);
+  transition: transform 200ms ease-out, box-shadow 200ms ease-out;
+}
+
+.u24-ad-shell::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  bottom: 0;
+  width: 200%;
+  background: linear-gradient(90deg, #16A34A 0%, #86EFAC 25%, #F59E0B 50%, #86EFAC 75%, #16A34A 100%);
+  transform: translateX(0%);
+  animation: u24-ad-border-flow 3s linear infinite;
+  pointer-events: none;
+}
+
+@keyframes u24-ad-border-flow {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+
+.u24-ad-card {
+  position: relative;
+  z-index: 1;
+  border-radius: 12px;
+  overflow: hidden;
+  background-color: #FFFFFF;
+}
+
+.u24-ad-shine,
+.u24-ad-shine-hover {
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: 0;
+  width: 38%;
+  background: linear-gradient(105deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.55) 50%, rgba(255, 255, 255, 0) 100%);
+  transform: translateX(-160%) skewX(-18deg);
+  pointer-events: none;
+  z-index: 20;
+  will-change: transform;
+}
+
+.u24-ad-shine {
+  animation: u24-ad-shine-desktop 4s ease-in-out infinite;
+}
+
+@keyframes u24-ad-shine-desktop {
+  0% { transform: translateX(-160%) skewX(-18deg); }
+  22.5% { transform: translateX(360%) skewX(-18deg); }
+  100% { transform: translateX(360%) skewX(-18deg); }
+}
+
+@keyframes u24-ad-shine-mobile {
+  0% { transform: translateX(-160%) skewX(-18deg); }
+  18% { transform: translateX(360%) skewX(-18deg); }
+  100% { transform: translateX(360%) skewX(-18deg); }
+}
+
+@keyframes u24-ad-shine-once {
+  0% { transform: translateX(-160%) skewX(-18deg); }
+  100% { transform: translateX(360%) skewX(-18deg); }
+}
+
+.u24-ad-dot {
+  animation: u24-ad-dot-pulse 1.6s ease-in-out infinite;
+}
+
+@keyframes u24-ad-dot-pulse {
+  0%, 100% { opacity: 1; transform: scale(1); }
+  50% { opacity: 0.45; transform: scale(0.8); }
+}
+
+.u24-ad-wa-btn {
+  position: relative;
+  overflow: hidden;
+  animation: u24-wa-glow 2.5s ease-in-out infinite;
+}
+
+@keyframes u24-wa-glow {
+  0%, 100% { transform: scale(1); box-shadow: 0 2px 8px rgba(22, 163, 74, 0.22); }
+  50% { transform: scale(1.02); box-shadow: 0 6px 16px rgba(22, 163, 74, 0.34); }
+}
+
+.u24-ad-wa-shine {
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: 0;
+  width: 48%;
+  background: linear-gradient(105deg, rgba(255, 255, 255, 0) 0%, rgba(255, 255, 255, 0.45) 50%, rgba(255, 255, 255, 0) 100%);
+  transform: translateX(-160%) skewX(-18deg);
+  pointer-events: none;
+  animation: u24-ad-shine-desktop 4s ease-in-out 0.55s infinite;
+}
+
+@media (max-width: 767px) {
+  .u24-ad-shine {
+    animation: u24-ad-shine-mobile 5s ease-in-out infinite;
+  }
+  .u24-ad-wa-shine {
+    animation: u24-ad-shine-mobile 5s ease-in-out 0.55s infinite;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .u24-ad-shell:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 14px 30px -8px rgba(22, 163, 74, 0.24);
+  }
+  .u24-ad-shell:hover .u24-ad-shine-hover {
+    animation: u24-ad-shine-once 900ms ease-in-out 1 forwards;
+  }
+}
+
+/* ==========================================================================
+   Customer Dashboard Google-Maps Route Search Animations
+   ========================================================================== */
+.u24-route-card {
+  transition: border-color 220ms ease-out, box-shadow 220ms ease-out;
+}
+
+.u24-route-card:focus-within {
+  border-color: #16A34A;
+  box-shadow: 0 0 0 3px rgba(22, 163, 74, 0.14), 0 12px 26px -10px rgba(22, 163, 74, 0.18);
+}
+
+.u24-swap-btn {
+  transition: transform 300ms cubic-bezier(0.2, 0, 0, 1), border-color 180ms ease-out, background-color 180ms ease-out;
+}
+
+.u24-swap-btn.is-swapped {
+  transform: rotate(180deg);
+}
+
+@keyframes u24-swap-pulse {
+  0% { opacity: 0.45; transform: translateY(4px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.u24-swap-flash {
+  animation: u24-swap-pulse 240ms ease-out;
+}
+
+@keyframes u24-route-draw {
+  0% { stroke-dashoffset: 620; }
+  100% { stroke-dashoffset: 0; }
+}
+
+.u24-route-line-anim {
+  stroke-dasharray: 620;
+  stroke-dashoffset: 0;
+  animation: u24-route-draw 800ms cubic-bezier(0.22, 1, 0.36, 1) 1 forwards;
+}
+
+@keyframes u24-route-card-in {
+  0% { opacity: 0; transform: translateY(10px); }
+  100% { opacity: 1; transform: translateY(0); }
+}
+
+.u24-route-card-enter {
+  animation: u24-route-card-in 280ms ease-out backwards;
+  animation-delay: calc(var(--stagger, 0) * 60ms);
+}
+
+/* ==========================================================================
+   Reduced Motion Respect: Instant state changes, no shimmer/movement
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .u24-skel-layer,
+  .u24-skel-bar::after,
+  .u24-ad-shine,
+  .u24-ad-shine-hover,
+  .u24-ad-wa-shine {
+    display: none !important;
+  }
+
+  .u24-anim-ready .u24-hero-seq,
+  .u24-anim-ready .u24-hero-img-seq,
+  .u24-price-card-enter,
+  .u24-reveal,
+  .u24-route-card-enter {
+    opacity: 1 !important;
+    transform: none !important;
+    animation: none !important;
+  }
+
+  .u24-route-line-anim {
+    stroke-dashoffset: 0 !important;
+    animation: none !important;
+  }
+
+  .u24-ad-shell::before,
+  .u24-ad-dot,
+  .u24-ad-wa-btn,
+  .u24-swap-btn {
+    animation: none !important;
+    transform: none !important;
+  }
+}
